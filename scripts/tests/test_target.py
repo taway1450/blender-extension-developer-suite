@@ -1,4 +1,5 @@
 import argparse
+import re
 
 import pytest
 
@@ -34,5 +35,5 @@ def test_given_binary_is_used_without_building(tmp_path):
 
 
 def test_stock_commands_pin_the_fork_base():
-    assert stock_command("ty")[1].startswith("ty@0.")
-    assert stock_command("ruff")[1].startswith("ruff@0.")
+    assert re.fullmatch(r"ty@\d+\.\d+\.\d+", stock_command("ty")[1])
+    assert re.fullmatch(r"ruff@\d+\.\d+\.\d+", stock_command("ruff")[1])

@@ -75,7 +75,7 @@ def test_every_failure_mode_of_a_marker():
         (CHECK, 2): False,  # wrong type: type-assertion-failure
         (CHECK, 3): True,  # the expected error was reported (and suppressed by the comment)
         (CHECK, 4): False,  # the expected error is gone: unused-ignore-comment
-        (CHECK, 5): False,  # a blender-* rule ty does not have yet: ignore-comment-unknown-rule
+        (CHECK, 5): False,  # a blender-* rule ty does not have yet: unknown-rule-in-ignore-comment
         (CHECK, 6): True,  # a blender-* rule ty-blender reports
         (CHECK, 7): False,  # the asserted type does not resolve, so ty compares Unknown with Unknown
         (CHECK, 9): False,

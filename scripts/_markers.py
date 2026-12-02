@@ -32,7 +32,7 @@ ASSERT_FAILURE = "type-assertion-failure"
 UNUSED_IGNORE = "unused-ignore-comment"
 # Rules that only ty-blender reports. Until it does, ty flags their ignore comments as unknown rules.
 BLENDER_RULE_PREFIX = "blender-"
-UNKNOWN_RULE = "ignore-comment-unknown-rule"
+UNKNOWN_RULE = "unknown-rule-in-ignore-comment"
 
 
 class MarkerError(StepError):

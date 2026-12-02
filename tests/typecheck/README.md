@@ -81,7 +81,7 @@ Type markers go in two places, checked differently:
 - `assert_type(expr, T)` states the type `expr` has **at runtime in Blender**. It fails when ty reports
   `type-assertion-failure` on that line.
 - `# ty: ignore[rule]` marks code that must be rejected. It fails when ty reports `unused-ignore-comment` (the
-  error is gone), or `ignore-comment-unknown-rule` for a `blender-*` rule ty does not have yet. Several rules can
+  error is gone), or `unknown-rule-in-ignore-comment` for a `blender-*` rule ty does not have yet. Several rules can
   share one comment.
 - `# oracle-skip: reason` keeps a line out of the oracle run, for what reference stubs cannot express (a class
   defined in the check file, `__package__`, class-level access after registration).
