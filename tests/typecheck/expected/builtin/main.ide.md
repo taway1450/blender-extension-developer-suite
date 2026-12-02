@@ -354,13 +354,23 @@ features/navigation/nav_operators/ui.py:4:18 "NAV_OPS_OT_run"
 ## features/navigation/nav_operators/ide_nav_operators.py | ^rename nav_ops.start 10 @22 | layout.operator("nav_ops.run")
 
 ````text
-FAIL: rename refused
+PASS
+features/navigation/nav_operators/ide_nav_operators.py:13:22 "NAV_OPS_OT_run" -> "NAV_OPS_OT_start"
+features/navigation/nav_operators/ide_nav_operators.py:16:21 "run" -> "start"
+features/navigation/nav_operators/ide_nav_operators.py:8:22 "nav_ops.run" -> "nav_ops.start"
+features/navigation/nav_operators/keymap.py:13:32 "nav_ops.run" -> "nav_ops.start"
+features/navigation/nav_operators/ops.py:20:25 "run" -> "start"
+features/navigation/nav_operators/ops.py:33:30 "NAV_OPS_OT_run" -> "NAV_OPS_OT_start"
+features/navigation/nav_operators/ops.py:6:18 "nav_ops.run" -> "nav_ops.start"
+features/navigation/nav_operators/ui.py:14:26 "nav_ops.run" -> "nav_ops.start"
+features/navigation/nav_operators/ui.py:15:26 "NAV_OPS_OT_run" -> "NAV_OPS_OT_start"
+features/navigation/nav_operators/ui.py:17:26 "nav_ops.run" -> "nav_ops.start"
 ````
 
 ## features/navigation/nav_operators/ide_nav_operators.py | ^rename-invalid nav_ops.Start @22 | layout.operator("nav_ops.run")
 
 ````text
-FAIL: rename refused
+PASS: textDocument/rename failed: {'code': -32602, 'message': 'Blender refuses the operator idname `nav_ops.Start`: `nav_ops.Start` has an invalid character at position 8; an operator idname is `category.name` in lower-case letters, digits and `_`'}
 ````
 
 ## features/navigation/nav_operators/ide_nav_operators.py | ^definition NAV_OPS_OT_run @22 | layout.operator("NAV_OPS_OT_run")
@@ -373,7 +383,17 @@ features/navigation/nav_operators/ops.py:5:7 "NAV_OPS_OT_run"
 ## features/navigation/nav_operators/ide_nav_operators.py | ^rename NAV_TOOLS_OT_run 10 @22 | layout.operator("NAV_OPS_OT_run")
 
 ````text
-FAIL: rename refused
+PASS
+features/navigation/nav_operators/ide_nav_operators.py:13:22 "NAV_OPS_OT_run" -> "NAV_TOOLS_OT_run"
+features/navigation/nav_operators/ide_nav_operators.py:16:13 "nav_ops.run" -> "nav_tools.run"
+features/navigation/nav_operators/ide_nav_operators.py:8:22 "nav_ops.run" -> "nav_tools.run"
+features/navigation/nav_operators/keymap.py:13:32 "nav_ops.run" -> "nav_tools.run"
+features/navigation/nav_operators/ops.py:20:17 "nav_ops.run" -> "nav_tools.run"
+features/navigation/nav_operators/ops.py:33:30 "NAV_OPS_OT_run" -> "NAV_TOOLS_OT_run"
+features/navigation/nav_operators/ops.py:6:18 "nav_ops.run" -> "nav_tools.run"
+features/navigation/nav_operators/ui.py:14:26 "nav_ops.run" -> "nav_tools.run"
+features/navigation/nav_operators/ui.py:15:26 "NAV_OPS_OT_run" -> "NAV_TOOLS_OT_run"
+features/navigation/nav_operators/ui.py:17:26 "nav_ops.run" -> "nav_tools.run"
 ````
 
 ## features/navigation/nav_operators/ide_nav_operators.py | ^definition NAV_OPS_OT_run @21 | bpy.ops.nav_ops.run()
