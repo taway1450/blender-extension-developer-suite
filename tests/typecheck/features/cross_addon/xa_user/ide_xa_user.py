@@ -13,21 +13,21 @@ from bpy.types import Object, Preferences, Scene, UILayout
 def operators(layout: UILayout) -> None:
     layout.operator("xa_core.sync")
     #                ^definition XA_CORE_OT_sync
-    #                ^references 12
-    #                ^rename xa_core.pull 12
+    #                ^references 16
+    #                ^rename xa_core.pull 14
     bpy.ops.xa_core.sync()
     #               ^definition XA_CORE_OT_sync
     layout.operator("xa_core.sync").count = 1
     #                                ^definition count
-    #                                ^references 4
-    #                                ^rename total 4
+    #                                ^references 7
+    #                                ^rename total 7
 
 
 def ui_classes(layout: UILayout) -> None:
     layout.menu("XA_CORE_MT_tools")
     #            ^definition XA_CORE_MT_tools
-    #            ^references 6
-    #            ^rename XA_CORE_MT_kit 6
+    #            ^references 7
+    #            ^rename XA_CORE_MT_kit 7
     layout.popover("XA_CORE_PT_main")
     #               ^definition XA_CORE_PT_main
 
@@ -35,8 +35,8 @@ def ui_classes(layout: UILayout) -> None:
 def properties(layout: UILayout, scene: Scene, ob: Object) -> None:
     layout.prop(ob, "xa_core_weight")
     #                ^definition xa_core_weight
-    #                ^references 7
-    #                ^rename xa_core_mass 7
+    #                ^references 6
+    #                ^rename xa_core_mass 6
     scene.xa_core_settings
     #     ^definition xa_core_settings
     layout.prop(ob, "location")

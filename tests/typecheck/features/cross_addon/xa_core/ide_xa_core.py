@@ -7,6 +7,6 @@ from bpy.types import UILayout
 
 def _(layout: UILayout) -> None:
     layout.operator("xa_core.sync")
-    #                ^references 12
+    #                ^references 16
     layout.menu("XA_CORE_MT_tools")
-    #            ^references 6
+    #            ^references 7

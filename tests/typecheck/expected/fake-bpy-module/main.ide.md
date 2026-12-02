@@ -137,25 +137,39 @@ Area
 (readonly)
 ````
 
-## features/cross_addon/xa_core/ide_xa_core.py | ^references 12 @22 | layout.operator("xa_core.sync")
+## features/cross_addon/xa_core/ide_xa_core.py | ^references 16 @22 | layout.operator("xa_core.sync")
 
 ````text
-FAIL: 5 references, expected 12
+PASS
 features/cross_addon/xa_core/__init__.py:13:7 "XA_CORE_OT_sync"
 features/cross_addon/xa_core/__init__.py:14:18 "xa_core.sync"
 features/cross_addon/xa_core/__init__.py:38:31 "xa_core.sync"
 features/cross_addon/xa_core/__init__.py:70:5 "XA_CORE_OT_sync"
 features/cross_addon/xa_core/ide_xa_core.py:9:22 "xa_core.sync"
+features/cross_addon/xa_user/__init__.py:18:26 "xa_core.sync"
+features/cross_addon/xa_user/__init__.py:32:25 "sync"
+features/cross_addon/xa_user/check_xa_user.py:17:33 "sync"
+features/cross_addon/xa_user/check_xa_user.py:18:21 "sync"
+features/cross_addon/xa_user/check_xa_user.py:19:21 "sync"
+features/cross_addon/xa_user/check_xa_user.py:20:34 "xa_core.sync"
+features/cross_addon/xa_user/check_xa_user.py:21:34 "XA_CORE_OT_sync"
+features/cross_addon/xa_user/ide_xa_user.py:14:22 "xa_core.sync"
+features/cross_addon/xa_user/ide_xa_user.py:18:21 "sync"
+features/cross_addon/xa_user/ide_xa_user.py:20:22 "xa_core.sync"
+features/cross_addon/xa_user/ide_xa_user.py:61:21 "sync"
 ````
 
-## features/cross_addon/xa_core/ide_xa_core.py | ^references 6 @18 | layout.menu("XA_CORE_MT_tools")
+## features/cross_addon/xa_core/ide_xa_core.py | ^references 7 @18 | layout.menu("XA_CORE_MT_tools")
 
 ````text
-FAIL: 4 references, expected 6
+PASS
 features/cross_addon/xa_core/__init__.py:34:7 "XA_CORE_MT_tools"
 features/cross_addon/xa_core/__init__.py:48:27 "XA_CORE_MT_tools"
 features/cross_addon/xa_core/__init__.py:71:5 "XA_CORE_MT_tools"
 features/cross_addon/xa_core/ide_xa_core.py:11:18 "XA_CORE_MT_tools"
+features/cross_addon/xa_user/__init__.py:19:22 "XA_CORE_MT_tools"
+features/cross_addon/xa_user/check_xa_user.py:27:18 "XA_CORE_MT_tools"
+features/cross_addon/xa_user/ide_xa_user.py:27:18 "XA_CORE_MT_tools"
 ````
 
 ## features/cross_addon/xa_undeclared/ide_xa_undeclared.py | ^diagnostic-contains "The workspace add-on `xa_core` gives it" @8 | ob.xa_core_weight
@@ -181,13 +195,15 @@ PASS
 features/cross_addon/xa_core/__init__.py:13:7 "XA_CORE_OT_sync"
 ````
 
-## features/cross_addon/xa_user/ide_xa_user.py | ^references 12 @22 | layout.operator("xa_core.sync")
+## features/cross_addon/xa_user/ide_xa_user.py | ^references 16 @22 | layout.operator("xa_core.sync")
 
 ````text
-FAIL: 14 references, expected 12
+PASS
 features/cross_addon/xa_core/__init__.py:13:7 "XA_CORE_OT_sync"
 features/cross_addon/xa_core/__init__.py:14:18 "xa_core.sync"
+features/cross_addon/xa_core/__init__.py:38:31 "xa_core.sync"
 features/cross_addon/xa_core/__init__.py:70:5 "XA_CORE_OT_sync"
+features/cross_addon/xa_core/ide_xa_core.py:9:22 "xa_core.sync"
 features/cross_addon/xa_user/__init__.py:18:26 "xa_core.sync"
 features/cross_addon/xa_user/__init__.py:32:25 "sync"
 features/cross_addon/xa_user/check_xa_user.py:17:33 "sync"
@@ -201,11 +217,13 @@ features/cross_addon/xa_user/ide_xa_user.py:20:22 "xa_core.sync"
 features/cross_addon/xa_user/ide_xa_user.py:61:21 "sync"
 ````
 
-## features/cross_addon/xa_user/ide_xa_user.py | ^rename xa_core.pull 12 @22 | layout.operator("xa_core.sync")
+## features/cross_addon/xa_user/ide_xa_user.py | ^rename xa_core.pull 14 @22 | layout.operator("xa_core.sync")
 
 ````text
 PASS
 features/cross_addon/xa_core/__init__.py:14:18 "xa_core.sync" -> "xa_core.pull"
+features/cross_addon/xa_core/__init__.py:38:31 "xa_core.sync" -> "xa_core.pull"
+features/cross_addon/xa_core/ide_xa_core.py:9:22 "xa_core.sync" -> "xa_core.pull"
 features/cross_addon/xa_user/__init__.py:18:26 "xa_core.sync" -> "xa_core.pull"
 features/cross_addon/xa_user/__init__.py:32:25 "sync" -> "pull"
 features/cross_addon/xa_user/check_xa_user.py:17:33 "sync" -> "pull"
@@ -233,16 +251,30 @@ PASS
 features/cross_addon/xa_core/__init__.py:17:5 "count"
 ````
 
-## features/cross_addon/xa_user/ide_xa_user.py | ^references 4 @38 | layout.operator("xa_core.sync").count = 1
+## features/cross_addon/xa_user/ide_xa_user.py | ^references 7 @38 | layout.operator("xa_core.sync").count = 1
 
 ````text
-FAIL: 0 references, expected 4
+PASS
+features/cross_addon/xa_core/__init__.py:17:5 "count"
+features/cross_addon/xa_user/__init__.py:18:41 "count"
+features/cross_addon/xa_user/__init__.py:32:30 "count"
+features/cross_addon/xa_user/check_xa_user.py:17:38 "count"
+features/cross_addon/xa_user/check_xa_user.py:18:26 "count"
+features/cross_addon/xa_user/check_xa_user.py:20:49 "count"
+features/cross_addon/xa_user/ide_xa_user.py:20:37 "count"
 ````
 
-## features/cross_addon/xa_user/ide_xa_user.py | ^rename total 4 @38 | layout.operator("xa_core.sync").count = 1
+## features/cross_addon/xa_user/ide_xa_user.py | ^rename total 7 @38 | layout.operator("xa_core.sync").count = 1
 
 ````text
-FAIL: rename refused
+PASS
+features/cross_addon/xa_core/__init__.py:17:5 "count" -> "total"
+features/cross_addon/xa_user/__init__.py:18:41 "count" -> "total"
+features/cross_addon/xa_user/__init__.py:32:30 "count" -> "total"
+features/cross_addon/xa_user/check_xa_user.py:17:38 "count" -> "total"
+features/cross_addon/xa_user/check_xa_user.py:18:26 "count" -> "total"
+features/cross_addon/xa_user/check_xa_user.py:20:49 "count" -> "total"
+features/cross_addon/xa_user/ide_xa_user.py:20:37 "count" -> "total"
 ````
 
 ## features/cross_addon/xa_user/ide_xa_user.py | ^definition XA_CORE_MT_tools @18 | layout.menu("XA_CORE_MT_tools")
@@ -252,20 +284,30 @@ PASS
 features/cross_addon/xa_core/__init__.py:34:7 "XA_CORE_MT_tools"
 ````
 
-## features/cross_addon/xa_user/ide_xa_user.py | ^references 6 @18 | layout.menu("XA_CORE_MT_tools")
+## features/cross_addon/xa_user/ide_xa_user.py | ^references 7 @18 | layout.menu("XA_CORE_MT_tools")
 
 ````text
-FAIL: 4 references, expected 6
+PASS
 features/cross_addon/xa_core/__init__.py:34:7 "XA_CORE_MT_tools"
+features/cross_addon/xa_core/__init__.py:48:27 "XA_CORE_MT_tools"
+features/cross_addon/xa_core/__init__.py:71:5 "XA_CORE_MT_tools"
+features/cross_addon/xa_core/ide_xa_core.py:11:18 "XA_CORE_MT_tools"
 features/cross_addon/xa_user/__init__.py:19:22 "XA_CORE_MT_tools"
 features/cross_addon/xa_user/check_xa_user.py:27:18 "XA_CORE_MT_tools"
 features/cross_addon/xa_user/ide_xa_user.py:27:18 "XA_CORE_MT_tools"
 ````
 
-## features/cross_addon/xa_user/ide_xa_user.py | ^rename XA_CORE_MT_kit 6 @18 | layout.menu("XA_CORE_MT_tools")
+## features/cross_addon/xa_user/ide_xa_user.py | ^rename XA_CORE_MT_kit 7 @18 | layout.menu("XA_CORE_MT_tools")
 
 ````text
-FAIL: rename refused
+PASS
+features/cross_addon/xa_core/__init__.py:34:7 "XA_CORE_MT_tools" -> "XA_CORE_MT_kit"
+features/cross_addon/xa_core/__init__.py:48:27 "XA_CORE_MT_tools" -> "XA_CORE_MT_kit"
+features/cross_addon/xa_core/__init__.py:71:5 "XA_CORE_MT_tools" -> "XA_CORE_MT_kit"
+features/cross_addon/xa_core/ide_xa_core.py:11:18 "XA_CORE_MT_tools" -> "XA_CORE_MT_kit"
+features/cross_addon/xa_user/__init__.py:19:22 "XA_CORE_MT_tools" -> "XA_CORE_MT_kit"
+features/cross_addon/xa_user/check_xa_user.py:27:18 "XA_CORE_MT_tools" -> "XA_CORE_MT_kit"
+features/cross_addon/xa_user/ide_xa_user.py:27:18 "XA_CORE_MT_tools" -> "XA_CORE_MT_kit"
 ````
 
 ## features/cross_addon/xa_user/ide_xa_user.py | ^definition XA_CORE_PT_main @21 | layout.popover("XA_CORE_PT_main")
@@ -282,21 +324,28 @@ PASS
 features/cross_addon/xa_core/__init__.py:83:22 "xa_core_weight"
 ````
 
-## features/cross_addon/xa_user/ide_xa_user.py | ^references 7 @22 | layout.prop(ob, "xa_core_weight")
+## features/cross_addon/xa_user/ide_xa_user.py | ^references 6 @22 | layout.prop(ob, "xa_core_weight")
 
 ````text
-FAIL: 5 references, expected 7
+PASS
 features/cross_addon/xa_core/__init__.py:83:22 "xa_core_weight"
+features/cross_addon/xa_core/__init__.py:94:26 "xa_core_weight"
 features/cross_addon/xa_user/__init__.py:22:42 "xa_core_weight"
 features/cross_addon/xa_user/check_xa_user.py:48:20 "xa_core_weight"
 features/cross_addon/xa_user/check_xa_user.py:50:22 "xa_core_weight"
 features/cross_addon/xa_user/ide_xa_user.py:36:22 "xa_core_weight"
 ````
 
-## features/cross_addon/xa_user/ide_xa_user.py | ^rename xa_core_mass 7 @22 | layout.prop(ob, "xa_core_weight")
+## features/cross_addon/xa_user/ide_xa_user.py | ^rename xa_core_mass 6 @22 | layout.prop(ob, "xa_core_weight")
 
 ````text
-FAIL: rename refused
+PASS
+features/cross_addon/xa_core/__init__.py:83:22 "xa_core_weight" -> "xa_core_mass"
+features/cross_addon/xa_core/__init__.py:94:26 "xa_core_weight" -> "xa_core_mass"
+features/cross_addon/xa_user/__init__.py:22:42 "xa_core_weight" -> "xa_core_mass"
+features/cross_addon/xa_user/check_xa_user.py:48:20 "xa_core_weight" -> "xa_core_mass"
+features/cross_addon/xa_user/check_xa_user.py:50:22 "xa_core_weight" -> "xa_core_mass"
+features/cross_addon/xa_user/ide_xa_user.py:36:22 "xa_core_weight" -> "xa_core_mass"
 ````
 
 ## features/cross_addon/xa_user/ide_xa_user.py | ^definition xa_core_settings @11 | scene.xa_core_settings
