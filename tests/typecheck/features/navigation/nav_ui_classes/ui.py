@@ -56,7 +56,8 @@ class NAV_UI_PT_child(bpy.types.Panel):
 
 class NAV_UI_UL_items(bpy.types.UIList):
     def draw_item(self, context, layout, data, item, icon, active_data, active_property, index=0, flt_flag=0):
-        layout.label(text=str(index))
+        if layout is not None:
+            layout.label(text=str(index))
 
 
 classes = (NAV_UI_MT_tools, NAV_UI_MT_more, NAV_UI_PT_main, NAV_UI_PT_options, NAV_UI_PT_child, NAV_UI_UL_items)

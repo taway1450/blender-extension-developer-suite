@@ -1133,6 +1133,25 @@ features/inheritance/inh_overrides/__init__.py | type-assertion-failure | assert
 features/inheritance/inh_overrides/__init__.py | type-assertion-failure | assert_type(layout, UILayout) #5
 features/inheritance/inh_overrides/check_inh_overrides.py | type-assertion-failure | assert_type(INH_OVERRIDES_OT_all.description(context, op.properties), str | None)
 features/inheritance/inh_registered_base/__init__.py | missing-union-attribute | layout.label(text=item.name)
+features/navigation/nav_builtin/__init__.py | blender-imprecise-callback-parameter | def draw(self, context: Context) -> None:
+features/navigation/nav_operators/__init__.py | invalid-argument-type | bpy.utils.register_class(cls)
+features/navigation/nav_operators/__init__.py | invalid-argument-type | bpy.utils.unregister_class(cls)
+features/navigation/nav_operators/ui.py | blender-imprecise-callback-parameter | def draw(self, context: Context) -> None:
+features/navigation/nav_properties/__init__.py | blender-assumed-complete-registration | bpy.utils.register_class(cls)
+features/navigation/nav_properties/__init__.py | invalid-argument-type | bpy.utils.register_class(cls)
+features/navigation/nav_properties/__init__.py | invalid-argument-type | bpy.utils.unregister_class(cls)
+features/navigation/nav_properties/props.py | missing-union-attribute | ob = context.object
+features/navigation/nav_properties/props.py | invalid-argument-type | self.layout.prop(self, "axis_forward")
+features/navigation/nav_properties/ui.py | blender-imprecise-callback-parameter | def draw(self, context: Context) -> None:
+features/navigation/nav_properties/ui.py | invalid-argument-type | layout.prop(settings, "count")
+features/navigation/nav_properties/ui.py | invalid-argument-type | layout.prop_search(settings, "label", scene, "objects")
+features/navigation/nav_properties/ui.py | invalid-argument-type | layout.prop(ob, "nav_weight")
+features/navigation/nav_ui_classes/ui.py | blender-imprecise-callback-parameter | def draw(self, context: Context) -> None:
+features/navigation/nav_ui_classes/ui.py | blender-imprecise-callback-parameter | def draw(self, context: Context) -> None: #2
+features/navigation/nav_ui_classes/ui.py | blender-imprecise-callback-parameter | def draw(self, context: Context) -> None: #3
+features/navigation/nav_ui_classes/ui.py | invalid-argument-type | layout.template_list("NAV_UI_UL_items", "", scene, "nav_ui_items", scene, "nav_ui_index")
+features/navigation/nav_ui_classes/ui.py | blender-imprecise-callback-parameter | def draw(self, context: Context) -> None: #4
+features/navigation/nav_ui_classes/ui.py | blender-imprecise-callback-parameter | def draw(self, context: Context) -> None: #5
 features/operator_calls/opcall_macro/__init__.py | invalid-argument-type | bpy.utils.register_class(OPCALL_MACRO_OT_combo)
 features/operator_calls/opcall_macro/__init__.py | invalid-argument-type | bpy.utils.unregister_class(OPCALL_MACRO_OT_combo)
 features/operator_properties/opprops_idnames/check_opprops_idnames.py | type-assertion-failure | assert_type(layout.operator(name), OperatorProperties | None)  # bare-ok: the stub type is kept for a non-literal idname
