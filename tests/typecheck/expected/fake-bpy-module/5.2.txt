@@ -614,9 +614,6 @@ features/cross_addon/xa_core/__init__.py | blender-imprecise-callback-parameter 
 features/cross_addon/xa_legacy/__init__.py | blender-imprecise-callback-parameter | def draw(self, context: Context) -> None:
 features/cross_addon/xa_undeclared/__init__.py | blender-imprecise-callback-parameter | def draw(self, context: Context) -> None:
 features/cross_addon/xa_user/__init__.py | blender-imprecise-callback-parameter | def draw(self, context: Context) -> None:
-features/cross_addon/xa_user/check_xa_user.py | unused-ignore-comment | ob.xa_core_flag  # ty: ignore[blender-assumed-registration]
-features/cross_addon/xa_user/check_xa_user.py | missing-attribute | assert_type(bpy.types.Object.xa_core_weight, _PropertyDeferred)  # oracle-skip: class-level access after registration
-features/cross_addon/xa_user/check_xa_user.py | type-assertion-failure | assert_type(bpy.types.Object.xa_core_weight, _PropertyDeferred)  # oracle-skip: class-level access after registration
 features/cross_addon/xa_workspace/__init__.py | blender-imprecise-callback-parameter | def draw(self, context: Context) -> None:
 features/implied_narrowings/nar_bl_context/__init__.py | missing-union-attribute | assert_type(context.object, Object)  # ty: ignore[blender-narrowed-by-bl-context]
 features/implied_narrowings/nar_bl_context/__init__.py | missing-union-attribute | ob = context.object  # ty: ignore[blender-narrowed-by-bl-context]

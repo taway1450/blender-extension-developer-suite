@@ -6,7 +6,6 @@ from __future__ import annotations
 from typing import Literal, TypeAlias, assert_type
 
 import bpy
-from bpy.props import _PropertyDeferred
 from bpy.types import AddonPreferences, Context, Node, Object, Preferences, Scene, UILayout
 
 from xa_core import XA_CORE_Preferences, XaCoreNode, XaCoreSettings
@@ -48,5 +47,5 @@ def properties(scene: Scene, ob: Object, settings: XaCoreSettings) -> None:
     assert_type(scene.xa_core_settings.samples, int)
     assert_type(ob.xa_core_weight, float)
     ob.xa_core_flag  # ty: ignore[blender-assumed-registration]
-    assert_type(bpy.types.Object.xa_core_weight, _PropertyDeferred)  # oracle-skip: class-level access after registration
+    bpy.types.Object.xa_core_weight  # ty: ignore[missing-attribute]  # oracle-skip: the reference stubs declare it on the class  # bare-ok: must stay missing like the own add-on's: a class read is not the value
     assert_type(settings.id_data, Scene)  # oracle-skip: the ID owner of a PropertyGroup only a Registered property points to

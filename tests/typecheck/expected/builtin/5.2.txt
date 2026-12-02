@@ -848,9 +848,6 @@ features/cross_addon/xa_user/__init__.py | blender-imprecise-callback-parameter 
 features/cross_addon/xa_user/__init__.py | invalid-argument-type | layout.prop(context.scene.xa_core_settings, "samples")
 features/cross_addon/xa_user/__init__.py | invalid-argument-type | layout.prop(context.object, "xa_core_weight")
 features/cross_addon/xa_user/check_xa_user.py | invalid-argument-type | layout.template_list("XA_CORE_UL_items", "", scene, "objects", scene, "frame_current")
-features/cross_addon/xa_user/check_xa_user.py | unused-ignore-comment | ob.xa_core_flag  # ty: ignore[blender-assumed-registration]
-features/cross_addon/xa_user/check_xa_user.py | missing-attribute | assert_type(bpy.types.Object.xa_core_weight, _PropertyDeferred)  # oracle-skip: class-level access after registration
-features/cross_addon/xa_user/check_xa_user.py | type-assertion-failure | assert_type(bpy.types.Object.xa_core_weight, _PropertyDeferred)  # oracle-skip: class-level access after registration
 features/cross_addon/xa_workspace/__init__.py | blender-imprecise-callback-parameter | def draw(self, context: Context) -> None:
 features/implied_narrowings/nar_bl_context/__init__.py | missing-union-attribute | assert_type(context.object, Object)  # ty: ignore[blender-narrowed-by-bl-context]
 features/implied_narrowings/nar_bl_context/__init__.py | unused-ignore-comment | assert_type(context.object, Object)  # ty: ignore[blender-narrowed-by-bl-context]

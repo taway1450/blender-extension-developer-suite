@@ -190,11 +190,11 @@ features/cross_addon/xa_core/__init__.py:14:18 "xa_core.sync"
 features/cross_addon/xa_core/__init__.py:70:5 "XA_CORE_OT_sync"
 features/cross_addon/xa_user/__init__.py:18:26 "xa_core.sync"
 features/cross_addon/xa_user/__init__.py:32:25 "sync"
-features/cross_addon/xa_user/check_xa_user.py:18:33 "sync"
+features/cross_addon/xa_user/check_xa_user.py:17:33 "sync"
+features/cross_addon/xa_user/check_xa_user.py:18:21 "sync"
 features/cross_addon/xa_user/check_xa_user.py:19:21 "sync"
-features/cross_addon/xa_user/check_xa_user.py:20:21 "sync"
-features/cross_addon/xa_user/check_xa_user.py:21:34 "xa_core.sync"
-features/cross_addon/xa_user/check_xa_user.py:22:34 "XA_CORE_OT_sync"
+features/cross_addon/xa_user/check_xa_user.py:20:34 "xa_core.sync"
+features/cross_addon/xa_user/check_xa_user.py:21:34 "XA_CORE_OT_sync"
 features/cross_addon/xa_user/ide_xa_user.py:14:22 "xa_core.sync"
 features/cross_addon/xa_user/ide_xa_user.py:18:21 "sync"
 features/cross_addon/xa_user/ide_xa_user.py:20:22 "xa_core.sync"
@@ -208,11 +208,11 @@ PASS
 features/cross_addon/xa_core/__init__.py:14:18 "xa_core.sync" -> "xa_core.pull"
 features/cross_addon/xa_user/__init__.py:18:26 "xa_core.sync" -> "xa_core.pull"
 features/cross_addon/xa_user/__init__.py:32:25 "sync" -> "pull"
-features/cross_addon/xa_user/check_xa_user.py:18:33 "sync" -> "pull"
+features/cross_addon/xa_user/check_xa_user.py:17:33 "sync" -> "pull"
+features/cross_addon/xa_user/check_xa_user.py:18:21 "sync" -> "pull"
 features/cross_addon/xa_user/check_xa_user.py:19:21 "sync" -> "pull"
-features/cross_addon/xa_user/check_xa_user.py:20:21 "sync" -> "pull"
-features/cross_addon/xa_user/check_xa_user.py:21:34 "xa_core.sync" -> "xa_core.pull"
-features/cross_addon/xa_user/check_xa_user.py:22:34 "XA_CORE_OT_sync" -> "XA_CORE_OT_pull"
+features/cross_addon/xa_user/check_xa_user.py:20:34 "xa_core.sync" -> "xa_core.pull"
+features/cross_addon/xa_user/check_xa_user.py:21:34 "XA_CORE_OT_sync" -> "XA_CORE_OT_pull"
 features/cross_addon/xa_user/ide_xa_user.py:14:22 "xa_core.sync" -> "xa_core.pull"
 features/cross_addon/xa_user/ide_xa_user.py:18:21 "sync" -> "pull"
 features/cross_addon/xa_user/ide_xa_user.py:20:22 "xa_core.sync" -> "xa_core.pull"
@@ -307,8 +307,10 @@ PASS
 ## features/cross_addon/xa_user/ide_xa_user.py | ^completion xa_core_weight xa_core_flag @16 | ob.xa_core_
 
 ````text
-- xa_core_weight: FAIL: not offered
-- xa_core_flag: FAIL: not offered
+- xa_core_weight: detail: float
+  documentation: (none)
+- xa_core_flag: detail: bool
+  documentation: Returns True when the argument is true, False otherwise.<HB>
 ````
 
 ## features/cross_addon/xa_user/ide_xa_user.py | ^completion sync @23 | bpy.ops.xa_core.sy

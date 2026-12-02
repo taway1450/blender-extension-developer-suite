@@ -23,7 +23,7 @@ name defined outside the workspace is not renamed.
 | `xa_legacy` | a legacy add-on, checked under `"workspace"` |
 
 **Runtime facts (Blender 5.4):** a Registered property read on its class (`bpy.types.Object.xa_core_weight`) is the
-`_PropertyDeferred` it was assigned; a panel can name another add-on's panel as its parent once that add-on is
+`_PropertyDeferred` it was assigned, which the checker leaves missing as it does the own add-on's; a panel can name another add-on's panel as its parent once that add-on is
 registered. Each user add-on loads with `xa_core` registered first (`with` in `_expected/runtime.toml`).
 
 **Rules:** `blender-unknown-operator`, `missing-attribute` with a sub-diagnostic naming the undeclared add-on;
