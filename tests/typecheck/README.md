@@ -34,6 +34,7 @@ mise run check:features main --update # record the current results after a revie
 | [assumptions](features/assumptions/README.md) | code that relies on what Blender keeps in ordinary use (`bpy.context.scene` outside a callback, a list item typed by its `template_list` source, a class registered on a branch, preferences read while registering, a subclass member of `constraints[0]`) is accepted, typed as if it held and reported under a `blender-assumed-*` rule |
 | [pointer_aliases](features/pointer_aliases/README.md) | what Blender keeps between two pointers (`node_tree` → `edit_tree`, `active_node` ≡ `edit_tree.nodes.active`, a Grease Pencil brush's settings) narrows silently |
 | [navigation](features/navigation/README.md) | operator, UI class and property names given as strings get go to definition, find references and rename, in the editor (`check:ide`) |
+| [cross_addon](features/cross_addon/README.md) | another add-on's operators, UI classes, classes, preferences and Registered properties, when it is visible (`[tool.blender] uses`, `[blender] addon-visibility`), and editor navigation across add-ons |
 
 ## Layout
 
@@ -108,6 +109,19 @@ The `blender-*` rules ty-blender is to add:
 | `blender-imprecise-operator-return`, `blender-imprecise-enum-value`, `blender-imprecise-callback-parameter` | imprecise_annotations |
 | `blender-narrowed-by-poll`, `blender-narrowed-by-menu-prefix`, `blender-narrowed-by-popover`, `blender-narrowed-by-bl-context` | implied_narrowings |
 | `blender-assumed-context-member`, `blender-assumed-list-item`, `blender-assumed-registration`, `blender-assumed-complete-registration`, `blender-assumed-preferences`, `blender-assumed-internal-operator`, `blender-assumed-editor-member`, `blender-assumed-preset-context`, `blender-assumed-added-object`, `blender-assumed-subclass-member` | assumptions |
+
+### Add-on visibility (`_expected/visibility.toml`)
+
+Every add-on here is a workspace add-on of the one ty project in `tests/typecheck`, so a run with
+`[blender] addon-visibility = "workspace"` would make each one visible to all the others. An add-on with
+`_expected/visibility.toml` is checked apart instead: `check:features` copies its feature folder (all its add-ons, so
+that the add-ons it uses are workspace add-ons too) into a project of its own, runs ty there with
+`--config blender.addon-visibility="<value>"`, and judges the add-on's markers from that run alone. The main run
+leaves it out. `check:ide` queries it in the main project.
+
+```toml
+addon-visibility = "workspace"
+```
 
 ### Strictness (`_expected/strictness.toml`)
 

@@ -1,0 +1,4 @@
+[[probe]]
+code = "type(bpy.types.Object.xa_core_weight).__name__"
+expect = "_PropertyDeferred"
+reason = "a Registered property read on its class is the deferred property, not its value"

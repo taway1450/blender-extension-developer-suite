@@ -15,7 +15,8 @@ Every folder in ``tests/typecheck/features/`` is a type-checker feature made of 
 
 The results that are not passes go to ``tests/typecheck/expected/<generator>/<version>.txt`` (see ``_baseline.py``).
 The task fails when they differ from that file, so both regressions and fixes show up; ``--update`` rewrites it
-and the progress table ``<version>.progress.md``. A summary per
+and the progress table ``<version>.progress.md``. An add-on with ``_expected/visibility.toml`` is checked in a
+project of its own under that ``[blender] addon-visibility`` (``_visibility.py``). A summary per
 addon and the full ty output go to ``.cache/typecheck-results/<version>/<generator>/``.
 
 Usage:
@@ -29,6 +30,7 @@ from __future__ import annotations
 import argparse
 
 import _strictness
+import _visibility
 from _baseline import FEATURES, record, type_entries
 from _common import TYPECHECK_TESTS_DIR, log, main_wrapper
 from _features import evaluate, parse_diagnostics, print_table, run_ty, select, summary_markdown
@@ -47,6 +49,7 @@ def main() -> int:
     args = parser.parse_args()
 
     addons = select(args.features)
+    main_addons, apart = _visibility.split(addons)
     target = Target.from_args(args)
     python_version = target.python_version
 
@@ -55,17 +58,22 @@ def main() -> int:
         ty_cmd = [target.binary, "check", "--python-version", python_version, "--extra-search-path", stubs]
         ty_cmd += ["--output-format", "concise", "--no-progress"]
         log(f"Running ty (Python {python_version}, Blender {args.version}, {generator} stubs) on {len(addons)} addons")
-        output = run_ty([*ty_cmd, "--project", TYPECHECK_TESTS_DIR, *(a.path for a in addons)], TYPECHECK_TESTS_DIR)
-
-        results = evaluate(addons, parse_diagnostics(output))
         results_dir = target.results_dir(generator)
+        output = ""
+        if main_addons:
+            cmd = [*ty_cmd, "--project", TYPECHECK_TESTS_DIR, *(a.path for a in main_addons)]
+            output = run_ty(cmd, TYPECHECK_TESTS_DIR)
+        results = evaluate(main_addons, parse_diagnostics(output))
+        apart_results = _visibility.check(ty_cmd, apart, results_dir)
         (results_dir / "ty.txt").write_text(output, encoding="utf-8")
         title = f"Feature tests: {generator} stubs, Blender {args.version}"
+        strictness = _strictness.check(ty_cmd, results, results_dir)
+        results = sorted([*results, *apart_results], key=lambda r: addons.index(r.addon))
         (results_dir / "summary.md").write_text(summary_markdown(title, results), encoding="utf-8")
         print_table(results)
         log(f"Summary: {results_dir / 'summary.md'}")
 
-        entries = {**type_entries(results), **_strictness.check(ty_cmd, results, results_dir)}
+        entries = {**type_entries(results), **strictness}
         changed |= record(FEATURES, generator, args.version, entries, addons, update=args.update)
     return 1 if changed else 0
 

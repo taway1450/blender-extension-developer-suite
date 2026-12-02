@@ -15,6 +15,9 @@ says so in ``<addon>/_expected/runtime.toml``::
     packages = ["addons/ws_alpha", "addons/ws_beta"]
     # For a folder that is not an add-on at all (a library other add-ons import): do not load it.
     load = false
+    # For an add-on that uses others (a shared add-on it declares in its manifest): the add-ons next to it to
+    # register first, and unregister after it.
+    with = ["xa_core"]
     # For an addon that fails: text the error must contain, so that it fails for the stated reason.
     error = "to have 2 args, found 1"
 
@@ -115,7 +118,13 @@ def main() -> int:
         for package in packages(addon, spec):
             name = f"{addon.feature}/{package.relative_to(addon.path.parent).as_posix()}"
             entries.append(
-                {"name": name, "root": str(package.parent), "module": package.stem, "probes": spec.get("probe", [])}
+                {
+                    "name": name,
+                    "root": str(package.parent),
+                    "module": package.stem,
+                    "with": spec.get("with", []),
+                    "probes": spec.get("probe", []),
+                }
             )
             expectations[name] = spec
     if not entries:

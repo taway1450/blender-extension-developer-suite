@@ -90,6 +90,7 @@ out-of-scope = "A static tool could check it, but it is not this project's to ch
 
 [exempt]
 navigation = "Editor navigation (go to definition, references, rename) produces no diagnostics for an entry to record; tests/typecheck/features/navigation holds its markers."
+cross_addon = "Spec #168 is being built: its catalog entry comes with the add-on visibility option (X1)."
 blender-assumed-default-addon = "Reported only when a default add-on's source is on ty's search path, which the catalog's checks do not set up; addons/default-addon-properties shows the read without it."
 
 # --- the topics -------------------------------------------------------------------------------------------------------

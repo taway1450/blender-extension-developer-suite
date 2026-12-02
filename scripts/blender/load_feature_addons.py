@@ -3,8 +3,9 @@
 Usage (inside Blender):
   blender --background --factory-startup --python load_feature_addons.py -- <json file with the addons> <output json>
 
-The input is a list of {"name", "root", "module", "probes"}; each addon is imported as the top-level module
-``module`` from ``root`` and its ``register()`` and ``unregister()`` are called. Between the two, each probe's
+The input is a list of {"name", "root", "module", "with", "probes"}; each addon is imported as the top-level module
+``module`` from ``root`` and its ``register()`` and ``unregister()`` are called, after the ``register()`` of each
+module in ``with`` (add-ons it uses, from the same ``root``) and before their ``unregister()``. Between the two, each probe's
 ``code`` (a Python expression) is evaluated with ``bpy``, ``addon`` (the addon module) and the helpers below as
 names; its result, or ``"raises"`` if it raises, is recorded. The output records per addon whether that worked,
 the error otherwise, and the probe results.
@@ -55,6 +56,23 @@ def load(addon: dict) -> dict:
     if addon["root"] not in sys.path:
         sys.path.insert(0, addon["root"])
     result = {"name": addon["name"], "module": addon["module"], "probes": []}
+    used = []
+    try:
+        for name in addon.get("with", []):
+            module = importlib.import_module(name)
+            module.register()
+            used.append(module)
+    except Exception:
+        result.update(stage="import", error="registering an add-on it uses: " + traceback.format_exc(limit=3))
+        return result
+    try:
+        return load_addon(addon, result)
+    finally:
+        for module in reversed(used):
+            module.unregister()
+
+
+def load_addon(addon: dict, result: dict) -> dict:
     try:
         module = importlib.import_module(addon["module"])
     except Exception:

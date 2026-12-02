@@ -28,6 +28,7 @@ def registered_properties(scene: Scene, ob: Object) -> None:
 
 
 def another_addon(scene: Scene, ob: Object) -> None:
+    # demo: cross_addon
     # The manifest's `[tool.blender] uses` names Scatter Tools, so its registrations are known here.
     # demo: registration_checks
     assert_type(ob.is_scatter_copy, bool)

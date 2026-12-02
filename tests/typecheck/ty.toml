@@ -13,6 +13,7 @@ root = [
     "features/bpy_symbols",
     "features/bpy_symbols/generated",
     "features/context_members",
+    "features/cross_addon",
     "features/implied_narrowings",
     "features/imprecise_annotations",
     "features/inheritance",

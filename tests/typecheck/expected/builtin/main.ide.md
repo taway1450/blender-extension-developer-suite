@@ -127,6 +127,156 @@ Area
 ```
 ````
 
+## features/cross_addon/xa_core/ide_xa_core.py | ^references 12 @22 | layout.operator("xa_core.sync")
+
+````text
+FAIL: 5 references, expected 12
+features/cross_addon/xa_core/__init__.py:13:7 "XA_CORE_OT_sync"
+features/cross_addon/xa_core/__init__.py:14:18 "xa_core.sync"
+features/cross_addon/xa_core/__init__.py:38:31 "xa_core.sync"
+features/cross_addon/xa_core/__init__.py:70:5 "XA_CORE_OT_sync"
+features/cross_addon/xa_core/ide_xa_core.py:9:22 "xa_core.sync"
+````
+
+## features/cross_addon/xa_core/ide_xa_core.py | ^references 6 @18 | layout.menu("XA_CORE_MT_tools")
+
+````text
+FAIL: 4 references, expected 6
+features/cross_addon/xa_core/__init__.py:34:7 "XA_CORE_MT_tools"
+features/cross_addon/xa_core/__init__.py:48:27 "XA_CORE_MT_tools"
+features/cross_addon/xa_core/__init__.py:71:5 "XA_CORE_MT_tools"
+features/cross_addon/xa_core/ide_xa_core.py:11:18 "XA_CORE_MT_tools"
+````
+
+## features/cross_addon/xa_user/ide_xa_user.py | ^definition XA_CORE_OT_sync @22 | layout.operator("xa_core.sync")
+
+````text
+FAIL: no definition
+````
+
+## features/cross_addon/xa_user/ide_xa_user.py | ^references 12 @22 | layout.operator("xa_core.sync")
+
+````text
+FAIL: 0 references, expected 12
+````
+
+## features/cross_addon/xa_user/ide_xa_user.py | ^rename xa_core.pull 12 @22 | layout.operator("xa_core.sync")
+
+````text
+FAIL: rename refused
+````
+
+## features/cross_addon/xa_user/ide_xa_user.py | ^definition XA_CORE_OT_sync @21 | bpy.ops.xa_core.sync()
+
+````text
+FAIL: no definition
+````
+
+## features/cross_addon/xa_user/ide_xa_user.py | ^definition count @38 | layout.operator("xa_core.sync").count = 1
+
+````text
+FAIL: no definition
+````
+
+## features/cross_addon/xa_user/ide_xa_user.py | ^references 4 @38 | layout.operator("xa_core.sync").count = 1
+
+````text
+FAIL: 0 references, expected 4
+````
+
+## features/cross_addon/xa_user/ide_xa_user.py | ^rename total 4 @38 | layout.operator("xa_core.sync").count = 1
+
+````text
+FAIL: rename refused
+````
+
+## features/cross_addon/xa_user/ide_xa_user.py | ^definition XA_CORE_MT_tools @18 | layout.menu("XA_CORE_MT_tools")
+
+````text
+FAIL: no definition
+````
+
+## features/cross_addon/xa_user/ide_xa_user.py | ^references 6 @18 | layout.menu("XA_CORE_MT_tools")
+
+````text
+FAIL: 0 references, expected 6
+````
+
+## features/cross_addon/xa_user/ide_xa_user.py | ^rename XA_CORE_MT_kit 6 @18 | layout.menu("XA_CORE_MT_tools")
+
+````text
+FAIL: rename refused
+````
+
+## features/cross_addon/xa_user/ide_xa_user.py | ^definition XA_CORE_PT_main @21 | layout.popover("XA_CORE_PT_main")
+
+````text
+FAIL: no definition
+````
+
+## features/cross_addon/xa_user/ide_xa_user.py | ^definition xa_core_weight @22 | layout.prop(ob, "xa_core_weight")
+
+````text
+FAIL: no definition
+````
+
+## features/cross_addon/xa_user/ide_xa_user.py | ^references 7 @22 | layout.prop(ob, "xa_core_weight")
+
+````text
+FAIL: 0 references, expected 7
+````
+
+## features/cross_addon/xa_user/ide_xa_user.py | ^rename xa_core_mass 7 @22 | layout.prop(ob, "xa_core_weight")
+
+````text
+FAIL: rename refused
+````
+
+## features/cross_addon/xa_user/ide_xa_user.py | ^definition xa_core_settings @11 | scene.xa_core_settings
+
+````text
+FAIL: no definition
+````
+
+## features/cross_addon/xa_user/ide_xa_user.py | ^rename-refused @22 | layout.prop(ob, "location")
+
+````text
+PASS
+````
+
+## features/cross_addon/xa_user/ide_xa_user.py | ^rename-refused @22 | layout.operator("wm.context_toggle")
+
+````text
+PASS
+````
+
+## features/cross_addon/xa_user/ide_xa_user.py | ^completion xa_core_weight xa_core_flag @16 | ob.xa_core_
+
+````text
+- xa_core_weight: FAIL: not offered
+- xa_core_flag: FAIL: not offered
+````
+
+## features/cross_addon/xa_user/ide_xa_user.py | ^completion sync @23 | bpy.ops.xa_core.sy
+
+````text
+- sync: FAIL: not offered
+````
+
+## features/cross_addon/xa_user/ide_xa_user.py | ^completion scale @49 | preferences.addons["xa_core"].preferences.sc
+
+````text
+- scale: FAIL: not offered
+````
+
+## features/cross_addon/xa_user/ide_xa_user.py | ^hover @21 | bpy.ops.xa_core.sync
+
+````text
+```python
+Unknown
+```
+````
+
 ## features/implied_narrowings/nar_bl_context/ide_nar_bl_context.py | ^hover @17 | context.object  # ty: ignore[blender-narrowed-by-bl-context]
 
 ````text

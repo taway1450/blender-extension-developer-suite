@@ -1,0 +1,11 @@
+with = ["xa_core"]
+
+[[probe]]
+code = "bpy.ops.xa_user.run(steps=2)"
+expect = "{'FINISHED'}"
+reason = "the add-on's operator calls the operator of the add-on it uses"
+
+[[probe]]
+code = "addon.XA_USER_PT_child.is_registered"
+expect = true
+reason = "a panel whose parent (bl_parent_id) is the other add-on's panel registers"
