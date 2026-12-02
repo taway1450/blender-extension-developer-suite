@@ -225,6 +225,20 @@ def contains(haystack: str, needle: str) -> str:
     return "PASS" if needle in haystack else f'FAIL: does not contain "{needle}"'
 
 
+def diagnostics_at(response: Any, marker: IdeMarker) -> list[dict]:
+    """The diagnostics of a ``textDocument/diagnostic`` response whose range covers the marker's caret."""
+    found = []
+    for diagnostic in (response or {}).get("items", []):
+        start, end = diagnostic["range"]["start"], diagnostic["range"]["end"]
+        if (
+            start["line"] <= marker.line <= end["line"]
+            and (start["line"] < marker.line or start["character"] <= marker.character)
+            and (end["line"] > marker.line or marker.character < end["character"])
+        ):
+            found.append(diagnostic)
+    return found
+
+
 def render(marker: IdeMarker, response: Any, stubs: Path, roots: dict[str, Path] | None = None) -> str:
     """The golden-file text for one marker. ``roots`` names the directories outside tests/typecheck that locations
     are shown relative to (``<stubs>`` is always one)."""
@@ -277,16 +291,20 @@ def render(marker: IdeMarker, response: Any, stubs: Path, roots: dict[str, Path]
         return "\n".join(lines)
 
     if kind == "deprecated":
-        for diagnostic in (response or {}).get("items", []):
-            start, end = diagnostic["range"]["start"], diagnostic["range"]["end"]
-            on_marker = (
-                start["line"] <= marker.line <= end["line"]
-                and (start["line"] < marker.line or start["character"] <= marker.character)
-                and (end["line"] > marker.line or marker.character < end["character"])
-            )
-            if on_marker and (diagnostic.get("code") == "deprecated" or 2 in (diagnostic.get("tags") or [])):
+        for diagnostic in diagnostics_at(response, marker):
+            if diagnostic.get("code") == "deprecated" or 2 in (diagnostic.get("tags") or []):
                 return "PASS: " + diagnostic["message"]
         return "FAIL: no deprecated diagnostic at the caret"
+
+    if kind == "diagnostic-contains":
+        messages = [diagnostic["message"] for diagnostic in diagnostics_at(response, marker)]
+        if not messages:
+            return "FAIL: no diagnostic at the caret"
+        needle = marker.quoted_arg()
+        found = next((message for message in messages if needle in message), None)
+        if found is None:
+            return f'FAIL: no diagnostic at the caret contains "{needle}"\n' + "\n".join(messages)
+        return "PASS: " + found
 
     if kind.startswith("definition"):
         locations = [location_line(location, roots) for location in as_locations(response)]
@@ -421,7 +439,7 @@ def query(client: LspClient, marker: IdeMarker) -> Any:
         return client.request("textDocument/signatureHelp", {"textDocument": document, "position": position})
     if marker.kind == "completion":
         return client.request("textDocument/completion", {"textDocument": document, "position": position})
-    if marker.kind == "deprecated":
+    if marker.kind in ("deprecated", "diagnostic-contains"):
         return client.request("textDocument/diagnostic", {"textDocument": document})
     raise AssertionError(marker.kind)
 

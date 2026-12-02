@@ -81,3 +81,23 @@ def test_rename_marker_needs_a_name_and_a_count():
     [marker] = parse_ide_file(IDE, 'op("x.run")\n#    ^rename x.start\n')
     with pytest.raises(MarkerError):
         marker.rename_arg()
+
+
+def diagnostics(*items: tuple[int, int, str]) -> dict:
+    return {
+        "items": [
+            {"range": {"start": {"line": 0, "character": start}, "end": {"line": 0, "character": end}}, "message": text}
+            for start, end, text in items
+        ]
+    }
+
+
+def test_diagnostic_contains_reads_the_diagnostics_at_the_caret():
+    [marker] = parse_ide_file(IDE, 'scene.other\n#     ^diagnostic-contains "declare it"\n')
+    assert render(marker, diagnostics((6, 11, "missing\nThe add-on gives it: declare it")), STUBS) == (
+        "PASS: missing\nThe add-on gives it: declare it"
+    )
+    assert render(marker, diagnostics((6, 11, "missing")), STUBS).startswith(
+        "FAIL: no diagnostic at the caret contains"
+    )
+    assert render(marker, diagnostics((0, 5, "declare it")), STUBS) == "FAIL: no diagnostic at the caret"

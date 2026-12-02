@@ -18,7 +18,7 @@ fail until the entry is updated.
 
 | Topic | Covers | Handled | Partial | Not handled | Unknown | To come |
 | --- | --- | --- | --- | --- | --- | --- |
-| [Add-ons](addons.md) | manifest and `bl_info`, entry points, reload, other add-ons | 12 |  | 1 |  |  |
+| [Add-ons](addons.md) | manifest and `bl_info`, entry points, reload, other add-ons | 13 |  | 1 |  |  |
 | [Registration](registration.md) | classes, idnames and naming, order, what `register()` reaches | 12 |  |  |  |  |
 | [Properties](properties.md) | declaring, Value types, Registered properties, callbacks, wrappers | 21 | 2 | 4 |  |  |
 | [Operators](operators.md) | callbacks and return sets, `bpy.ops`, idname strings, modal | 13 |  | 1 |  |  |
@@ -63,6 +63,7 @@ fail until the entry is updated.
 - [A preferences `bl_idname` that is not the add-on's module](addons.md#preferences-idname) (handled): Blender finds an add-on's preferences by their `bl_idname`, which must be the add-on's module: `__package__` in an extension, which is `bl_ext.<repository>.<id>`, not the bare `id`.
 - [A manifest Blender refuses](addons.md#refused-manifest) (handled): Blender validates an extension's `blender_manifest.toml` before it runs any of its code: `id` must be there and be a Python identifier, and `type` must be one of the types it supports.
 - [Reloading with `importlib.reload`](addons.md#reload-guard) (handled): When an add-on's file changed on disk, Blender re-enables it with `importlib.reload`, which runs the module again in its old namespace: `"bpy" in locals()` is true only then, and the submodules imported on the first run are still bound.
+- [A workspace add-on it uses without declaring it](addons.md#undeclared-dependency) (handled): An add-on that reads what another workspace add-on registers, but does not list it under `[tool.blender] uses`, does not see that add-on: under the default `[blender] addon-visibility = "declared"` the read is reported as missing, and the diagnostic names the workspace add-on that gives it (`addons/_render_presets`) and the two ways to make it visible: declare it, or set `addon-visibility = "workspace"` in the project's ty configuration, which makes every add-on in the project see every other one (legacy add-ons included, which have no manifest to declare in).
 
 ## [Registration](registration.md)
 

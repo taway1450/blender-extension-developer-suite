@@ -31,6 +31,7 @@ IDE_KINDS = (
     "signature-param",
     "completion",
     "deprecated",
+    "diagnostic-contains",
     "definition",
     "definition-none",
     "references",

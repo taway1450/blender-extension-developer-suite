@@ -148,6 +148,21 @@ features/cross_addon/xa_core/__init__.py:71:5 "XA_CORE_MT_tools"
 features/cross_addon/xa_core/ide_xa_core.py:11:18 "XA_CORE_MT_tools"
 ````
 
+## features/cross_addon/xa_undeclared/ide_xa_undeclared.py | ^diagnostic-contains "The workspace add-on `xa_core` gives it" @8 | ob.xa_core_weight
+
+````text
+PASS: Object of type `Object` has no attribute `xa_core_weight`
+
+help: The workspace add-on `xa_core` gives it: declare it in `[tool.blender] uses` in `blender_manifest.toml`, or set `[blender] addon-visibility = "workspace"`
+````
+
+## features/cross_addon/xa_undeclared/ide_xa_undeclared.py | ^diagnostic-contains "The workspace add-on `xa_core` gives it" @22 | layout.operator("xa_core.sync")
+
+````text
+FAIL: no diagnostic at the caret contains "The workspace add-on `xa_core` gives it"
+No operator `xa_core.sync` is registered by this add-on or built into Blender
+````
+
 ## features/cross_addon/xa_user/ide_xa_user.py | ^definition XA_CORE_OT_sync @22 | layout.operator("xa_core.sync")
 
 ````text

@@ -3,7 +3,7 @@
 # section = "other-addons"
 # status = "handled"
 # safeguards = ["typechecker"]
-# features = ["registration_checks"]
+# features = ["registration_checks", "cross_addon"]
 # ///
 """An add-on that reads what another add-on registers lists that add-on's module in its manifest, under
 `[tool.blender] uses`, a table Blender ignores. The checker then counts the other add-on's Registered properties as

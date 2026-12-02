@@ -215,6 +215,7 @@ scene.reg_int
 | `^signature-param "text"` | PASS if the active parameter's documentation contains `text` |
 | `^completion a b` | `detail`, documentation and deprecated tag of the completion items `a` and `b`; FAIL if one is not offered, or its `detail` holds `Unknown` (ty offers names it cannot type) |
 | `^deprecated` | PASS if a `deprecated` diagnostic covers the caret |
+| `^diagnostic-contains "text"` | PASS if a diagnostic covering the caret has `text` in its message (help lines included) |
 | `^definition name` | every go-to-definition target as `path:line:column "text"`; PASS if one target's text is `name` |
 | `^definition-none` | PASS if there is no definition |
 | `^references 3` | every reference (declaration included), sorted; PASS if there are exactly 3 |

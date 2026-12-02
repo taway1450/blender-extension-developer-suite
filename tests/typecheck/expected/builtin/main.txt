@@ -6,10 +6,6 @@ features/cross_addon/xa_legacy/__init__.py | invalid-assignment | self.layout.op
 features/cross_addon/xa_legacy/check_xa_legacy.py | blender-unknown-operator | assert_type(layout.operator("XA_CORE_OT_sync").mode, Literal["A", "B"])
 features/cross_addon/xa_legacy/check_xa_legacy.py | missing-attribute | assert_type(layout.operator("XA_CORE_OT_sync").mode, Literal["A", "B"])
 features/cross_addon/xa_legacy/check_xa_legacy.py | type-assertion-failure | assert_type(layout.operator("XA_CORE_OT_sync").mode, Literal["A", "B"])
-features/cross_addon/xa_legacy/check_xa_legacy.py | missing-attribute | assert_type(scene.xa_core_settings, XaCoreSettings)
-features/cross_addon/xa_legacy/check_xa_legacy.py | type-assertion-failure | assert_type(scene.xa_core_settings, XaCoreSettings)
-features/cross_addon/xa_legacy/check_xa_legacy.py | missing-attribute | assert_type(ob.xa_core_weight, float)
-features/cross_addon/xa_legacy/check_xa_legacy.py | type-assertion-failure | assert_type(ob.xa_core_weight, float)
 features/cross_addon/xa_user/__init__.py | blender-unknown-operator | layout.operator("xa_core.sync").count = 2
 features/cross_addon/xa_user/__init__.py | invalid-assignment | layout.operator("xa_core.sync").count = 2
 features/cross_addon/xa_user/__init__.py | missing-attribute | bpy.ops.xa_core.sync(count=self.steps, mode="B")
@@ -45,8 +41,4 @@ features/cross_addon/xa_workspace/check_xa_workspace.py | type-assertion-failure
 features/cross_addon/xa_workspace/check_xa_workspace.py | blender-unknown-operator | assert_type(layout.operator("xa_core.sync").count, int)
 features/cross_addon/xa_workspace/check_xa_workspace.py | missing-attribute | assert_type(layout.operator("xa_core.sync").count, int)
 features/cross_addon/xa_workspace/check_xa_workspace.py | type-assertion-failure | assert_type(layout.operator("xa_core.sync").count, int)
-features/cross_addon/xa_workspace/check_xa_workspace.py | missing-attribute | assert_type(scene.xa_core_settings, XaCoreSettings)
-features/cross_addon/xa_workspace/check_xa_workspace.py | type-assertion-failure | assert_type(scene.xa_core_settings, XaCoreSettings)
-features/cross_addon/xa_workspace/check_xa_workspace.py | missing-attribute | assert_type(ob.xa_core_weight, float)
-features/cross_addon/xa_workspace/check_xa_workspace.py | type-assertion-failure | assert_type(ob.xa_core_weight, float)
 features/cross_addon/xa_workspace/check_xa_workspace.py | type-assertion-failure | assert_type(preferences.addons["xa_core"].preferences, XA_CORE_Preferences)  # oracle-skip: the add-on a key names, which a stub cannot state

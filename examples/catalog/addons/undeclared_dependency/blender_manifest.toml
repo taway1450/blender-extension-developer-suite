@@ -1,0 +1,13 @@
+schema_version = "1.0.0"
+
+id = "undeclared_dependency"
+version = "1.0.0"
+name = "Catalog: an add-on it uses without declaring it"
+tagline = "an add-on it uses without declaring it"
+maintainer = "Blender Extension Developer Suite"
+type = "add-on"
+
+blender_version_min = "4.2.0"
+
+license = ["SPDX:GPL-3.0-or-later"]
+

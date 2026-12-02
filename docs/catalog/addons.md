@@ -584,7 +584,7 @@ uses = ["_render_presets"]
 ```
 
 - **What you see:** `scene.render_presets.samples` is `int`.
-- **More:** [feature tests: registration_checks](../../tests/typecheck/features/registration_checks/README.md) · [source](../../examples/catalog/addons/declared_dependency)
+- **More:** [feature tests: registration_checks](../../tests/typecheck/features/registration_checks/README.md) · [feature tests: cross_addon](../../tests/typecheck/features/cross_addon/README.md) · [source](../../examples/catalog/addons/declared_dependency)
 
 <a id="default-addon-properties"></a>
 ### The properties of add-ons Blender enables by default
@@ -609,3 +609,51 @@ def example(scene: Scene) -> None:
 - **Future:** Planned: Give the stubs the registrations of the add-ons Blender enables by default, so the read is known without their source. (tracked: `later/default-addon-properties`)
 - **With other stubs:** builtin stubs, Blender 5.2: Blender 5.2's stubs declare `scene.cycles` as `Any | None`, so the read is reported on `None` instead.
 - **More:** [feature tests: assumptions](../../tests/typecheck/features/assumptions/README.md) · [source](../../examples/catalog/addons/default_addon_properties.py)
+
+<a id="undeclared-dependency"></a>
+### A workspace add-on it uses without declaring it
+
+**Handled** by [the add-on typechecker](by-safeguard.md#typechecker) · checked with Blender main, builtin stubs · `addons/undeclared-dependency`
+
+An add-on that reads what another workspace add-on registers, but does not list it under
+`[tool.blender] uses`, does not see that add-on: under the default `[blender] addon-visibility = "declared"` the read
+is reported as missing, and the diagnostic names the workspace add-on that gives it (`addons/_render_presets`) and
+the two ways to make it visible: declare it, or set `addon-visibility = "workspace"` in the project's ty
+configuration, which makes every add-on in the project see every other one (legacy add-ons included, which have no
+manifest to declare in).
+
+```python
+from bpy.types import Scene
+
+
+def samples(scene: Scene) -> int:
+    return scene.render_presets.samples  # reported: missing-attribute
+
+
+def register():
+    pass
+
+
+def unregister():
+    pass
+```
+
+`undeclared_dependency/blender_manifest.toml`
+
+```toml
+schema_version = "1.0.0"
+
+id = "undeclared_dependency"
+version = "1.0.0"
+name = "Catalog: an add-on it uses without declaring it"
+tagline = "an add-on it uses without declaring it"
+maintainer = "Blender Extension Developer Suite"
+type = "add-on"
+
+blender_version_min = "4.2.0"
+
+license = ["SPDX:GPL-3.0-or-later"]
+```
+
+- **What you see:** ty reports [`missing-attribute`](https://github.com/taway1450/ruff-blender/blob/blender/crates/ty/docs/rules.md#missing-attribute) (error) on the line marked *reported*.
+- **More:** [feature tests: cross_addon](../../tests/typecheck/features/cross_addon/README.md) · [source](../../examples/catalog/addons/undeclared_dependency)
