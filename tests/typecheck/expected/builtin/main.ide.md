@@ -314,7 +314,8 @@ PASS
 ## features/navigation/nav_builtin/ide_nav_builtin.py | ^definition location @22 | layout.prop(ob, "location")
 
 ````text
-FAIL: no definition
+PASS
+<stubs>/bpy/types/__init__.pyi:8060:9 "location"
 ````
 
 ## features/navigation/nav_builtin/ide_nav_builtin.py | ^rename-refused @22 | layout.prop(ob, "location")
@@ -432,13 +433,18 @@ PASS
 ## features/navigation/nav_properties/ide_nav_properties.py | ^definition count @28 | layout.prop(settings, "count")
 
 ````text
-FAIL: no definition
+PASS
+features/navigation/nav_properties/props.py:8:5 "count"
 ````
 
 ## features/navigation/nav_properties/ide_nav_properties.py | ^references 4 @28 | layout.prop(settings, "count")
 
 ````text
-FAIL: 0 references, expected 4
+PASS
+features/navigation/nav_properties/ide_nav_properties.py:13:14 "count"
+features/navigation/nav_properties/ide_nav_properties.py:8:28 "count"
+features/navigation/nav_properties/props.py:8:5 "count"
+features/navigation/nav_properties/ui.py:14:32 "count"
 ````
 
 ## features/navigation/nav_properties/ide_nav_properties.py | ^rename total 4 @28 | layout.prop(settings, "count")
@@ -456,13 +462,20 @@ FAIL: rename refused
 ## features/navigation/nav_properties/ide_nav_properties.py | ^definition nav_weight @22 | layout.prop(ob, "nav_weight")
 
 ````text
-FAIL: no definition
+PASS
+features/navigation/nav_properties/props.py:53:22 "nav_weight"
 ````
 
 ## features/navigation/nav_properties/ide_nav_properties.py | ^references 6 @22 | layout.prop(ob, "nav_weight")
 
 ````text
-FAIL: 0 references, expected 6
+PASS
+features/navigation/nav_properties/ide_nav_properties.py:14:22 "nav_weight"
+features/navigation/nav_properties/ide_nav_properties.py:18:25 "nav_weight"
+features/navigation/nav_properties/props.py:32:28 "nav_weight"
+features/navigation/nav_properties/props.py:53:22 "nav_weight"
+features/navigation/nav_properties/props.py:57:26 "nav_weight"
+features/navigation/nav_properties/ui.py:18:30 "nav_weight"
 ````
 
 ## features/navigation/nav_properties/ide_nav_properties.py | ^rename nav_mass 6 @22 | layout.prop(ob, "nav_weight")
@@ -474,7 +487,8 @@ FAIL: rename refused
 ## features/navigation/nav_properties/ide_nav_properties.py | ^definition nav_weight @25 | ob.keyframe_insert("nav_weight")
 
 ````text
-FAIL: no definition
+PASS
+features/navigation/nav_properties/props.py:53:22 "nav_weight"
 ````
 
 ## features/navigation/nav_properties/ide_nav_properties.py | ^definition-none @28 | layout.prop(settings, "missing")
@@ -492,13 +506,22 @@ PASS
 ## features/navigation/nav_properties/ide_nav_properties.py | ^definition factor @25 | op.is_property_set("factor")
 
 ````text
-FAIL: no definition
+PASS
+features/navigation/nav_properties/props.py:17:5 "factor"
 ````
 
 ## features/navigation/nav_properties/ide_nav_properties.py | ^references 8 @25 | op.is_property_set("factor")
 
 ````text
-FAIL: 0 references, expected 8
+PASS
+features/navigation/nav_properties/ide_nav_properties.py:26:25 "factor"
+features/navigation/nav_properties/ide_nav_properties.py:30:29 "factor"
+features/navigation/nav_properties/ide_nav_properties.py:31:40 "factor"
+features/navigation/nav_properties/props.py:15:20 "factor"
+features/navigation/nav_properties/props.py:17:5 "factor"
+features/navigation/nav_properties/props.py:20:38 "factor"
+features/navigation/nav_properties/props.py:21:18 "factor"
+features/navigation/nav_properties/ui.py:19:44 "factor"
 ````
 
 ## features/navigation/nav_properties/ide_nav_properties.py | ^rename amount 8 @25 | op.is_property_set("factor")
@@ -510,7 +533,8 @@ FAIL: rename refused
 ## features/navigation/nav_properties/ide_nav_properties.py | ^definition orientation_helper @22 | layout.prop(op, "axis_forward")
 
 ````text
-FAIL: no definition
+PASS
+features/navigation/nav_properties/props.py:36:2 "orientation_helper"
 ````
 
 ## features/navigation/nav_ui_classes/ide_nav_ui_classes.py | ^definition NAV_UI_MT_tools @18 | layout.menu("NAV_UI_MT_tools")
