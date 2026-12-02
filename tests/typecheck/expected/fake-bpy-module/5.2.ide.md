@@ -321,7 +321,8 @@ PASS
 ## features/cross_addon/xa_user/ide_xa_user.py | ^completion scale @49 | preferences.addons["xa_core"].preferences.sc
 
 ````text
-- scale: FAIL: not offered
+- scale: detail: float
+  documentation: (none)
 ````
 
 ## features/cross_addon/xa_user/ide_xa_user.py | ^hover @21 | bpy.ops.xa_core.sync

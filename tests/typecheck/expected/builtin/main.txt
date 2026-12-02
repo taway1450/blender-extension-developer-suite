@@ -1,15 +1,6 @@
 # Feature-test results that are not passes, builtin stubs, Blender main.
 # `mise run check:features main` fails when they change; `--update` rewrites this file.
 # Format: path | rule | source line (with #2, #3 ... when the same text occurs again in the file)
-features/cross_addon/xa_user/check_xa_user.py | missing-attribute | assert_type(bpy.types.XA_CORE_OT_sync.poll(context), bool)
-features/cross_addon/xa_user/check_xa_user.py | type-assertion-failure | assert_type(bpy.types.XA_CORE_OT_sync.poll(context), bool)
-features/cross_addon/xa_user/check_xa_user.py | missing-attribute | assert_type(bpy.types.XA_CORE_MT_tools.bl_label, str)
-features/cross_addon/xa_user/check_xa_user.py | type-assertion-failure | assert_type(bpy.types.XA_CORE_MT_tools.bl_label, str)
-features/cross_addon/xa_user/check_xa_user.py | type-assertion-failure | assert_type(node, XaCoreNode)  # oracle-skip: a narrowing, which a stub cannot state
-features/cross_addon/xa_user/check_xa_user.py | type-assertion-failure | assert_type(preferences.addons["xa_core"].preferences, XA_CORE_Preferences)  # oracle-skip: the add-on a key names, which a stub cannot state
-features/cross_addon/xa_user/check_xa_user.py | missing-attribute | assert_type(preferences.addons["xa_core"].preferences.scale, float)  # oracle-skip: the add-on a key names, which a stub cannot state
-features/cross_addon/xa_user/check_xa_user.py | type-assertion-failure | assert_type(preferences.addons["xa_core"].preferences.scale, float)  # oracle-skip: the add-on a key names, which a stub cannot state
 features/cross_addon/xa_user/check_xa_user.py | unused-ignore-comment | ob.xa_core_flag  # ty: ignore[blender-assumed-registration]
 features/cross_addon/xa_user/check_xa_user.py | missing-attribute | assert_type(bpy.types.Object.xa_core_weight, _PropertyDeferred)  # oracle-skip: class-level access after registration
 features/cross_addon/xa_user/check_xa_user.py | type-assertion-failure | assert_type(bpy.types.Object.xa_core_weight, _PropertyDeferred)  # oracle-skip: class-level access after registration
-features/cross_addon/xa_workspace/check_xa_workspace.py | type-assertion-failure | assert_type(preferences.addons["xa_core"].preferences, XA_CORE_Preferences)  # oracle-skip: the add-on a key names, which a stub cannot state
