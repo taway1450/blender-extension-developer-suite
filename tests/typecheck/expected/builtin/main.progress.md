@@ -12,7 +12,7 @@ that hold without ty-blender (`# bare-ok`) and are not counted in the assert_typ
 | assumptions | 26/26 | 81/81 | 17/17 | - | 0 |
 | bpy_symbols | 153/153 | 47/47 | 9/9 | 2/2 | 0 |
 | context_members | 56/56 | - | 16/16 | - | 0 |
-| cross_addon | 8/21 | 2/6 | 3/3 | 3/24 | 7 |
+| cross_addon | 14/21 | 5/6 | 3/3 | 8/24 | 0 |
 | implied_narrowings | 8/8 | 72/72 | 25/25 | 3/3 | 0 |
 | imprecise_annotations | 3/3 | 20/20 | 5/5 | 2/2 | 0 |
 | inheritance | 81/81 | 48/48 | 19/19 | 5/5 | 0 |
@@ -25,4 +25,4 @@ that hold without ty-blender (`# bare-ok`) and are not counted in the assert_typ
 | registration | 50/50 | 11/11 | 11/11 | 3/3 | 0 |
 | registration_checks | 13/13 | 39/39 | 11/11 | - | 0 |
 | type_narrowing | 71/71 | 2/2 | 26/26 | - | 0 |
-| **total** | 1107/1120 | 502/506 | 481/481 | 97/118 | 7 |
+| **total** | 1113/1120 | 505/506 | 481/481 | 102/118 | 0 |

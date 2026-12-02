@@ -159,32 +159,61 @@ help: The workspace add-on `xa_core` gives it: declare it in `[tool.blender] use
 ## features/cross_addon/xa_undeclared/ide_xa_undeclared.py | ^diagnostic-contains "The workspace add-on `xa_core` gives it" @22 | layout.operator("xa_core.sync")
 
 ````text
-FAIL: no diagnostic at the caret contains "The workspace add-on `xa_core` gives it"
-No operator `xa_core.sync` is registered by this add-on or built into Blender
+PASS: No operator `xa_core.sync` is registered by this add-on or built into Blender
+
+help: The workspace add-on `xa_core` gives it: declare it in `[tool.blender] uses` in `blender_manifest.toml`, or set `[blender] addon-visibility = "workspace"`
 ````
 
 ## features/cross_addon/xa_user/ide_xa_user.py | ^definition XA_CORE_OT_sync @22 | layout.operator("xa_core.sync")
 
 ````text
-FAIL: no definition
+PASS
+features/cross_addon/xa_core/__init__.py:13:7 "XA_CORE_OT_sync"
 ````
 
 ## features/cross_addon/xa_user/ide_xa_user.py | ^references 12 @22 | layout.operator("xa_core.sync")
 
 ````text
-FAIL: 0 references, expected 12
+FAIL: 14 references, expected 12
+features/cross_addon/xa_core/__init__.py:13:7 "XA_CORE_OT_sync"
+features/cross_addon/xa_core/__init__.py:14:18 "xa_core.sync"
+features/cross_addon/xa_core/__init__.py:70:5 "XA_CORE_OT_sync"
+features/cross_addon/xa_user/__init__.py:18:26 "xa_core.sync"
+features/cross_addon/xa_user/__init__.py:32:25 "sync"
+features/cross_addon/xa_user/check_xa_user.py:18:33 "sync"
+features/cross_addon/xa_user/check_xa_user.py:19:21 "sync"
+features/cross_addon/xa_user/check_xa_user.py:20:21 "sync"
+features/cross_addon/xa_user/check_xa_user.py:21:34 "xa_core.sync"
+features/cross_addon/xa_user/check_xa_user.py:22:34 "XA_CORE_OT_sync"
+features/cross_addon/xa_user/ide_xa_user.py:14:22 "xa_core.sync"
+features/cross_addon/xa_user/ide_xa_user.py:18:21 "sync"
+features/cross_addon/xa_user/ide_xa_user.py:20:22 "xa_core.sync"
+features/cross_addon/xa_user/ide_xa_user.py:61:21 "sync"
 ````
 
 ## features/cross_addon/xa_user/ide_xa_user.py | ^rename xa_core.pull 12 @22 | layout.operator("xa_core.sync")
 
 ````text
-FAIL: rename refused
+PASS
+features/cross_addon/xa_core/__init__.py:14:18 "xa_core.sync" -> "xa_core.pull"
+features/cross_addon/xa_user/__init__.py:18:26 "xa_core.sync" -> "xa_core.pull"
+features/cross_addon/xa_user/__init__.py:32:25 "sync" -> "pull"
+features/cross_addon/xa_user/check_xa_user.py:18:33 "sync" -> "pull"
+features/cross_addon/xa_user/check_xa_user.py:19:21 "sync" -> "pull"
+features/cross_addon/xa_user/check_xa_user.py:20:21 "sync" -> "pull"
+features/cross_addon/xa_user/check_xa_user.py:21:34 "xa_core.sync" -> "xa_core.pull"
+features/cross_addon/xa_user/check_xa_user.py:22:34 "XA_CORE_OT_sync" -> "XA_CORE_OT_pull"
+features/cross_addon/xa_user/ide_xa_user.py:14:22 "xa_core.sync" -> "xa_core.pull"
+features/cross_addon/xa_user/ide_xa_user.py:18:21 "sync" -> "pull"
+features/cross_addon/xa_user/ide_xa_user.py:20:22 "xa_core.sync" -> "xa_core.pull"
+features/cross_addon/xa_user/ide_xa_user.py:61:21 "sync" -> "pull"
 ````
 
 ## features/cross_addon/xa_user/ide_xa_user.py | ^definition XA_CORE_OT_sync @21 | bpy.ops.xa_core.sync()
 
 ````text
-FAIL: no definition
+PASS
+features/cross_addon/xa_core/__init__.py:13:7 "XA_CORE_OT_sync"
 ````
 
 ## features/cross_addon/xa_user/ide_xa_user.py | ^definition count @38 | layout.operator("xa_core.sync").count = 1
@@ -275,7 +304,8 @@ PASS
 ## features/cross_addon/xa_user/ide_xa_user.py | ^completion sync @23 | bpy.ops.xa_core.sy
 
 ````text
-- sync: FAIL: not offered
+- sync: detail: <Protocol with members '__call__', 'get_rna_type', 'idname', 'idname_py', 'poll'>
+  documentation: (none)
 ````
 
 ## features/cross_addon/xa_user/ide_xa_user.py | ^completion scale @49 | preferences.addons["xa_core"].preferences.sc
@@ -287,8 +317,10 @@ PASS
 ## features/cross_addon/xa_user/ide_xa_user.py | ^hover @21 | bpy.ops.xa_core.sync
 
 ````text
+Operator `xa_core.sync` (`XA_CORE_OT_sync`): Sync<HB>
+<HB>
 ```python
-Unknown
+bpy.ops.xa_core.sync(execution_context, undo, *, count: int, mode: Literal["A", "B"])
 ```
 ````
 

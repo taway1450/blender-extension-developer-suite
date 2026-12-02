@@ -843,32 +843,10 @@ features/cross_addon/xa_core/__init__.py | blender-imprecise-callback-parameter 
 features/cross_addon/xa_core/__init__.py | blender-imprecise-callback-parameter | def draw(self, context: Context) -> None: #2
 features/cross_addon/xa_core/__init__.py | missing-attribute | if XA_CORE_OT_later.is_registered:
 features/cross_addon/xa_legacy/__init__.py | blender-imprecise-callback-parameter | def draw(self, context: Context) -> None:
-features/cross_addon/xa_legacy/__init__.py | blender-unknown-operator | self.layout.operator("xa_core.sync").mode = "A"
-features/cross_addon/xa_legacy/__init__.py | missing-attribute | self.layout.operator("xa_core.sync").mode = "A"
-features/cross_addon/xa_legacy/check_xa_legacy.py | blender-unknown-operator | assert_type(layout.operator("XA_CORE_OT_sync").mode, Literal["A", "B"])
-features/cross_addon/xa_legacy/check_xa_legacy.py | missing-attribute | assert_type(layout.operator("XA_CORE_OT_sync").mode, Literal["A", "B"])
-features/cross_addon/xa_legacy/check_xa_legacy.py | type-assertion-failure | assert_type(layout.operator("XA_CORE_OT_sync").mode, Literal["A", "B"])
 features/cross_addon/xa_undeclared/__init__.py | blender-imprecise-callback-parameter | def draw(self, context: Context) -> None:
 features/cross_addon/xa_user/__init__.py | blender-imprecise-callback-parameter | def draw(self, context: Context) -> None:
-features/cross_addon/xa_user/__init__.py | blender-unknown-operator | layout.operator("xa_core.sync").count = 2
-features/cross_addon/xa_user/__init__.py | missing-attribute | layout.operator("xa_core.sync").count = 2
 features/cross_addon/xa_user/__init__.py | invalid-argument-type | layout.prop(context.scene.xa_core_settings, "samples")
 features/cross_addon/xa_user/__init__.py | invalid-argument-type | layout.prop(context.object, "xa_core_weight")
-features/cross_addon/xa_user/__init__.py | missing-attribute | bpy.ops.xa_core.sync(count=self.steps, mode="B")
-features/cross_addon/xa_user/check_xa_user.py | missing-attribute | assert_type(bpy.ops.xa_core.sync(count=1, mode="B"), Result)
-features/cross_addon/xa_user/check_xa_user.py | type-assertion-failure | assert_type(bpy.ops.xa_core.sync(count=1, mode="B"), Result)
-features/cross_addon/xa_user/check_xa_user.py | missing-attribute | bpy.ops.xa_core.sync(count="1")  # ty: ignore[invalid-argument-type]
-features/cross_addon/xa_user/check_xa_user.py | unused-ignore-comment | bpy.ops.xa_core.sync(count="1")  # ty: ignore[invalid-argument-type]
-features/cross_addon/xa_user/check_xa_user.py | missing-attribute | bpy.ops.xa_core.sync(mode="C")  # ty: ignore[invalid-argument-type]
-features/cross_addon/xa_user/check_xa_user.py | unused-ignore-comment | bpy.ops.xa_core.sync(mode="C")  # ty: ignore[invalid-argument-type]
-features/cross_addon/xa_user/check_xa_user.py | blender-unknown-operator | assert_type(layout.operator("xa_core.sync").count, int)
-features/cross_addon/xa_user/check_xa_user.py | missing-attribute | assert_type(layout.operator("xa_core.sync").count, int)
-features/cross_addon/xa_user/check_xa_user.py | type-assertion-failure | assert_type(layout.operator("xa_core.sync").count, int)
-features/cross_addon/xa_user/check_xa_user.py | blender-unknown-operator | assert_type(layout.operator("XA_CORE_OT_sync").mode, Literal["A", "B"])
-features/cross_addon/xa_user/check_xa_user.py | missing-attribute | assert_type(layout.operator("XA_CORE_OT_sync").mode, Literal["A", "B"])
-features/cross_addon/xa_user/check_xa_user.py | type-assertion-failure | assert_type(layout.operator("XA_CORE_OT_sync").mode, Literal["A", "B"])
-features/cross_addon/xa_user/check_xa_user.py | missing-attribute | bpy.ops.xa_core.later()  # ty: ignore[blender-assumed-registration]
-features/cross_addon/xa_user/check_xa_user.py | unused-ignore-comment | bpy.ops.xa_core.later()  # ty: ignore[blender-assumed-registration]
 features/cross_addon/xa_user/check_xa_user.py | invalid-argument-type | layout.template_list("XA_CORE_UL_items", "", scene, "objects", scene, "frame_current")
 features/cross_addon/xa_user/check_xa_user.py | missing-attribute | assert_type(bpy.types.XA_CORE_OT_sync.poll(context), bool)
 features/cross_addon/xa_user/check_xa_user.py | type-assertion-failure | assert_type(bpy.types.XA_CORE_OT_sync.poll(context), bool)
@@ -882,13 +860,6 @@ features/cross_addon/xa_user/check_xa_user.py | unused-ignore-comment | ob.xa_co
 features/cross_addon/xa_user/check_xa_user.py | missing-attribute | assert_type(bpy.types.Object.xa_core_weight, _PropertyDeferred)  # oracle-skip: class-level access after registration
 features/cross_addon/xa_user/check_xa_user.py | type-assertion-failure | assert_type(bpy.types.Object.xa_core_weight, _PropertyDeferred)  # oracle-skip: class-level access after registration
 features/cross_addon/xa_workspace/__init__.py | blender-imprecise-callback-parameter | def draw(self, context: Context) -> None:
-features/cross_addon/xa_workspace/__init__.py | blender-unknown-operator | layout.operator("xa_core.sync").count = 1
-features/cross_addon/xa_workspace/__init__.py | missing-attribute | layout.operator("xa_core.sync").count = 1
-features/cross_addon/xa_workspace/check_xa_workspace.py | missing-attribute | assert_type(bpy.ops.xa_core.sync(count=1), Result)
-features/cross_addon/xa_workspace/check_xa_workspace.py | type-assertion-failure | assert_type(bpy.ops.xa_core.sync(count=1), Result)
-features/cross_addon/xa_workspace/check_xa_workspace.py | blender-unknown-operator | assert_type(layout.operator("xa_core.sync").count, int)
-features/cross_addon/xa_workspace/check_xa_workspace.py | missing-attribute | assert_type(layout.operator("xa_core.sync").count, int)
-features/cross_addon/xa_workspace/check_xa_workspace.py | type-assertion-failure | assert_type(layout.operator("xa_core.sync").count, int)
 features/cross_addon/xa_workspace/check_xa_workspace.py | type-assertion-failure | assert_type(preferences.addons["xa_core"].preferences, XA_CORE_Preferences)  # oracle-skip: the add-on a key names, which a stub cannot state
 features/implied_narrowings/nar_bl_context/__init__.py | missing-union-attribute | assert_type(context.object, Object)  # ty: ignore[blender-narrowed-by-bl-context]
 features/implied_narrowings/nar_bl_context/__init__.py | unused-ignore-comment | assert_type(context.object, Object)  # ty: ignore[blender-narrowed-by-bl-context]
