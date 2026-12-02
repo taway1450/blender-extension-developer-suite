@@ -267,7 +267,8 @@ documentation:
 ## features/navigation/nav_builtin/ide_nav_builtin.py | ^definition primitive_cube_add @22 | layout.operator("mesh.primitive_cube_add")
 
 ````text
-FAIL: no definition
+PASS
+<stubs>/bpy/ops/mesh/__init__.pyi:107:5 "primitive_cube_add"
 ````
 
 ## features/navigation/nav_builtin/ide_nav_builtin.py | ^rename-refused @22 | layout.operator("mesh.primitive_cube_add")
@@ -279,7 +280,8 @@ PASS
 ## features/navigation/nav_builtin/ide_nav_builtin.py | ^definition WM_OT_context_toggle @22 | layout.operator("wm.context_toggle")
 
 ````text
-FAIL: no definition
+PASS
+<blender>/scripts/startup/bl_operators/wm.py:488:7 "WM_OT_context_toggle"
 ````
 
 ## features/navigation/nav_builtin/ide_nav_builtin.py | ^references 2 @22 | layout.operator("wm.context_toggle")
@@ -321,7 +323,8 @@ PASS
 ## features/navigation/nav_operators/ide_nav_operators.py | ^definition NAV_OPS_OT_run @22 | layout.operator("nav_ops.run")
 
 ````text
-FAIL: no definition
+PASS
+features/navigation/nav_operators/ops.py:5:7 "NAV_OPS_OT_run"
 ````
 
 ## features/navigation/nav_operators/ide_nav_operators.py | ^references 16 @22 | layout.operator("nav_ops.run")
@@ -345,7 +348,8 @@ FAIL: rename refused
 ## features/navigation/nav_operators/ide_nav_operators.py | ^definition NAV_OPS_OT_run @22 | layout.operator("NAV_OPS_OT_run")
 
 ````text
-FAIL: no definition
+PASS
+features/navigation/nav_operators/ops.py:5:7 "NAV_OPS_OT_run"
 ````
 
 ## features/navigation/nav_operators/ide_nav_operators.py | ^rename NAV_TOOLS_OT_run 10 @22 | layout.operator("NAV_OPS_OT_run")
@@ -357,7 +361,8 @@ FAIL: rename refused
 ## features/navigation/nav_operators/ide_nav_operators.py | ^definition NAV_OPS_OT_run @21 | bpy.ops.nav_ops.run()
 
 ````text
-FAIL: no definition
+PASS
+features/navigation/nav_operators/ops.py:5:7 "NAV_OPS_OT_run"
 ````
 
 ## features/navigation/nav_operators/ide_nav_operators.py | ^definition-none @22 | layout.operator("nav_ops.unknown")
@@ -375,7 +380,8 @@ PASS
 ## features/navigation/nav_operators/ide_nav_operators.py | ^definition context_cycle_enum @22 | layout.operator("wm.context_cycle_enum")
 
 ````text
-FAIL: no definition
+PASS
+<stubs>/bpy/ops/wm/__init__.pyi:26:5 "context_cycle_enum"
 ````
 
 ## features/navigation/nav_operators/ide_nav_operators.py | ^rename-refused @22 | layout.operator("wm.context_cycle_enum")
