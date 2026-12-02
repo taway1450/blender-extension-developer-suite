@@ -70,3 +70,4 @@ blender-registered-base = "the base class's callbacks are silently no longer cal
 blender-unreachable-registration = "the classes are silently never registered"
 blender-unsupported-property-host = "the property silently does not exist"
 blender-unsupported-property-target = "the property silently does not exist"
+navigation = "editor navigation (go to definition, references, rename): an example add-on has no editor markers"

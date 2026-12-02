@@ -33,6 +33,7 @@ mise run check:features main --update # record the current results after a revie
 | [implied_narrowings](features/implied_narrowings/README.md) | a read Blender's call order or conventions make safe (a pointer `poll()` checked, `space_data` in a `CLIP_MT_` menu, a popover panel's `bl_space_type`, a panel's `bl_context`) is narrowed and reported under a `blender-narrowed-by-*` rule |
 | [assumptions](features/assumptions/README.md) | code that relies on what Blender keeps in ordinary use (`bpy.context.scene` outside a callback, a list item typed by its `template_list` source, a class registered on a branch, preferences read while registering, a subclass member of `constraints[0]`) is accepted, typed as if it held and reported under a `blender-assumed-*` rule |
 | [pointer_aliases](features/pointer_aliases/README.md) | what Blender keeps between two pointers (`node_tree` → `edit_tree`, `active_node` ≡ `edit_tree.nodes.active`, a Grease Pencil brush's settings) narrows silently |
+| [navigation](features/navigation/README.md) | operator, UI class and property names given as strings get go to definition, find references and rename, in the editor (`check:ide`) |
 
 ## Layout
 
@@ -200,6 +201,15 @@ scene.reg_int
 | `^signature-param "text"` | PASS if the active parameter's documentation contains `text` |
 | `^completion a b` | `detail`, documentation and deprecated tag of the completion items `a` and `b`; FAIL if one is not offered, or its `detail` holds `Unknown` (ty offers names it cannot type) |
 | `^deprecated` | PASS if a `deprecated` diagnostic covers the caret |
+| `^definition name` | every go-to-definition target as `path:line:column "text"`; PASS if one target's text is `name` |
+| `^definition-none` | PASS if there is no definition |
+| `^references 3` | every reference (declaration included), sorted; PASS if there are exactly 3 |
+| `^rename new_name 4` | every edit of renaming to `new_name` as `path:line:column "old" -> "new"`; PASS if there are exactly 4 |
+| `^rename-refused` | PASS if the server offers no rename at the caret (`prepareRename`) |
+| `^rename-invalid new_name` | PASS if the server rejects renaming to `new_name` with an error |
+
+Locations outside `tests/typecheck` show as `<stubs>/...` (the generated stubs) or `<blender>/...` (Blender's source,
+for the add-ons in `STARTUP_ADDONS` of `scripts/check_ide.py`, queried with `scripts/startup` on the search path).
 
 Code under a `^completion` caret is unfinished on purpose (`scene.reg_`); `check:features` ignores `ide_*.py`.
 IDE test files must be ASCII, because LSP positions count UTF-16 code units.

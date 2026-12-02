@@ -17,6 +17,7 @@ root = [
     "features/imprecise_annotations",
     "features/inheritance",
     "features/inheritance/generated",
+    "features/navigation",
     "features/operator_calls",
     "features/operator_properties",
     "features/pointer_aliases",

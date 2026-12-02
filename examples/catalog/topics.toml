@@ -89,6 +89,7 @@ out-of-scope = "A static tool could check it, but it is not this project's to ch
 # directory of tests/typecheck/features/ is in some entry's `features`, or this table says why not.
 
 [exempt]
+navigation = "Editor navigation (go to definition, references, rename) produces no diagnostics for an entry to record; tests/typecheck/features/navigation holds its markers."
 blender-assumed-default-addon = "Reported only when a default add-on's source is on ty's search path, which the catalog's checks do not set up; addons/default-addon-properties shows the read without it."
 
 # --- the topics -------------------------------------------------------------------------------------------------------

@@ -23,7 +23,21 @@ EXPECTED_ERROR = re.compile(r"#\s*ty:\s*ignore\[(?P<rules>[^\]]+)\]")
 ORACLE_SKIP = re.compile(r"#\s*oracle-skip\b")
 BARE_OK = re.compile(r"#\s*bare-ok\b(?P<reason>:\s*\S)?")
 IDE_MARKER = re.compile(r"^\s*#.*?\^(?P<kind>[a-z][a-z-]*)(?:\s+(?P<arg>.*?))?\s*$")
-IDE_KINDS = ("hover", "hover-contains", "hover-none", "signature", "signature-param", "completion", "deprecated")
+IDE_KINDS = (
+    "hover",
+    "hover-contains",
+    "hover-none",
+    "signature",
+    "signature-param",
+    "completion",
+    "deprecated",
+    "definition",
+    "definition-none",
+    "references",
+    "rename",
+    "rename-refused",
+    "rename-invalid",
+)
 RECORDING_IDE_KINDS = ("hover", "signature")
 
 ASSERT = "assert_type"
@@ -172,6 +186,19 @@ class IdeMarker:
     def asserts(self) -> bool:
         """Whether the marker can fail. ``^hover`` and ``^signature`` only record what the server returns."""
         return self.kind not in RECORDING_IDE_KINDS
+
+    def int_arg(self) -> int:
+        """The marker's argument as a count (``^references 3``)."""
+        if not self.arg or not self.arg.isdigit():
+            raise MarkerError(f"{self.path}:{self.line + 1}: expected a count after ^{self.kind}, got {self.arg!r}")
+        return int(self.arg)
+
+    def rename_arg(self) -> tuple[str, int]:
+        """The new name and the expected number of edits of ``^rename new_name 4``."""
+        name, _, count = (self.arg or "").rpartition(" ")
+        if not name or not count.isdigit():
+            raise MarkerError(f"{self.path}:{self.line + 1}: expected `^rename <new name> <edits>`, got {self.arg!r}")
+        return name, int(count)
 
     def quoted_arg(self) -> str:
         """The marker's argument without its quotes (``^hover-contains "text"``)."""

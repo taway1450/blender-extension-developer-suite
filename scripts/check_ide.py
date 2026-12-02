@@ -4,8 +4,8 @@
 # ///
 """Query ty's language server at the markers in ``tests/typecheck/`` and compare with the recorded results.
 
-Checks what an editor shows people using the bpy stubs: hover text, signature help, completions and
-deprecation. Markers are comment lines below the code they query, with a caret at the column
+Checks what an editor shows people using the bpy stubs: hover text, signature help, completions,
+deprecation, and navigation (go to definition, find references, rename). Markers are comment lines below the code they query, with a caret at the column
 (see ``tests/typecheck/README.md``):
 
     obj.location
@@ -32,17 +32,22 @@ import threading
 from pathlib import Path
 from queue import Empty, Queue
 from typing import Any
+from urllib.parse import urlparse
+from urllib.request import url2pathname
 
 from _baseline import IDE, record
 from _common import TYPECHECK_TESTS_DIR, StepError, log, main_wrapper
 from _features import ide_markers, select
 from _markers import IdeMarker
 from _target import Target, add_target_arguments
+from generate_stubs import worktree_path
 
 REQUEST_TIMEOUT = 120  # seconds; the first request loads the stubs
 
 MAX_LINES = 40  # longer hover/signature texts are cut in the golden file
 UNKNOWN = re.compile(r"\bUnknown\b")  # how ty shows a type it could not resolve
+# Add-ons (feature/addon) queried with Blender's `scripts/startup` on the search path.
+STARTUP_ADDONS = {"navigation/nav_builtin"}
 
 
 # --- LSP client -----------------------------------------------------------------------------------------------
@@ -130,7 +135,7 @@ class LspClient:
             self.process.kill()
 
 
-def start_server(ty: Path, stubs: Path, python_version: str) -> LspClient:
+def start_server(ty: Path, stubs: Path, python_version: str, extra: list[Path] | None = None) -> LspClient:
     client = LspClient([str(ty), "server"], cwd=TYPECHECK_TESTS_DIR)
     markdown_first = ["markdown", "plaintext"]
     client.request(
@@ -152,12 +157,19 @@ def start_server(ty: Path, stubs: Path, python_version: str) -> LspClient:
                         }
                     },
                     "diagnostic": {},
+                    "definition": {"linkSupport": True},
+                    "rename": {"prepareSupport": True},
                 },
                 "general": {"positionEncodings": ["utf-16"]},
             },
             # ty reads these like a ty.toml; the [rules] and [environment] root come from tests/typecheck/ty.toml.
             "initializationOptions": {
-                "configuration": {"environment": {"extra-paths": [str(stubs)], "python-version": python_version}}
+                "configuration": {
+                    "environment": {
+                        "extra-paths": [str(stubs), *map(str, extra or [])],
+                        "python-version": python_version,
+                    }
+                }
             },
         },
     )
@@ -213,8 +225,10 @@ def contains(haystack: str, needle: str) -> str:
     return "PASS" if needle in haystack else f'FAIL: does not contain "{needle}"'
 
 
-def render(marker: IdeMarker, response: Any, stubs: Path) -> str:
-    """The golden-file text for one marker."""
+def render(marker: IdeMarker, response: Any, stubs: Path, roots: dict[str, Path] | None = None) -> str:
+    """The golden-file text for one marker. ``roots`` names the directories outside tests/typecheck that locations
+    are shown relative to (``<stubs>`` is always one)."""
+    roots = {"<stubs>": stubs, **(roots or {})}
     kind = marker.kind
     if kind.startswith("hover"):
         markdown = hover_markdown(response)
@@ -274,12 +288,133 @@ def render(marker: IdeMarker, response: Any, stubs: Path) -> str:
                 return "PASS: " + diagnostic["message"]
         return "FAIL: no deprecated diagnostic at the caret"
 
+    if kind.startswith("definition"):
+        locations = [location_line(location, roots) for location in as_locations(response)]
+        if kind == "definition-none":
+            return "PASS" if not locations else "FAIL: has a definition\n" + "\n".join(locations)
+        if not locations:
+            return "FAIL: no definition"
+        name = marker.arg or ""
+        verdict = "PASS" if any(line.endswith(f'"{name}"') for line in locations) else f'FAIL: none is "{name}"'
+        return "\n".join([verdict, *locations])
+
+    if kind == "references":
+        locations = sorted(location_line(location, roots) for location in as_locations(response))
+        expected = marker.int_arg()
+        verdict = "PASS" if len(locations) == expected else f"FAIL: {len(locations)} references, expected {expected}"
+        return "\n".join([verdict, *locations])
+
+    if kind.startswith("rename"):
+        prepared, edit = response
+        if kind == "rename-refused":
+            return "PASS" if not prepared else f"FAIL: rename offered for {range_text(prepared, marker)!r}"
+        if not prepared:
+            return "FAIL: rename refused"
+        if kind == "rename-invalid":
+            if isinstance(edit, LspError):
+                return f"PASS: {edit}"
+            return "\n".join(["FAIL: the rename was accepted", *sorted(edit_lines(edit, roots))])
+        if isinstance(edit, LspError):
+            return f"FAIL: {edit}"
+        edits = sorted(edit_lines(edit, roots))
+        expected = marker.rename_arg()[1]
+        verdict = "PASS" if len(edits) == expected else f"FAIL: {len(edits)} edits, expected {expected}"
+        return "\n".join([verdict, *edits])
+
     raise AssertionError(kind)
+
+
+# --- locations -------------------------------------------------------------------------------------------------
+
+
+def display_path(uri: str, roots: dict[str, Path]) -> tuple[str, Path]:
+    """A location's file as the results show it (relative to tests/typecheck, or under a named root such as
+    ``<stubs>``), and its path on disk."""
+    path = Path(url2pathname(urlparse(uri).path))
+    resolved = path.resolve()
+    for name, root in {"": TYPECHECK_TESTS_DIR, **roots}.items():
+        try:
+            relative = resolved.relative_to(root.resolve()).as_posix()
+        except ValueError:
+            continue
+        return (f"{name}/{relative}" if name else relative), path
+    return resolved.as_posix(), path
+
+
+def as_locations(response: Any) -> list[tuple[str, dict[str, Any]]]:
+    """``(uri, range)`` pairs of a Location, a Location list or a LocationLink list (its selection range)."""
+    if not response:
+        return []
+    items = response if isinstance(response, list) else [response]
+    return [
+        (item["targetUri"], item.get("targetSelectionRange") or item["targetRange"])
+        if "targetUri" in item
+        else (item["uri"], item["range"])
+        for item in items
+    ]
+
+
+def text_at(path: Path, range_: dict[str, Any]) -> str:
+    """The text of a single-line range, or of its first line."""
+    lines = path.read_text(encoding="utf-8").splitlines()
+    start, end = range_["start"], range_["end"]
+    line = lines[start["line"]] if start["line"] < len(lines) else ""
+    stop = end["character"] if end["line"] == start["line"] else len(line)
+    return line[start["character"] : stop]
+
+
+def location_line(location: tuple[str, dict[str, Any]], roots: dict[str, Path]) -> str:
+    uri, range_ = location
+    shown, path = display_path(uri, roots)
+    start = range_["start"]
+    return f'{shown}:{start["line"] + 1}:{start["character"] + 1} "{text_at(path, range_)}"'
+
+
+def range_text(prepared: Any, marker: IdeMarker) -> str:
+    range_ = prepared.get("range", prepared) if isinstance(prepared, dict) else None
+    if not range_ or "start" not in range_:
+        return str(prepared)
+    return text_at(TYPECHECK_TESTS_DIR / marker.path, range_)
+
+
+def edit_lines(edit: Any, roots: dict[str, Path]) -> list[str]:
+    """One ``path:line:column "old" -> "new"`` line per text edit of a WorkspaceEdit."""
+    changes: list[tuple[str, list[dict[str, Any]]]] = list((edit or {}).get("changes", {}).items())
+    for change in (edit or {}).get("documentChanges") or []:
+        if "textDocument" in change:
+            changes.append((change["textDocument"]["uri"], change["edits"]))
+    lines = []
+    for uri, text_edits in changes:
+        shown, path = display_path(uri, roots)
+        for text_edit in text_edits:
+            start = text_edit["range"]["start"]
+            old = text_at(path, text_edit["range"])
+            lines.append(f'{shown}:{start["line"] + 1}:{start["character"] + 1} "{old}" -> "{text_edit["newText"]}"')
+    return lines
 
 
 def query(client: LspClient, marker: IdeMarker) -> Any:
     document = {"uri": (TYPECHECK_TESTS_DIR / marker.path).as_uri()}
     position = {"line": marker.line, "character": marker.character}
+    if marker.kind.startswith("definition"):
+        return client.request("textDocument/definition", {"textDocument": document, "position": position})
+    if marker.kind == "references":
+        return client.request(
+            "textDocument/references",
+            {"textDocument": document, "position": position, "context": {"includeDeclaration": True}},
+        )
+    if marker.kind.startswith("rename"):
+        prepared = client.request("textDocument/prepareRename", {"textDocument": document, "position": position})
+        if not prepared or marker.kind == "rename-refused":
+            return prepared, None
+        new_name = (marker.arg or "") if marker.kind == "rename-invalid" else marker.rename_arg()[0]
+        try:
+            edit = client.request(
+                "textDocument/rename", {"textDocument": document, "position": position, "newName": new_name}
+            )
+        except LspError as error:  # the server refuses an invalid name with an error response
+            return prepared, error
+        return prepared, edit
     if marker.kind.startswith("hover"):
         return client.request("textDocument/hover", {"textDocument": document, "position": position})
     if marker.kind.startswith("signature"):
@@ -289,6 +424,12 @@ def query(client: LspClient, marker: IdeMarker) -> Any:
     if marker.kind == "deprecated":
         return client.request("textDocument/diagnostic", {"textDocument": document})
     raise AssertionError(marker.kind)
+
+
+def order(markers: list[IdeMarker]):
+    """Sort key that keeps the recorded sections in marker order, whichever server answered them."""
+    index = {marker.title: number for number, marker in enumerate(markers)}
+    return lambda title: index[title]
 
 
 # --- main ------------------------------------------------------------------------------------------------------
@@ -315,37 +456,51 @@ def main() -> int:
     target = Target.from_args(args)
     python_version = target.python_version
 
+    # Add-ons whose markers need Blender's own startup scripts (`bl_operators`, `bl_ui`) on the search path, as an
+    # add-on developer has them when they point ty at a Blender install. Their markers get a server of their own.
+    startup_rels = {a.rel for a in selected if f"{a.feature}/{a.name}" in STARTUP_ADDONS}
+    startup = worktree_path(args.version) / "scripts" / "startup"
+    if startup_rels and not startup.is_dir():
+        raise StepError(f"{startup} is missing: generate the stubs for {args.version} first (it checks out the source)")
+    groups: dict[bool, list[IdeMarker]] = {}
+    for marker in markers:
+        groups.setdefault(any(marker.path.startswith(rel + "/") for rel in startup_rels), []).append(marker)
+
     changed = False
     for generator, stubs in target.stubs.items():
         log(
             f"Querying ty's language server (Python {python_version}, Blender {args.version}, {generator} stubs) "
             f"at {len(markers)} markers in {len(selected)} addons"
         )
-        client = start_server(target.binary, stubs, python_version)
         raw = []
         sections = {}
-        try:
-            for path in sorted({TYPECHECK_TESTS_DIR / m.path for m in markers}):
-                client.notify(
-                    "textDocument/didOpen",
-                    {
-                        "textDocument": {
-                            "uri": path.as_uri(),
-                            "languageId": "python",
-                            "version": 1,
-                            "text": path.read_text(encoding="utf-8"),
-                        }
-                    },
-                )
-            for marker in markers:
-                response = query(client, marker)
-                raw.append({"marker": marker.title, "response": response})
-                sections[marker.title] = f"````text\n{render(marker, response, stubs)}\n````"
-        finally:
-            client.close()
+        for with_startup, group in sorted(groups.items()):
+            extra = [startup] if with_startup else []
+            roots = {"<blender>": startup.parent.parent} if with_startup else {}
+            client = start_server(target.binary, stubs, python_version, extra)
+            try:
+                for path in sorted({TYPECHECK_TESTS_DIR / m.path for m in group}):
+                    client.notify(
+                        "textDocument/didOpen",
+                        {
+                            "textDocument": {
+                                "uri": path.as_uri(),
+                                "languageId": "python",
+                                "version": 1,
+                                "text": path.read_text(encoding="utf-8"),
+                            }
+                        },
+                    )
+                for marker in group:
+                    response = query(client, marker)
+                    raw.append({"marker": marker.title, "response": response})
+                    sections[marker.title] = f"````text\n{render(marker, response, stubs, roots)}\n````"
+            finally:
+                client.close()
+        sections = {title: sections[title] for title in sorted(sections, key=order(markers))}
 
         results_dir = target.results_dir(generator)
-        (results_dir / "ide.json").write_text(json.dumps(raw, indent=1), encoding="utf-8")
+        (results_dir / "ide.json").write_text(json.dumps(raw, indent=1, default=str), encoding="utf-8")
         failures = sum("FAIL" in body for body in sections.values())
         log(
             f"{len(sections) - failures} of {len(sections)} markers without a FAIL; raw responses: "
