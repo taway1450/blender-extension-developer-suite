@@ -466,13 +466,17 @@ features/navigation/nav_properties/ui.py:14:32 "count"
 ## features/navigation/nav_properties/ide_nav_properties.py | ^rename total 4 @28 | layout.prop(settings, "count")
 
 ````text
-FAIL: rename refused
+PASS
+features/navigation/nav_properties/ide_nav_properties.py:13:14 "count" -> "total"
+features/navigation/nav_properties/ide_nav_properties.py:8:28 "count" -> "total"
+features/navigation/nav_properties/props.py:8:5 "count" -> "total"
+features/navigation/nav_properties/ui.py:14:32 "count" -> "total"
 ````
 
 ## features/navigation/nav_properties/ide_nav_properties.py | ^rename-invalid 2count @28 | layout.prop(settings, "count")
 
 ````text
-FAIL: rename refused
+PASS: textDocument/rename failed: {'code': -32602, 'message': '`2count` cannot name a property: `2count` does not start with a letter'}
 ````
 
 ## features/navigation/nav_properties/ide_nav_properties.py | ^definition nav_weight @22 | layout.prop(ob, "nav_weight")
@@ -497,7 +501,13 @@ features/navigation/nav_properties/ui.py:18:30 "nav_weight"
 ## features/navigation/nav_properties/ide_nav_properties.py | ^rename nav_mass 6 @22 | layout.prop(ob, "nav_weight")
 
 ````text
-FAIL: rename refused
+PASS
+features/navigation/nav_properties/ide_nav_properties.py:14:22 "nav_weight" -> "nav_mass"
+features/navigation/nav_properties/ide_nav_properties.py:18:25 "nav_weight" -> "nav_mass"
+features/navigation/nav_properties/props.py:32:28 "nav_weight" -> "nav_mass"
+features/navigation/nav_properties/props.py:53:22 "nav_weight" -> "nav_mass"
+features/navigation/nav_properties/props.py:57:26 "nav_weight" -> "nav_mass"
+features/navigation/nav_properties/ui.py:18:30 "nav_weight" -> "nav_mass"
 ````
 
 ## features/navigation/nav_properties/ide_nav_properties.py | ^definition nav_weight @25 | ob.keyframe_insert("nav_weight")
@@ -543,7 +553,15 @@ features/navigation/nav_properties/ui.py:19:44 "factor"
 ## features/navigation/nav_properties/ide_nav_properties.py | ^rename amount 8 @25 | op.is_property_set("factor")
 
 ````text
-FAIL: rename refused
+PASS
+features/navigation/nav_properties/ide_nav_properties.py:26:25 "factor" -> "amount"
+features/navigation/nav_properties/ide_nav_properties.py:30:29 "factor" -> "amount"
+features/navigation/nav_properties/ide_nav_properties.py:31:40 "factor" -> "amount"
+features/navigation/nav_properties/props.py:15:20 "factor" -> "amount"
+features/navigation/nav_properties/props.py:17:5 "factor" -> "amount"
+features/navigation/nav_properties/props.py:20:38 "factor" -> "amount"
+features/navigation/nav_properties/props.py:21:18 "factor" -> "amount"
+features/navigation/nav_properties/ui.py:19:44 "factor" -> "amount"
 ````
 
 ## features/navigation/nav_properties/ide_nav_properties.py | ^definition orientation_helper @22 | layout.prop(op, "axis_forward")

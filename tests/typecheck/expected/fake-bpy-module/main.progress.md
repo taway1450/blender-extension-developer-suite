@@ -15,7 +15,7 @@ that hold without ty-blender (`# bare-ok`) and are not counted in the assert_typ
 | implied_narrowings | 8/8 | 72/72 | 25/25 | 3/3 | 0 |
 | imprecise_annotations | 3/3 | 20/20 | 5/5 | 2/2 | 0 |
 | inheritance | 81/81 | 48/48 | 19/19 | 5/5 | 0 |
-| navigation | - | - | - | 43/47 | 0 |
+| navigation | - | - | - | 47/47 | 0 |
 | operator_calls | 31/31 | 34/34 | 5/5 | 5/5 | 0 |
 | operator_properties | 54/54 | 13/13 | 11/11 | 5/5 | 0 |
 | pointer_aliases | 9/9 | 6/6 | 5/5 | 1/1 | 0 |
@@ -24,4 +24,4 @@ that hold without ty-blender (`# bare-ok`) and are not counted in the assert_typ
 | registration | 50/50 | 11/11 | 11/11 | 3/3 | 0 |
 | registration_checks | 13/13 | 39/39 | 11/11 | - | 0 |
 | type_narrowing | 66/71 | 2/2 | 26/26 | - | 3 |
-| **total** | 1094/1099 | 499/500 | 460/478 | 90/94 | 20 |
+| **total** | 1094/1099 | 499/500 | 460/478 | 94/94 | 20 |
