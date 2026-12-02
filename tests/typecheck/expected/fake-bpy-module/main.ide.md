@@ -317,7 +317,8 @@ PASS
 ## features/navigation/nav_builtin/ide_nav_builtin.py | ^definition VIEW3D_MT_add @18 | layout.menu("VIEW3D_MT_add")
 
 ````text
-FAIL: no definition
+PASS
+<stubs>/bl_ui-stubs/space_view3d/__init__.pyi:494:7 "VIEW3D_MT_add"
 ````
 
 ## features/navigation/nav_builtin/ide_nav_builtin.py | ^rename-refused @18 | layout.menu("VIEW3D_MT_add")
@@ -531,61 +532,84 @@ FAIL: no definition
 ## features/navigation/nav_ui_classes/ide_nav_ui_classes.py | ^definition NAV_UI_MT_tools @18 | layout.menu("NAV_UI_MT_tools")
 
 ````text
-FAIL: no definition
+PASS
+features/navigation/nav_ui_classes/ui.py:9:7 "NAV_UI_MT_tools"
 ````
 
 ## features/navigation/nav_ui_classes/ide_nav_ui_classes.py | ^references 6 @18 | layout.menu("NAV_UI_MT_tools")
 
 ````text
-FAIL: 0 references, expected 6
+PASS
+features/navigation/nav_ui_classes/ide_nav_ui_classes.py:19:32 "NAV_UI_MT_tools"
+features/navigation/nav_ui_classes/ide_nav_ui_classes.py:6:18 "NAV_UI_MT_tools"
+features/navigation/nav_ui_classes/ui.py:10:18 "NAV_UI_MT_tools"
+features/navigation/nav_ui_classes/ui.py:31:22 "NAV_UI_MT_tools"
+features/navigation/nav_ui_classes/ui.py:62:12 "NAV_UI_MT_tools"
+features/navigation/nav_ui_classes/ui.py:9:7 "NAV_UI_MT_tools"
 ````
 
 ## features/navigation/nav_ui_classes/ide_nav_ui_classes.py | ^rename NAV_UI_MT_tools2 4 @18 | layout.menu("NAV_UI_MT_tools")
 
 ````text
-FAIL: rename refused
+PASS
+features/navigation/nav_ui_classes/ide_nav_ui_classes.py:19:32 "NAV_UI_MT_tools" -> "NAV_UI_MT_tools2"
+features/navigation/nav_ui_classes/ide_nav_ui_classes.py:6:18 "NAV_UI_MT_tools" -> "NAV_UI_MT_tools2"
+features/navigation/nav_ui_classes/ui.py:10:18 "NAV_UI_MT_tools" -> "NAV_UI_MT_tools2"
+features/navigation/nav_ui_classes/ui.py:31:22 "NAV_UI_MT_tools" -> "NAV_UI_MT_tools2"
 ````
 
 ## features/navigation/nav_ui_classes/ide_nav_ui_classes.py | ^rename-invalid NAV_UI_tools @18 | layout.menu("NAV_UI_MT_tools")
 
 ````text
-FAIL: rename refused
+PASS: textDocument/rename failed: {'code': -32602, 'message': 'Blender refuses the idname `NAV_UI_tools`: `NAV_UI_tools` does not contain `_MT_` with a prefix and a suffix, as in `MY_MT_name`'}
 ````
 
 ## features/navigation/nav_ui_classes/ide_nav_ui_classes.py | ^definition NAV_UI_MT_more @18 | layout.menu("NAV_UI_MT_more")
 
 ````text
-FAIL: no definition
+PASS
+features/navigation/nav_ui_classes/ui.py:17:7 "NAV_UI_MT_more"
 ````
 
 ## features/navigation/nav_ui_classes/ide_nav_ui_classes.py | ^references 4 @18 | layout.menu("NAV_UI_MT_more")
 
 ````text
-FAIL: 0 references, expected 4
+PASS
+features/navigation/nav_ui_classes/ide_nav_ui_classes.py:11:18 "NAV_UI_MT_more"
+features/navigation/nav_ui_classes/ui.py:14:27 "NAV_UI_MT_more"
+features/navigation/nav_ui_classes/ui.py:17:7 "NAV_UI_MT_more"
+features/navigation/nav_ui_classes/ui.py:62:29 "NAV_UI_MT_more"
 ````
 
 ## features/navigation/nav_ui_classes/ide_nav_ui_classes.py | ^rename NAV_UI_MT_extra 4 @18 | layout.menu("NAV_UI_MT_more")
 
 ````text
-FAIL: rename refused
+PASS
+features/navigation/nav_ui_classes/ide_nav_ui_classes.py:11:18 "NAV_UI_MT_more" -> "NAV_UI_MT_extra"
+features/navigation/nav_ui_classes/ui.py:14:27 "NAV_UI_MT_more" -> "NAV_UI_MT_extra"
+features/navigation/nav_ui_classes/ui.py:17:7 "NAV_UI_MT_more" -> "NAV_UI_MT_extra"
+features/navigation/nav_ui_classes/ui.py:62:29 "NAV_UI_MT_more" -> "NAV_UI_MT_extra"
 ````
 
 ## features/navigation/nav_ui_classes/ide_nav_ui_classes.py | ^definition NAV_UI_PT_options @21 | layout.popover("NAV_UI_PT_options")
 
 ````text
-FAIL: no definition
+PASS
+features/navigation/nav_ui_classes/ui.py:37:7 "NAV_UI_PT_options"
 ````
 
 ## features/navigation/nav_ui_classes/ide_nav_ui_classes.py | ^definition NAV_UI_UL_items @27 | layout.template_list("NAV_UI_UL_items", "", scene, "nav_ui_items", scene, "nav_ui_index")
 
 ````text
-FAIL: no definition
+PASS
+features/navigation/nav_ui_classes/ui.py:57:7 "NAV_UI_UL_items"
 ````
 
 ## features/navigation/nav_ui_classes/ide_nav_ui_classes.py | ^definition NAV_UI_MT_tools @32 | bpy.ops.wm.call_menu(name="NAV_UI_MT_tools")
 
 ````text
-FAIL: no definition
+PASS
+features/navigation/nav_ui_classes/ui.py:9:7 "NAV_UI_MT_tools"
 ````
 
 ## features/navigation/nav_ui_classes/ide_nav_ui_classes.py | ^definition-none @18 | layout.menu("NAV_UI_MT_missing")
@@ -603,7 +627,8 @@ PASS
 ## features/navigation/nav_ui_classes/ide_nav_ui_classes.py | ^definition NAV_UI_PT_main @21 | bl_parent_id = "NAV_UI_PT_main"
 
 ````text
-FAIL: no definition
+PASS
+features/navigation/nav_ui_classes/ui.py:24:7 "NAV_UI_PT_main"
 ````
 
 ## features/operator_calls/opcall_basic/ide_opcall_basic.py | ^signature @30 | bpy.ops.opcall_basic.all()
