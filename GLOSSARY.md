@@ -55,7 +55,7 @@ A Property declaration used as the annotation of a class member on a Property ho
 A Property declaration assigned to a Blender class at runtime (`bpy.types.Scene.x = IntProperty()`), giving every instance of that class the property.
 
 **Visible add-on**:
-An add-on whose registrations a file reads as if they were its own add-on's, in lookup order: its own add-on, the add-ons its manifest declares (`[tool.blender] uses = ["cycles"]`), every Workspace add-on under `[blender] addon-visibility = "workspace"`, the startup packages Blender always loads (`bl_operators`), and the add-ons Blender enables by default (`cycles`, reported as an assumption). Not transitive: what a visible add-on declares stays unseen.
+An add-on whose registrations a file reads as if they were its own add-on's, in lookup order: its own add-on, the add-ons its manifest declares (`[tool.blender] uses = ["cycles"]`), every Workspace add-on under `[blender] addon-visibility = "workspace"` (the default, except under `strictness = "strict"`), the startup packages Blender always loads (`bl_operators`), and the add-ons Blender enables by default (`cycles`, reported as an assumption). Not transitive: what a visible add-on declares stays unseen.
 
 **Workspace add-on**:
 An add-on that is a top-level module of the project's own code (a first-party root), found from its manifest, its `bl_info` or `[tool.blender] addons` in a `pyproject.toml`. Only a workspace add-on's names can be renamed.

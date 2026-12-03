@@ -42,6 +42,7 @@ from __future__ import annotations
 import argparse
 import ast
 import os
+import re
 import shutil
 import textwrap
 from dataclasses import dataclass
@@ -309,6 +310,14 @@ def link_tree(source: Path, target: Path) -> None:
 
 # --- the oracle project -------------------------------------------------------------------------------------------
 
+# The fork's `[blender]` table, up to the next table: stock ty rejects it, and the oracle reads no Blender registration.
+BLENDER_TABLE = re.compile(r"^\[blender\]\n(?:(?!\[).*\n)*", re.MULTILINE)
+
+
+def stock_ty_toml(text: str) -> str:
+    """tests/typecheck/ty.toml without its `[blender]` table, which stock ty does not know."""
+    return BLENDER_TABLE.sub("", text)
+
 
 def build_project(addon: Addon, target: Path) -> None:
     """A copy of tests/typecheck (ty.toml and all features, so imports of other addons resolve) with the reference
@@ -316,7 +325,9 @@ def build_project(addon: Addon, target: Path) -> None:
     if target.exists():
         shutil.rmtree(target)
     target.mkdir(parents=True)
-    shutil.copy2(TYPECHECK_TESTS_DIR / "ty.toml", target / "ty.toml")
+    (target / "ty.toml").write_text(
+        stock_ty_toml((TYPECHECK_TESTS_DIR / "ty.toml").read_text(encoding="utf-8")), encoding="utf-8"
+    )
     shutil.copytree(FEATURES_DIR, target / "features", ignore=shutil.ignore_patterns("__pycache__"))
     used = [other for other in all_addons() if other.module in addon.uses]
     for stubbed in [addon, *used]:
@@ -369,11 +380,16 @@ BareKey = tuple[str, str]  # path and line key of a marker, the same on every ge
 
 def bare_run(ty: list[str], addons: list[Addon], stubs: Path, python_version: str) -> dict[BareKey, MarkerResult]:
     """Stock ty on the add-ons as they are, with nothing but the bpy stubs: no oracle baseline, no reference stubs."""
+    config = CACHE_DIR / "typecheck-oracle" / "bare-ty.toml"
+    config.parent.mkdir(parents=True, exist_ok=True)
+    config.write_text(stock_ty_toml((TYPECHECK_TESTS_DIR / "ty.toml").read_text(encoding="utf-8")), encoding="utf-8")
     cmd = [
         *ty,
         "check",
         "--project",
         TYPECHECK_TESTS_DIR,
+        "--config-file",
+        config,
         "--python-version",
         python_version,
         "--extra-search-path",
@@ -383,7 +399,11 @@ def bare_run(ty: list[str], addons: list[Addon], stubs: Path, python_version: st
         "--no-progress",
         *(a.path for a in addons),
     ]
-    results = evaluate(addons, parse_diagnostics(run_ty(cmd, TYPECHECK_TESTS_DIR)))
+    # The config's own warnings (the fork's rule names are unknown to stock ty) are about no add-on.
+    output = "".join(
+        line for line in run_ty(cmd, TYPECHECK_TESTS_DIR).splitlines(keepends=True) if not line.startswith(str(config))
+    )
+    results = evaluate(addons, parse_diagnostics(output))
     return {(m.marker.path, m.marker.key): m for r in results for m in bare_hits(r)}
 
 

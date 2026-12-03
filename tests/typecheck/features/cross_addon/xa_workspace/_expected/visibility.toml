@@ -1,2 +1,3 @@
-# Checked in a project of its own with `[blender] addon-visibility = "workspace"` (check:features).
-addon-visibility = "workspace"
+# Checked in a project of its own with `[blender] strictness = "default"` and no `addon-visibility`, which the preset
+# then makes `"workspace"` (check:features).
+strictness = "default"

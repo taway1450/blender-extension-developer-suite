@@ -35,6 +35,12 @@ root = [
 # Reference stubs for check:oracle, not part of the addons.
 exclude = ["**/_expected/**"]
 
+[blender]
+# Every feature-test add-on is a workspace add-on of this one project, so each sees only the add-ons it declares, as
+# under `strictness = "strict"`; the default (`"workspace"`) would make each one see all the others. An add-on with
+# `_expected/visibility.toml` is checked apart under the setting it gives (scripts/_visibility.py).
+addon-visibility = "declared"
+
 [rules]
 # An expected error (`# ty: ignore[rule]`) that ty no longer reports is a failure.
 unused-ignore-comment = "error"

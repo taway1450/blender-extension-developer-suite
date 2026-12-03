@@ -1,0 +1,3 @@
+# Checked in a project of its own with `[blender] strictness = "strict"` and no `addon-visibility`, which the preset
+# then makes `"declared"` (check:features).
+strictness = "strict"

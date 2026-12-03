@@ -112,12 +112,14 @@ The `blender-*` rules ty-blender is to add:
 
 ### Add-on visibility (`_expected/visibility.toml`)
 
-Every add-on here is a workspace add-on of the one ty project in `tests/typecheck`, so a run with
-`[blender] addon-visibility = "workspace"` would make each one visible to all the others. An add-on with
-`_expected/visibility.toml` is checked apart instead: `check:features` copies its feature folder (all its add-ons, so
-that the add-ons it uses are workspace add-ons too) into a project of its own, runs ty there with
-`--config blender.addon-visibility="<value>"`, and judges the add-on's markers from that run alone. The main run
-leaves it out. `check:ide` queries it in the main project.
+Every add-on here is a workspace add-on of the one ty project in `tests/typecheck`, so that project sets
+`[blender] addon-visibility = "declared"`: under `"workspace"`, the default unless `strictness = "strict"`, each
+add-on would see all the others. An add-on with `_expected/visibility.toml` is checked apart instead: `check:features`
+copies its feature folder (all its add-ons, so that the add-ons it uses are workspace add-ons too) into a project of
+its own without that `addon-visibility`, runs ty there with the one setting the file gives
+(`--config blender.addon-visibility="<value>"`, or `blender.strictness` to check the visibility a preset implies), and
+judges the add-on's markers from that run alone. The main run leaves it out. `check:ide` queries it in the main
+project.
 
 ```toml
 addon-visibility = "workspace"

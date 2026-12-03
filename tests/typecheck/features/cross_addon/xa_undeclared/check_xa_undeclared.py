@@ -1,5 +1,5 @@
-"""xa_core is a workspace add-on the add-on does not declare: under `addon-visibility = "declared"` its names stay
-unknown."""
+"""xa_core is a workspace add-on the add-on does not declare: under `addon-visibility = "declared"`, the default under
+`strictness = "strict"`, its names stay unknown."""
 
 from __future__ import annotations
 

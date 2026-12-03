@@ -7,6 +7,8 @@ from typing import Literal, assert_type
 import bpy
 from bpy.types import Context, KeyMap, Object, Scene
 
+from legacy_renamer.props import RenamerSettings
+
 from .settings import (
     BatchExportAndImportPreferences,
     BatchSettings,
@@ -33,8 +35,9 @@ def another_addon(scene: Scene, ob: Object) -> None:
     # demo: registration_checks
     assert_type(ob.is_scatter_copy, bool)
     assert_type(scene.scatter_tools.count, int)
-    # Legacy Renamer is not named there.
-    scene.legacy_renamer  # ty: ignore[missing-attribute]
+    # Legacy Renamer is not named there, but it is a workspace add-on: under the default
+    # `[blender] addon-visibility` (`"workspace"` unless `strictness = "strict"`), it is known too.
+    assert_type(scene.legacy_renamer, RenamerSettings)
 
 
 def preferences(context: Context) -> None:

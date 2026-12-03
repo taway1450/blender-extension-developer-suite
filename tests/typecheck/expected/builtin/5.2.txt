@@ -849,6 +849,8 @@ features/cross_addon/xa_user/__init__.py | invalid-argument-type | layout.prop(c
 features/cross_addon/xa_user/__init__.py | invalid-argument-type | layout.prop(context.object, "xa_core_weight")
 features/cross_addon/xa_user/check_xa_user.py | invalid-argument-type | layout.template_list("XA_CORE_UL_items", "", scene, "objects", scene, "frame_current")
 features/cross_addon/xa_workspace/__init__.py | blender-imprecise-callback-parameter | def draw(self, context: Context) -> None:
+features/cross_addon/xa_workspace/__init__.py | invalid-argument-type | bpy.utils.register_class(XA_WORKSPACE_OT_sync_twice)
+features/cross_addon/xa_workspace/__init__.py | invalid-argument-type | bpy.utils.unregister_class(XA_WORKSPACE_OT_sync_twice)
 features/implied_narrowings/nar_bl_context/__init__.py | missing-union-attribute | assert_type(context.object, Object)  # ty: ignore[blender-narrowed-by-bl-context]
 features/implied_narrowings/nar_bl_context/__init__.py | unused-ignore-comment | assert_type(context.object, Object)  # ty: ignore[blender-narrowed-by-bl-context]
 features/implied_narrowings/nar_bl_context/__init__.py | missing-union-attribute | ob = context.object  # ty: ignore[blender-narrowed-by-bl-context]

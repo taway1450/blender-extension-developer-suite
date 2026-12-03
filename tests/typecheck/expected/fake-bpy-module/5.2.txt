@@ -615,6 +615,8 @@ features/cross_addon/xa_legacy/__init__.py | blender-imprecise-callback-paramete
 features/cross_addon/xa_undeclared/__init__.py | blender-imprecise-callback-parameter | def draw(self, context: Context) -> None:
 features/cross_addon/xa_user/__init__.py | blender-imprecise-callback-parameter | def draw(self, context: Context) -> None:
 features/cross_addon/xa_workspace/__init__.py | blender-imprecise-callback-parameter | def draw(self, context: Context) -> None:
+features/cross_addon/xa_workspace/__init__.py | invalid-argument-type | bpy.utils.register_class(XA_WORKSPACE_OT_sync_twice)
+features/cross_addon/xa_workspace/__init__.py | invalid-argument-type | bpy.utils.unregister_class(XA_WORKSPACE_OT_sync_twice)
 features/implied_narrowings/nar_bl_context/__init__.py | missing-union-attribute | assert_type(context.object, Object)  # ty: ignore[blender-narrowed-by-bl-context]
 features/implied_narrowings/nar_bl_context/__init__.py | missing-union-attribute | ob = context.object  # ty: ignore[blender-narrowed-by-bl-context]
 features/implied_narrowings/nar_bl_context/__init__.py | missing-union-attribute | self.layout.label(text=context.object.name)  # ty: ignore[blender-narrowed-by-poll]

@@ -19,7 +19,7 @@ addons/preferences_before_registration/__init__.py | missing-union-attribute | e
 addons/preferences_idname | checked | 76d3948cf510
 addons/refused_manifest | checked | e0c0570662ff
 addons/reload_guard | checked | 343249fa9d23
-addons/undeclared_dependency | checked | 6d3a7728d985
+addons/undeclared_dependency | checked | 6914346b37c3
 blend-files/custom_property.py | checked | 0d06e46c0f9e
 blend-files/id_properties_ui.py | checked | 5eda09946bc8
 blend-files/id_properties_ui.py | missing-module-member | from idprop.types import IDPropertyUIManager

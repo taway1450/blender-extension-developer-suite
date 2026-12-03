@@ -20,6 +20,11 @@ root = [
 ]
 # END generated roots
 
+[blender]
+# Every catalog entry is a workspace add-on of this one project, so each sees only the add-ons it declares, as under
+# `strictness = "strict"`; the default (`"workspace"`) would make each one see all the others.
+addon-visibility = "declared"
+
 [rules]
 # The markers rely on these (see tests/typecheck/README.md): an expected error (`# ty: ignore[rule]`) that ty no
 # longer reports is a failure, and so is a wrong assert_type.

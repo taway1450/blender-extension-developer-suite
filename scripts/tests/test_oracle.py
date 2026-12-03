@@ -6,7 +6,7 @@ from test_features import evaluated
 from _common import TYPECHECK_TESTS_DIR
 from _features import Addon, AddonResult, Diagnostic, MarkerResult
 from _markers import ASSERT_FAILURE, UNKNOWN_RULE, UNUSED_IGNORE, parse_type_file
-from check_oracle import bare_hits, judge
+from check_oracle import bare_hits, judge, stock_ty_toml
 
 
 def test_judge_fails_on_check_file_markers_and_diagnostics_stock_ty_can_satisfy():
@@ -79,3 +79,8 @@ def test_bare_hits_are_the_markers_that_hold_without_the_checker():
 def test_nothing_holds_when_every_line_fails():
     failing = {line: [ASSERT_FAILURE] for line in (1, 2, 3, 10)} | {line: [UNUSED_IGNORE] for line in (5, 6, 7, 8)}
     assert hit_lines(bare_result(failing)) == []
+
+
+def test_the_oracle_project_drops_the_blender_table():
+    text = '[environment]\nroot = ["a"]\n\n[blender]\n# why\naddon-visibility = "declared"\n\n[rules]\nx = "error"\n'
+    assert stock_ty_toml(text) == '[environment]\nroot = ["a"]\n\n[rules]\nx = "error"\n'
