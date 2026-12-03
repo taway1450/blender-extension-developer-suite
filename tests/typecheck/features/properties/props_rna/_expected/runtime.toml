@@ -1,0 +1,44 @@
+[[probe]]
+code = "hasattr(bpy.types.Scene, 'frame_start')"
+expect = false
+reason = "an RNA property is an attribute of each instance, not of the class"
+
+[[probe]]
+code = "hasattr(bpy.types.Object, 'pass_index')"
+expect = false
+reason = "an RNA property is an attribute of each instance, not of the class"
+
+[[probe]]
+code = "hasattr(bpy.types.PROPS_RNA_OT_run, 'bl_description')"
+expect = false
+reason = "registering an operator leaves an RNA property its body does not set off the class"
+
+[[probe]]
+code = "bpy.types.PROPS_RNA_OT_run.bl_label"
+expect = "Run"
+reason = "a value the class body sets stays a class attribute"
+
+[[probe]]
+code = "type(bpy.types.Object.children).__name__"
+expect = "property"
+reason = "a member _bpy_types.py defines is on the class"
+
+[[probe]]
+code = "[hasattr(bpy.types.Scene, 'frame_set'), hasattr(bpy.types.Panel, 'poll'), hasattr(bpy.types.Operator, 'bl_rna_get_subclass')]"
+expect = "[False, False, True]"
+reason = "of the RNA functions, only the static and class methods that are not callbacks are on the class (pyrna_subtype_set_rna)"
+
+[[probe]]
+code = "type(bpy.types.WindowManager.addon_filter).__name__"
+expect = "_PropertyDeferred"
+reason = "a property Blender's startup scripts register is the declaration on the class"
+
+[[probe]]
+code = "str(sorted(f'{n}.{p.identifier}' for n in dir(bpy.types) if isinstance(getattr(bpy.types, n), type) and hasattr(getattr(bpy.types, n), 'bl_rna') for p in getattr(bpy.types, n).bl_rna.properties if p.is_runtime and p.identifier in vars(getattr(bpy.types, n))))"
+expect = "['Camera.cycles_custom', 'Curve.cycles', 'Light.cycles', 'Material.cycles', 'Mesh.cycles', 'MetaBall.cycles', 'Object.active_selection_set', 'Object.cycles', 'Object.selection_sets', 'Scene.cycles', 'Scene.cycles_curves', 'View3DShading.cycles', 'ViewLayer.cycles', 'WindowManager.addon_filter', 'WindowManager.addon_search', 'WindowManager.addon_support', 'WindowManager.addon_tags', 'WindowManager.asset_path_dummy', 'WindowManager.extension_repo_filter', 'WindowManager.extension_search', 'WindowManager.extension_show_panel_available', 'WindowManager.extension_show_panel_installed', 'WindowManager.extension_tags', 'WindowManager.extension_type', 'WindowManager.extension_use_filter', 'WindowManager.poselib_previous_action', 'WindowManager.preset_name', 'WorkSpace.active_addon', 'World.cycles', 'World.cycles_visibility']"
+reason = "the properties Blender's startup packages and default add-ons register on built-in structs: STARTUP_REGISTRATIONS in ty_blender's class_members.rs, which a class read finds as the declaration"
+
+[[probe]]
+code = "bpy.types.PROPS_RNA_OT_run.is_registered"
+expect = true
+reason = "is_registered is a property of the metaclass of the registrable structs, which a class read finds"

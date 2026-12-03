@@ -1260,6 +1260,11 @@ features/properties/props_rna/check_props_rna.py | missing-attribute | assert_ty
 features/properties/props_rna/check_props_rna.py | type-assertion-failure | assert_type(settings.bl_rna.properties["count"], IntProperty)  # oracle-skip: typed by the key
 features/properties/props_rna/check_props_rna.py | missing-attribute | assert_type(PROPS_RNA_Settings.bl_rna.properties["flags"], EnumProperty)  # oracle-skip: typed by the key
 features/properties/props_rna/check_props_rna.py | type-assertion-failure | assert_type(PROPS_RNA_Settings.bl_rna.properties["flags"], EnumProperty)  # oracle-skip: typed by the key
+features/properties/props_rna/check_props_rna.py | missing-attribute | assert_type(Scene.bl_rna, Struct)  # oracle-skip: Blender 5.2's stubs lack bl_rna  # bare-ok: bl_rna is a class attribute of every struct
+features/properties/props_rna/check_props_rna.py | type-assertion-failure | assert_type(Scene.bl_rna, Struct)  # oracle-skip: Blender 5.2's stubs lack bl_rna  # bare-ok: bl_rna is a class attribute of every struct
+features/properties/props_rna/check_props_rna.py | missing-attribute | assert_type(Scene.bl_rna.properties["frame_start"], IntProperty)  # oracle-skip: typed by the key
+features/properties/props_rna/check_props_rna.py | type-assertion-failure | assert_type(Scene.bl_rna.properties["frame_start"], IntProperty)  # oracle-skip: typed by the key
+features/properties/props_rna/check_props_rna.py | missing-attribute | PROPS_RNA_OT_run.is_registered  # oracle-skip: Blender 5.2's builtin stubs lack the metaclass's is_registered
 features/registration/reg_conditional/__init__.py | missing-attribute | if cls.is_registered:
 features/registration_checks/regchk_unregister_leak/__init__.py | missing-attribute | bpy.types.VIEW3D_MT_object.append(draw_menu)
 features/registration_checks/regchk_unregister_leak/__init__.py | missing-attribute | bpy.types.VIEW3D_MT_object.append(draw_leaked_menu)  # ty: ignore[blender-unregister-mismatch]

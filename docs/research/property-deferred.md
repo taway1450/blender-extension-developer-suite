@@ -26,7 +26,18 @@ Conventions:
   and gets help lines (`member.rs` `on_instance_only_attribute`): the value is on each instance and the declaration
   in `<declaring class>.__annotations__["name"]`, and in a `poll` classmethod that Blender calls it without an
   instance. It also covers `cls.count` and `type(self).count`, which ty types as `type[Self]`.
-- Not done: the third row of 4.2 (built-in RNA properties on the class) and the rules of 4.3.
+- Checker (4.2, third row): a class read of a built-in RNA property (`Scene.frame_start`, `cls.bl_description` in
+  `poll`) is `missing-attribute`, with a help line naming `<struct>.bl_rna.properties["name"]`
+  (`rna_class_reads.rs`). An RNA property is an annotated attribute of a `bpy.types` stub class. The class
+  attributes are excluded: `bl_rna`, `id_data` and the members `_bpy_types.py` defines (`ty_blender`'s
+  `class_members.rs`). So is a read through a stub class with an empty body (`VIEW3D_MT_add`, registered by
+  Blender's scripts). The properties Blender's startup packages and default add-ons register (`addon_filter`,
+  `Scene.cycles`), which the builtin and runtime stubs declare like RNA properties, give `_PropertyDeferred`. The
+  `props_rna` probes check the list against `Property.is_runtime` in Blender.
+- Found on the way: RNA instance methods (`Scene.frame_set`) and registration callbacks (`Panel.poll`) are not class
+  attributes either. Only static and class methods that are not callbacks are (`pyrna_subtype_set_rna`,
+  `bpy_rna.cc:8560-8575`). ty still accepts `Scene.frame_set`.
+- Not done: RNA instance methods read on the class, and the rules of 4.3.
 
 ---
 
