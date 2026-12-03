@@ -52,7 +52,7 @@ context/guaranteed_members.py | type-assertion-failure | assert_type(context.sce
 context/guaranteed_members.py | missing-union-attribute | assert_type(context.view_layer, ViewLayer)
 context/guaranteed_members.py | type-assertion-failure | assert_type(context.view_layer, ViewLayer)
 context/handler_context.py | checked | 666d433d0846
-context/import_time_context.py | checked | f7a31afc7da5
+context/import_time_context.py | checked | 23bf4be8744b
 context/menu_poll_editor.py | checked | 188115c1174b
 context/menu_poll_editor.py | missing-union-attribute | assert_type(context.area, Area)  # ty: ignore[blender-assumed-editor-member]
 context/menu_poll_editor.py | type-assertion-failure | assert_type(context.area, Area)  # ty: ignore[blender-assumed-editor-member]
@@ -128,8 +128,7 @@ hazards/draw_write.py | missing-union-attribute | self.layout.prop(context.scene
 hazards/draw_write.py | missing-union-attribute | context.scene.frame_current = 1  # ty: ignore[invalid-assignment]
 hazards/edit_mode_mesh.py | checked | c2808f93ef40
 hazards/edit_mode_mesh.py | not-iterable | return sum(v.select for v in edit.verts)
-hazards/restricted_data.py | checked | 50a0dbff6158
-hazards/restricted_data.py | unused-ignore-comment | print(len(bpy.data.objects))  # ty: ignore[missing-attribute]
+hazards/restricted_data.py | checked | d5a1fb788d64
 hazards/thread_access.py | checked | 1e18b8880e1a
 hazards/undo_reference.py | checked | 5b277764a7d8
 hazards/undo_reference.py | invalid-assignment | REMEMBERED["last"] = context.scene  # may point to freed data after an undo
@@ -260,7 +259,7 @@ tooling/class_names.py | checked | 734be7d66412
 tooling/mutable_class_default.py | checked | 6090d429d236
 tooling/quoted_annotation_key.py | checked | 192cd37612da
 tooling/reload_guard_names | checked | 42963bfc450b
-tooling/rule_levels.py | checked | 70039fc489ab
+tooling/rule_levels.py | checked | 1a2f450b85ac
 tooling/strictness_presets.py | checked | 7191a7b3926b
 tooling/undefined_annotation_key.py | checked | e58305b3606d
 ui/appended_popover.py | checked | 7e9b2ece7f5a

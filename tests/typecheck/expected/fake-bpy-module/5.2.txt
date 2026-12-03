@@ -161,8 +161,8 @@ features/api_types/api_stub_gaps/check_api_stub_gaps.py | missing-attribute | as
 features/api_types/api_stub_gaps/check_api_stub_gaps.py | type-assertion-failure | assert_type(node.rna_type, Struct)  # bare-ok: a stub fact: a node's too
 features/api_types/api_stub_gaps/check_api_stub_gaps.py | missing-attribute | assert_type(data.rna_type, Struct)  # bare-ok: a stub fact: and bpy.data's
 features/api_types/api_stub_gaps/check_api_stub_gaps.py | type-assertion-failure | assert_type(data.rna_type, Struct)  # bare-ok: a stub fact: and bpy.data's
-features/api_types/api_stub_gaps/check_api_stub_gaps.py | missing-attribute | ob.rna_type = node.rna_type  # ty: ignore[invalid-assignment]  # a stub fact: a read-only attribute can't be assigned
-features/api_types/api_stub_gaps/check_api_stub_gaps.py | unused-ignore-comment | ob.rna_type = node.rna_type  # ty: ignore[invalid-assignment]  # a stub fact: a read-only attribute can't be assigned
+features/api_types/api_stub_gaps/check_api_stub_gaps.py | missing-attribute | ob.rna_type = node.rna_type  # ty: ignore[invalid-assignment]  # bare-ok: a stub fact: a read-only attribute can't be assigned
+features/api_types/api_stub_gaps/check_api_stub_gaps.py | unused-ignore-comment | ob.rna_type = node.rna_type  # ty: ignore[invalid-assignment]  # bare-ok: a stub fact: a read-only attribute can't be assigned
 features/api_types/api_stub_gaps/check_api_stub_gaps.py | invalid-argument-type | bmesh.ops.triangulate(bm, faces=bm.faces)  # a stub fact: an element buffer takes the mesh's sequence of its type
 features/api_types/api_stub_gaps/check_api_stub_gaps.py | invalid-argument-type | bmesh.ops.delete(bm, geom=bm.verts[:] + bm.edges[:])  # a stub fact: or a list of some of the element types it takes
 features/api_types/api_stub_gaps/check_api_stub_gaps.py | missing-attribute | assert_type(bpy.utils.system_resource('SCRIPTS'), str)  # bare-ok: a stub fact: public, though not in __all__
@@ -869,6 +869,7 @@ features/properties/props_hosts/__init__.py | missing-union-attribute | layout.l
 features/properties/props_hosts/__init__.py | missing-union-attribute | layout.label(text=text)
 features/properties/props_hosts/__init__.py | invalid-argument-type | bpy.utils.register_class(cls)
 features/properties/props_hosts/__init__.py | invalid-argument-type | bpy.utils.unregister_class(cls)
+features/registration_checks/regchk_restricted/__init__.py | missing-union-attribute | print(bpy.context.preferences.view.ui_scale, len(bpy.context.window_manager.windows))
 features/registration_checks/regchk_uses/__init__.py | missing-attribute | context.scene.regchk_uses_provider.samples += 1
 features/registration_checks/regchk_uses/__init__.py | missing-union-attribute | context.scene.regchk_uses_provider.samples += 1
 features/type_narrowing/narrow_area_type/__init__.py | type-assertion-failure | assert_type(space, SpaceView3D)  # oracle-skip: narrowed by the area's Type tag

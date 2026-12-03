@@ -45,7 +45,7 @@ def node(node: INH_OVERRIDES_Node, context: Context, layout: UILayout) -> None:
 OTHER_PANELS: list[Panel] = []
 
 
-class CheckLayoutPanel(Panel):  # ty: ignore[blender-unregistered-class]
+class CheckLayoutPanel(Panel):
     def draw(this, context):  # the first parameter, whatever its name, is the panel being drawn
         assert_type(this.layout, UILayout)  # oracle-skip: a class defined in the check file
         layout = this.layout
@@ -57,7 +57,7 @@ class CheckLayoutPanel(Panel):  # ty: ignore[blender-unregistered-class]
         assert_type(self.layout, UILayout)  # oracle-skip: a class defined in the check file
 
 
-class INH_OVERRIDES_MT_check_layout(Menu):  # ty: ignore[blender-unregistered-class]
+class INH_OVERRIDES_MT_check_layout(Menu):
     bl_label = "Check layout"
 
     def draw(self, context):
@@ -67,7 +67,7 @@ class INH_OVERRIDES_MT_check_layout(Menu):  # ty: ignore[blender-unregistered-cl
         assert_type(self.layout, UILayout)  # oracle-skip: a class defined in the check file
 
 
-class INH_OVERRIDES_HT_check_layout(Header):  # ty: ignore[blender-unregistered-class]
+class INH_OVERRIDES_HT_check_layout(Header):
     bl_space_type = "VIEW_3D"
 
     def draw(self, context):
@@ -77,7 +77,7 @@ class INH_OVERRIDES_HT_check_layout(Header):  # ty: ignore[blender-unregistered-
         assert_type(self.layout, UILayout)  # oracle-skip: a class defined in the check file
 
 
-class INH_OVERRIDES_OT_check_layout(Operator):  # ty: ignore[blender-unregistered-class]
+class INH_OVERRIDES_OT_check_layout(Operator):
     bl_idname = "inh_overrides.check_layout"
     bl_label = "Check layout"
 

@@ -28,7 +28,7 @@ context/bl_context_tab.py | checked | ad6eb0aa5daa
 context/editor_space.py | checked | 73699f8645da
 context/guaranteed_members.py | checked | f9b5562ac580
 context/handler_context.py | checked | 666d433d0846
-context/import_time_context.py | checked | f7a31afc7da5
+context/import_time_context.py | checked | 23bf4be8744b
 context/menu_poll_editor.py | checked | 188115c1174b
 context/menu_prefix.py | checked | 473070af26bd
 context/mode_poll.py | checked | 2efa8326490f
@@ -56,8 +56,7 @@ hazards/callback_operator.py | checked | 6b21d12738b6
 hazards/draw_write.py | checked | effd31884f80
 hazards/draw_write.py | unused-ignore-comment | context.scene.frame_current = 1  # ty: ignore[invalid-assignment]
 hazards/edit_mode_mesh.py | checked | c2808f93ef40
-hazards/restricted_data.py | checked | 50a0dbff6158
-hazards/restricted_data.py | unused-ignore-comment | print(len(bpy.data.objects))  # ty: ignore[missing-attribute]
+hazards/restricted_data.py | checked | d5a1fb788d64
 hazards/thread_access.py | checked | 1e18b8880e1a
 hazards/undo_reference.py | checked | 5b277764a7d8
 inheritance/class_variable.py | checked | 32f880d5ae03
@@ -150,7 +149,7 @@ tooling/class_names.py | checked | 734be7d66412
 tooling/mutable_class_default.py | checked | 6090d429d236
 tooling/quoted_annotation_key.py | checked | 192cd37612da
 tooling/reload_guard_names | checked | 42963bfc450b
-tooling/rule_levels.py | checked | 70039fc489ab
+tooling/rule_levels.py | checked | 1a2f450b85ac
 tooling/strictness_presets.py | checked | 7191a7b3926b
 tooling/undefined_annotation_key.py | checked | e58305b3606d
 ui/appended_popover.py | checked | 7e9b2ece7f5a

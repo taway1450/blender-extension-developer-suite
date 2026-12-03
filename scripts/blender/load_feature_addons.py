@@ -3,12 +3,16 @@
 Usage (inside Blender):
   blender --background --factory-startup --python load_feature_addons.py -- <json file with the addons> <output json>
 
-The input is a list of {"name", "root", "module", "with", "probes"}; each addon is imported as the top-level module
+The input is a list of {"name", "root", "module", "with", "probes", "startup"}; each addon is imported as the top-level module
 ``module`` from ``root`` and its ``register()`` and ``unregister()`` are called, after the ``register()`` of each
-module in ``with`` (add-ons it uses, from the same ``root``) and before their ``unregister()``. Between the two, each probe's
+module in ``with`` (add-ons it uses, from the same ``root``) and before their ``unregister()``. The import and
+``register()`` run in Blender's restricted state, as ``addon_utils.enable`` runs them: ``bpy.context`` has only
+``window_manager`` and ``preferences``, and ``bpy.data`` has nothing (``_bpy_restrict_state.RestrictBlend``).
+``unregister()`` runs without it, as in ``addon_utils.disable``. Between the two, each probe's
 ``code`` (a Python expression) is evaluated with ``bpy``, ``addon`` (the addon module) and the helpers below as
 names; its result, or ``"raises"`` if it raises, is recorded. The output records per addon whether that worked,
-the error otherwise, and the probe results.
+the error otherwise, and the probe results. A startup unit ("startup": true) may have no ``register()`` or
+``unregister()``, as ``bpy.utils.load_scripts`` calls them only when they exist.
 """
 
 from __future__ import annotations
@@ -19,6 +23,7 @@ import sys
 import traceback
 
 import bpy
+from _bpy_restrict_state import RestrictBlend
 
 
 def healthy(cls: type) -> bool:
@@ -59,8 +64,9 @@ def load(addon: dict) -> dict:
     used = []
     try:
         for name in addon.get("with", []):
-            module = importlib.import_module(name)
-            module.register()
+            with RestrictBlend():
+                module = importlib.import_module(name)
+                module.register()
             used.append(module)
     except Exception:
         result.update(stage="import", error="registering an add-on it uses: " + traceback.format_exc(limit=3))
@@ -72,19 +78,32 @@ def load(addon: dict) -> dict:
             module.unregister()
 
 
+def call_stage(stage: str, func) -> None:
+    """Call ``register()`` in Blender's restricted state and ``unregister()`` without it; a startup unit's missing
+    entry point (``func`` is None) is skipped, as ``bpy.utils.load_scripts`` skips it."""
+    if func is None:
+        return
+    if stage == "register":
+        with RestrictBlend():
+            func()
+    else:
+        func()
+
+
 def load_addon(addon: dict, result: dict) -> dict:
     try:
-        module = importlib.import_module(addon["module"])
+        with RestrictBlend():
+            module = importlib.import_module(addon["module"])
     except Exception:
         result.update(stage="import", error=traceback.format_exc(limit=3))
         return result
     for stage in ("register", "unregister"):
         func = getattr(module, stage, None)
-        if func is None:
+        if func is None and not addon.get("startup"):
             result.update(stage=stage, error=f"{addon['module']} has no {stage}()")
             return result
         try:
-            func()
+            call_stage(stage, func)
         except Exception:
             result.update(stage=stage, error=traceback.format_exc(limit=3))
             return result

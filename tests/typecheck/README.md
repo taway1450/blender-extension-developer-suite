@@ -102,7 +102,7 @@ The `blender-*` rules ty-blender is to add:
 | --- | --- |
 | `blender-invalid-register`, `blender-invalid-addon-metadata` | addon_discovery |
 | `blender-unsupported-property-host`, `blender-legacy-property`, `blender-invalid-property`, `blender-unsupported-property-target`, `blender-declaration-as-value`, `blender-class-value-write`, `blender-remove-property` | properties |
-| `blender-unregistered-class`, `blender-unreachable-registration`, `blender-register-order`, `blender-duplicate-registration`, `blender-invalid-idname`, `blender-unregister-mismatch` | registration_checks |
+| `blender-unregistered-class`, `blender-unreachable-registration`, `blender-register-order`, `blender-duplicate-registration`, `blender-invalid-idname`, `blender-unregister-mismatch`, `blender-restricted-context` | registration_checks |
 | `blender-invalid-operator-property`, `blender-unknown-operator` | operator_calls, operator_properties |
 | `blender-preferences-idname` | addon_preferences |
 | `blender-invalid-override`, `blender-missing-callback`, `blender-mixin-order`, `blender-invalid-base`, `blender-registered-base` | inheritance |
@@ -182,6 +182,7 @@ register = "fails"   # "ok" is the default
 reason = "PropertyGroup registered after the class that points to it"
 packages = ["addons/ws_alpha", "addons/ws_beta"]  # a folder holding several add-ons
 load = false         # not an add-on (a library other add-ons import)
+startup = true       # startup units (a `startup` folder): `unregister()` is optional and a missing `register()` only a warning
 error = "to have 2 args, found 1"   # text the error of a failing add-on must contain
 
 [[probe]]            # evaluated in Blender after register(); expect is the value it must give, or "raises"

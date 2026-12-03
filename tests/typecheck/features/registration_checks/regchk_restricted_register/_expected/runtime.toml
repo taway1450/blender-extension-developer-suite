@@ -1,0 +1,3 @@
+register = "fails"
+reason = "`bpy.data.objects` read while Blender runs register()"
+error = "'_RestrictData' object has no attribute 'objects'"

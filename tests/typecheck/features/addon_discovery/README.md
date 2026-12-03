@@ -19,6 +19,8 @@ here. A `pyproject.toml` with `[tool.blender] addons = [...]` overrides the sear
 | `disc_no_register`, `disc_no_unregister` | missing entry points (Blender fails to enable them) |
 | `disc_register_signature` | `register` that takes a parameter (Blender fails to call it) |
 | `disc_bad_bl_info`, `disc_bad_manifest` | metadata Blender rejects |
+| `disc_startup` | a `startup` folder's package and module, each a startup unit: registration checks and `blender-restricted-context` apply, `unregister()` is optional, a module without `register()` is `blender-invalid-register` (Blender warns), no metadata (`check:load` loads them as `load_scripts` does) |
+| `disc_build_paths` | `[build] paths_exclude_pattern` leaves `dev/` out of the build: its registrations are no Registered properties of the add-on, and its unregistered classes are not reported |
 
 **Rules:** `blender-invalid-register` (missing or wrong `register` / `unregister`; on line 1 of `__init__.py`
 when a function is missing), `blender-invalid-addon-metadata` (on the `bl_info` entry, or on line 1 of

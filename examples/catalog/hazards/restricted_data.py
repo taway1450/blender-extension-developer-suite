@@ -1,17 +1,19 @@
 # /// catalog
 # title = "`bpy.data` during registration"
 # section = "restricted"
-# status = "not-handled"
+# status = "handled"
+# safeguards = ["typechecker", "blender-runtime"]
+# features = ["registration_checks"]
 # see = ["blender/scripts/modules/_bpy_restrict_state.py", "blender/scripts/modules/addon_utils.py"]
 #
-# [future]
-# class = "possible"
-# note = "The add-on typechecker could report a read of `bpy.data` at module level and in `register()`, as it reports `bpy.context` members there."
+# [runtime]
+# register = "fails"
+# error = "'_RestrictData' object has no attribute 'objects'"
 # ///
 """While Blender imports an add-on and runs its `register()`, `bpy.data` is an empty stand-in, so reading any
 collection raises `AttributeError` and the add-on fails to enable. Read the data in a callback, a handler or a timer
-instead. The checker does not tell `register()` from other code; the marked line shows the result a check would
-give."""
+instead; `unregister()` runs unrestricted. The checker reports the read in `register()` and in the functions it
+calls."""
 
 import bpy
 
@@ -25,9 +27,8 @@ bl_info = {
 
 
 def register():
-    # gap: `bpy.data` is not known to be empty here
-    print(len(bpy.data.objects))  # ty: ignore[missing-attribute]
+    print(len(bpy.data.objects))  # ty: ignore[blender-restricted-context]
 
 
 def unregister():
-    pass
+    print(len(bpy.data.objects))

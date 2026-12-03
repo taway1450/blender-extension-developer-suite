@@ -144,6 +144,7 @@ The tables are written by `mise run examples:coverage`. To find the lines, searc
 | `blender-register-order` | error | feature tests only: the add-on fails to enable |
 | `blender-registered-base` | error | feature tests only: the base class's callbacks are silently no longer called |
 | `blender-remove-property` | warn | feature tests only: every instance silently reads the declaration instead of a value |
+| `blender-restricted-context` | error | feature tests only: the add-on fails to enable, or a name keeps the stand-in and raises later |
 | `blender-unknown-operator` | warn | [node_kit/ui.py](node_kit/ui.py) |
 | `blender-unreachable-registration` | warn | feature tests only: the classes are silently never registered |
 | `blender-unregister-mismatch` | warn | [legacy_renamer/__init__.py](legacy_renamer/__init__.py) |

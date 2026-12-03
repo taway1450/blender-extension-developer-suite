@@ -135,12 +135,12 @@ class SIMPLE_PT_frame(Panel):
 <a id="restricted-data"></a>
 ### `bpy.data` during registration
 
-**Not handled** (possible) · checked with Blender main, builtin stubs · `hazards/restricted-data`
+**Handled** by [the add-on typechecker](by-safeguard.md#typechecker) and [Blender at runtime](by-safeguard.md#blender-runtime) · checked with Blender main, builtin stubs · `hazards/restricted-data`
 
 While Blender imports an add-on and runs its `register()`, `bpy.data` is an empty stand-in, so reading any
 collection raises `AttributeError` and the add-on fails to enable. Read the data in a callback, a handler or a timer
-instead. The checker does not tell `register()` from other code; the marked line shows the result a check would
-give.
+instead; `unregister()` runs unrestricted. The checker reports the read in `register()` and in the functions it
+calls.
 
 ```python
 import bpy
@@ -155,17 +155,16 @@ bl_info = {
 
 
 def register():
-    # not handled yet: `bpy.data` is not known to be empty here
-    print(len(bpy.data.objects))  # would be reported: missing-attribute
+    print(len(bpy.data.objects))  # reported: blender-restricted-context
 
 
 def unregister():
-    pass
+    print(len(bpy.data.objects))
 ```
 
-- **Today:** nothing is reported on the line marked *not handled yet*.
-- **Future:** Possible: The add-on typechecker could report a read of `bpy.data` at module level and in `register()`, as it reports `bpy.context` members there.
-- **More:** [`scripts/modules/_bpy_restrict_state.py`](https://projects.blender.org/blender/blender/src/branch/main/scripts/modules/_bpy_restrict_state.py) · [`scripts/modules/addon_utils.py`](https://projects.blender.org/blender/blender/src/branch/main/scripts/modules/addon_utils.py) · [source](../../examples/catalog/hazards/restricted_data.py)
+- **What you see:** ty reports [`blender-restricted-context`](https://github.com/taway1450/ruff-blender/blob/blender/crates/ty/docs/rules.md#blender-restricted-context) (error) on the line marked *reported*.
+- **Checked in Blender:** the add-on fails to register.
+- **More:** [feature tests: registration_checks](../../tests/typecheck/features/registration_checks/README.md) · [`scripts/modules/_bpy_restrict_state.py`](https://projects.blender.org/blender/blender/src/branch/main/scripts/modules/_bpy_restrict_state.py) · [`scripts/modules/addon_utils.py`](https://projects.blender.org/blender/blender/src/branch/main/scripts/modules/addon_utils.py) · [source](../../examples/catalog/hazards/restricted_data.py)
 
 <a id="threads"></a>
 ## Threads and crashes

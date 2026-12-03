@@ -2,15 +2,19 @@
 # title = "`bpy.context` at import time"
 # section = "outside-callbacks"
 # status = "handled"
-# safeguards = ["typechecker"]
-# features = ["assumptions"]
-# see = ["blender/scripts/modules/_bpy_restrict_state.py"]
+# safeguards = ["typechecker", "blender-runtime"]
+# features = ["registration_checks"]
+# see = ["blender/scripts/modules/_bpy_restrict_state.py", "blender/scripts/modules/addon_utils.py"]
+#
+# [runtime]
+# register = "fails"
+# error = "'_RestrictContext' object has no attribute 'scene'"
 # ///
-"""While Blender imports and registers an add-on, `bpy.context` is a restricted context with no `scene` at all:
-reading it raises `AttributeError`. `register()` runs in that context too, so the read belongs in a callback, a
-handler or a timer (see [`bpy.data` during registration](hazards.md#restricted-data)). The checker does not tell
-import time from other code outside callbacks: it reports the read only as the Assumption it makes for `scene` there,
-a warning."""
+"""While Blender imports an add-on and runs its `register()`, `bpy.context` is a restricted context with only
+`window_manager` and `preferences`: reading `scene` raises `AttributeError` and the add-on fails to enable. Read it in
+a callback, a handler or a timer instead (see [`bpy.data` during registration](hazards.md#restricted-data)). The
+checker follows the code Blender runs then (the add-on's module bodies, the modules they import, and the functions
+`register()` calls) and reports such a read as an error."""
 
 import bpy
 
@@ -22,7 +26,7 @@ bl_info = {
     "category": "Development",
 }
 
-START = bpy.context.scene.frame_start  # ty: ignore[blender-assumed-context-member]
+START = bpy.context.scene.frame_start  # ty: ignore[blender-restricted-context]
 
 
 def register():

@@ -30,6 +30,16 @@ A folder holding several Add-ons side by side, each with its own Add-on root.
 **Entry points**:
 The module-level `register` and `unregister` callables of an Add-on's root module, called by Blender with no arguments.
 
+**Startup unit**:
+A package or module in a script path's `startup` folder (`scripts/startup/bl_ui`). Blender imports it and calls its `register()` at every start, as it enables an Add-on, so it is checked as one, with no metadata and with `unregister` optional (Blender warns about a missing `register`). Blender calls its `unregister()` in the Restricted context when it exits.
+
+**Restricted context**:
+What `bpy.context` and `bpy.data` are while Blender imports an Add-on or a Startup unit and runs its `register()`. Both are stand-ins: `bpy.context` has only `window_manager` and `preferences`, and `bpy.data` has no members at all. An Add-on's `unregister()` and everything that runs later see the real ones.
+
+**Shipped file**:
+A file of an Add-on that its build keeps: for an Extension, one that the manifest's `[build]` `paths` or `paths_exclude_pattern` do not leave out. Only shipped files make the Add-on's registrations; an unshipped one (a dev script, a test) still sees them.
+_Avoid_: packaged file
+
 ## Symbols
 
 **Blender symbol**:

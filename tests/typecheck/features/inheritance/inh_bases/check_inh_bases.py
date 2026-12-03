@@ -25,7 +25,7 @@ class LayoutSubclass(UILayout):
     pass
 
 
-def register_unsupported() -> None:  # ty: ignore[blender-unreachable-registration]
+def register_unsupported() -> None:
     # Blender: "... does not support registration". The stubs already type register_class with the
     # registrable bases, so this is ty's own invalid-argument-type.
     bpy.utils.register_class(ObjectSubclass)  # ty: ignore[invalid-argument-type]  # bare-ok: stock ty's error must stay: not a registrable base
@@ -50,9 +50,9 @@ class WithSlots(SlotsMixin, Operator):  # ty: ignore[instance-layout-conflict]  
     """TypeError: multiple bases have instance lay-out conflict."""
 
 
-class WithAbcSubclass(WithAbc):  # ty: ignore[blender-unregistered-class]
+class WithAbcSubclass(WithAbc):
     """Never created: Python raises on WithAbc, whose own bases conflict."""
 
 
-class WithSlotsSubclass(WithSlots):  # ty: ignore[blender-unregistered-class]
+class WithSlotsSubclass(WithSlots):
     """Never created: Python raises on WithSlots, whose own bases conflict."""

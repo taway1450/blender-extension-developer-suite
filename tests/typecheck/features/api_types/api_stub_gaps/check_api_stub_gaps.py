@@ -170,7 +170,7 @@ def bl_rna(ob: Object, node: Node, data: BlendData, group: PropertyGroup) -> Non
     assert_type(ob.rna_type, Struct)  # bare-ok: a stub fact: every RNA struct has the rna_type property
     assert_type(node.rna_type, Struct)  # bare-ok: a stub fact: a node's too
     assert_type(data.rna_type, Struct)  # bare-ok: a stub fact: and bpy.data's
-    ob.rna_type = node.rna_type  # ty: ignore[invalid-assignment]  # a stub fact: a read-only attribute can't be assigned
+    ob.rna_type = node.rna_type  # ty: ignore[invalid-assignment]  # bare-ok: a stub fact: a read-only attribute can't be assigned
     group.name = "renamed"  # a stub fact: a property group's name is an ID property, which can be set
 
 

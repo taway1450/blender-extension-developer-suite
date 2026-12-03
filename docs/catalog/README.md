@@ -28,7 +28,7 @@ fail until the entry is updated.
 | [Inheritance](inheritance.md) | overrides, mixins, bases | 8 |  |  |  |  |
 | [Modules](modules.md) | mathutils, bmesh, gpu, handlers, timers, msgbus, previews | 5 | 2 | 2 |  |  |
 | [Blend files](blend-files.md) | data by name, shipped files, libraries, custom properties | 1 | 1 | 2 |  |  |
-| [Hazards](hazards.md) | stale data, undo, crashes, restricted context, threads |  |  | 7 |  |  |
+| [Hazards](hazards.md) | stale data, undo, crashes, restricted context, threads | 1 |  | 6 |  |  |
 | [Tooling](tooling.md) | ruff rules that misfire on add-on code, Strictness | 6 |  | 2 |  |  |
 
 <a id="reading-an-entry"></a>
@@ -137,7 +137,7 @@ fail until the entry is updated.
 - [`space_data` in a panel of an editor](context.md#editor-space) (handled): A panel is drawn only in the editor its `bl_space_type` names, so `context.space_data` there is that editor's `Space` subclass: `SpaceView3D` for `"VIEW_3D"`.
 - [`context.scene` and its siblings in a callback](context.md#guaranteed-members) (handled): The stubs type every context member `X | None`, since some context has none of them.
 - [`bpy.context` in an application handler](context.md#handler-context) (handled): A function in `bpy.app.handlers` runs when Blender reaches that moment: after a file loads, before a frame changes.
-- [`bpy.context` at import time](context.md#import-time-context) (handled): While Blender imports and registers an add-on, `bpy.context` is a restricted context with no `scene` at all: reading it raises `AttributeError`.
+- [`bpy.context` at import time](context.md#import-time-context) (handled): While Blender imports an add-on and runs its `register()`, `bpy.context` is a restricted context with only `window_manager` and `preferences`: reading `scene` raises `AttributeError` and the add-on fails to enable.
 - [Editor members in a menu's `poll`](context.md#menu-poll-editor) (handled): A menu is usually shown in an editor, where `area`, `region` and `space_data` are set, but nothing in a menu class names that editor.
 - [A menu's idname prefix](context.md#menu-prefix) (handled): A menu has no `bl_space_type` and can be opened from any editor, but by convention its idname starts with the prefix of the editor it belongs to: `VIEW3D_MT_` for the 3D Viewport.
 - [A poll that checks the mode](context.md#mode-poll) (handled): `context.mode == "EDIT_MESH"` in a poll says more than the mode: there is an object in edit mode, and it is a mesh.
@@ -210,7 +210,7 @@ fail until the entry is updated.
 - [An operator in a property callback](hazards.md#callback-operator) (not handled): A property's `update` callback should be fast.
 - [Writes in a draw function](hazards.md#draw-write) (not handled): Blender calls a panel's, menu's or header's `draw` with writes to data-blocks turned off: setting a property of a scene, an object or any other data-block there raises `AttributeError` ("Writing to ID classes in this context is not allowed").
 - [An edit-mode mesh's data](hazards.md#edit-mode-mesh) (not handled): In Edit Mode a mesh has its own edit data, written back to the mesh only when Blender leaves Edit Mode: the mesh's `vertices` are out of sync until then.
-- [`bpy.data` during registration](hazards.md#restricted-data) (not handled): While Blender imports an add-on and runs its `register()`, `bpy.data` is an empty stand-in, so reading any collection raises `AttributeError` and the add-on fails to enable.
+- [`bpy.data` during registration](hazards.md#restricted-data) (handled): While Blender imports an add-on and runs its `register()`, `bpy.data` is an empty stand-in, so reading any collection raises `AttributeError` and the add-on fails to enable.
 - [`bpy` in a thread](hazards.md#thread-access) (not handled): Blender's Python is not thread-safe: a thread that still runs after the script returns can crash Blender later, in its drawing, a render or a driver.
 - [A reference kept across undo](hazards.md#undo-reference) (not handled): Undo and redo may free every data-block and its sub-data, and a Python object that still points to one then reads freed memory, which can crash Blender.
 

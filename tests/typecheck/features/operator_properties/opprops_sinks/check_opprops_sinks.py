@@ -98,7 +98,7 @@ def own_property_named_properties(files: OPPROPS_SINKS_OT_files) -> None:
         assert_type(element.name, str)
 
 
-class CheckDescription(OPPROPS_SINKS_OT_step):  # ty: ignore[blender-unregistered-class]
+class CheckDescription(OPPROPS_SINKS_OT_step):
     """Blender passes `description` the operator's own properties, which an override in a subclass gets too."""
 
     @classmethod

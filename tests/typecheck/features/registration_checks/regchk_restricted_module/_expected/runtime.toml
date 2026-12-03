@@ -1,0 +1,3 @@
+register = "fails"
+reason = "`bpy.context.scene` read while Blender imports the add-on"
+error = "'_RestrictContext' object has no attribute 'scene'"

@@ -15,6 +15,9 @@ says so in ``<addon>/_expected/runtime.toml``::
     packages = ["addons/ws_alpha", "addons/ws_beta"]
     # For a folder that is not an add-on at all (a library other add-ons import): do not load it.
     load = false
+    # For startup units (packages and modules in a `startup` folder): `unregister()` is optional and a missing `register()`
+    # only a warning, as in `bpy.utils.load_scripts`.
+    startup = true
     # For an add-on that uses others (a shared add-on it declares in its manifest): the add-ons next to it to
     # register first, and unregister after it.
     with = ["xa_core"]
@@ -124,6 +127,7 @@ def main() -> int:
                     "module": package.stem,
                     "with": spec.get("with", []),
                     "probes": spec.get("probe", []),
+                    "startup": spec.get("startup", False),
                 }
             )
             expectations[name] = spec

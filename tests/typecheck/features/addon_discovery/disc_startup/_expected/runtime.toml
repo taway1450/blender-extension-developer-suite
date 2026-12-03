@@ -1,0 +1,8 @@
+# The folder is no package: check:load loads the two startup units in it, as load_scripts does.
+packages = ["startup/disc_startup_tools", "startup/disc_startup_keys.py"]
+startup = true
+
+[[probe]]
+code = "addon.RESTRICTED"
+expect = true
+reason = "bpy.context and bpy.data are stand-ins while a startup unit is imported and registered"

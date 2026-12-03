@@ -1,0 +1,29 @@
+[[probe]]
+code = "addon.CONTEXT.scene"
+expect = "raises"
+reason = "`bpy.context` bound while Blender imported the add-on is the restricted stand-in, which has no `scene`"
+
+[[probe]]
+code = "addon.bound_context.scene"
+expect = "raises"
+reason = "`from bpy import context` while Blender imported the add-on binds the restricted stand-in"
+
+[[probe]]
+code = "addon.DATA.objects"
+expect = "raises"
+reason = "`bpy.data` bound while Blender imported the add-on is the restricted stand-in, which has no collections"
+
+[[probe]]
+code = "addon.PREFERENCES == bpy.context.preferences and addon.WINDOW_MANAGER == bpy.context.window_manager"
+expect = true
+reason = "the stand-in gives the real preferences and window manager"
+
+[[probe]]
+code = "addon.scene_name() == bpy.context.scene.name"
+expect = true
+reason = "a function the add-on defines reads `bpy.context` when it runs, after the import"
+
+[[probe]]
+code = "addon.load_lazy() == bpy.context.scene.name"
+expect = true
+reason = "a module imported after register() returned runs with the real context"

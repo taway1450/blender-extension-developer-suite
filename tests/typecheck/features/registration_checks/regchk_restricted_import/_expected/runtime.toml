@@ -1,0 +1,3 @@
+register = "fails"
+reason = "`bpy.context.view_layer` read by a submodule while Blender imports the add-on"
+error = "'_RestrictContext' object has no attribute 'view_layer'"

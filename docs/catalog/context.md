@@ -258,13 +258,13 @@ def unregister() -> None:
 <a id="import-time-context"></a>
 ### `bpy.context` at import time
 
-**Handled** by [the add-on typechecker](by-safeguard.md#typechecker) · checked with Blender main, builtin stubs · `context/import-time-context`
+**Handled** by [the add-on typechecker](by-safeguard.md#typechecker) and [Blender at runtime](by-safeguard.md#blender-runtime) · checked with Blender main, builtin stubs · `context/import-time-context`
 
-While Blender imports and registers an add-on, `bpy.context` is a restricted context with no `scene` at all:
-reading it raises `AttributeError`. `register()` runs in that context too, so the read belongs in a callback, a
-handler or a timer (see [`bpy.data` during registration](hazards.md#restricted-data)). The checker does not tell
-import time from other code outside callbacks: it reports the read only as the Assumption it makes for `scene` there,
-a warning.
+While Blender imports an add-on and runs its `register()`, `bpy.context` is a restricted context with only
+`window_manager` and `preferences`: reading `scene` raises `AttributeError` and the add-on fails to enable. Read it in
+a callback, a handler or a timer instead (see [`bpy.data` during registration](hazards.md#restricted-data)). The
+checker follows the code Blender runs then (the add-on's module bodies, the modules they import, and the functions
+`register()` calls) and reports such a read as an error.
 
 ```python
 import bpy
@@ -277,7 +277,7 @@ bl_info = {
     "category": "Development",
 }
 
-START = bpy.context.scene.frame_start  # reported: blender-assumed-context-member
+START = bpy.context.scene.frame_start  # reported: blender-restricted-context
 
 
 def register():
@@ -288,8 +288,9 @@ def unregister():
     pass
 ```
 
-- **What you see:** ty reports [`blender-assumed-context-member`](https://github.com/taway1450/ruff-blender/blob/blender/crates/ty/docs/rules.md#blender-assumed-context-member) (warn) on the line marked *reported*.
-- **More:** [feature tests: assumptions](../../tests/typecheck/features/assumptions/README.md) · [`scripts/modules/_bpy_restrict_state.py`](https://projects.blender.org/blender/blender/src/branch/main/scripts/modules/_bpy_restrict_state.py) · [source](../../examples/catalog/context/import_time_context.py)
+- **What you see:** ty reports [`blender-restricted-context`](https://github.com/taway1450/ruff-blender/blob/blender/crates/ty/docs/rules.md#blender-restricted-context) (error) on the line marked *reported*.
+- **Checked in Blender:** the add-on fails to register.
+- **More:** [feature tests: registration_checks](../../tests/typecheck/features/registration_checks/README.md) · [`scripts/modules/_bpy_restrict_state.py`](https://projects.blender.org/blender/blender/src/branch/main/scripts/modules/_bpy_restrict_state.py) · [`scripts/modules/addon_utils.py`](https://projects.blender.org/blender/blender/src/branch/main/scripts/modules/addon_utils.py) · [source](../../examples/catalog/context/import_time_context.py)
 
 <a id="preset-file"></a>
 ### The context of a preset file
