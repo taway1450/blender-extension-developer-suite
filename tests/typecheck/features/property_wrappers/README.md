@@ -18,5 +18,5 @@ When it cannot tell:
 
 | Addon | Variant |
 | --- | --- |
-| `wrap_values` | all of the above on one PropertyGroup; a constant and a `functools.partial` registered on `Scene` |
+| `wrap_values` | all of the above on one PropertyGroup; a constant and a `functools.partial` registered on `Scene`; in `deferred.py`, under `from __future__ import annotations`, a field named like the constant it takes (`label: label`, as in Blender's `bl_operators/wm.py`) on a PropertyGroup and an operator |
 | `wrap_script` | a script, not an add-on (`load = false`): an annotation it cannot evaluate is still `Any`, with no error |

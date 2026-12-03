@@ -4,10 +4,11 @@ from __future__ import annotations
 
 from typing import Any, Literal, assert_type
 
-from bpy.types import Scene, bpy_prop_array
+from bpy.types import Scene, UILayout, bpy_prop_array
 from mathutils import Color, Vector
 
 from . import WRAP_VALUES_Settings
+from .deferred import WRAP_VALUES_Deferred
 
 
 def exact(s: WRAP_VALUES_Settings) -> None:
@@ -40,3 +41,10 @@ def partly_known(s: WRAP_VALUES_Settings) -> None:
 def registered(scene: Scene) -> None:
     assert_type(scene.wrap_values_common, int)
     assert_type(scene.wrap_values_color, Color)
+
+
+def deferred(s: WRAP_VALUES_Deferred, layout: UILayout) -> None:
+    assert_type(s.label, str)
+    assert_type(s.count, int)
+    props = layout.operator("wrap_values.deferred")
+    assert_type(props.label, str)  # oracle-skip: stock ty does not know the operator's properties

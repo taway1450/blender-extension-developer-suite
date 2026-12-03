@@ -118,9 +118,10 @@ Built in that order; each claim about Blender was checked in its source and, whe
   (`bpy.utils.load_scripts` imports it and calls `register()` in `RestrictBlend`, `unregister` optional and a missing `register` only a warning, no
   metadata). On Blender's source it resolves `bpy.types.PREFERENCES_OT_*` and similar startup classes, adds three
   `blender-assumed-complete-registration` warnings (`bl_ui`, `bl_operators`, `keyingsets_builtins` register in loops),
-  and exposes an older gap: `bl_ui` now sees `bl_operators`' operator classes, whose properties are declared through
-  module-level variables under `from __future__ import annotations` (`data_path_item: data_path_item`), which the
-  checker does not follow, so about 30 `layout.operator(...)` property assignments in `bl_ui` are now errors.
+  and makes `bl_ui` see `bl_operators`' operator classes. Those declare properties as `data_path_item: data_path_item`,
+  a field named like the module constant it takes; the follower now skips a declaration without a value, as Python
+  does, so they read as the constant. The one remaining change is a `bl_context` narrowing dropped for a panel
+  `space_view3d.py` opens as a popover, where Blender does not enforce `bl_context`.
 - **#6, preset sub-kinds.** A keymap preset (`presets/keyconfig/`, run by `bpy.utils.keyconfig_set`) is no panel's
   preset. An operator preset (`presets/operator/<category>.<name>/`, the folder `WM_PT_operator_presets` names) reads
   `bpy.context.active_operator` as the operator class of the add-on, or of an add-on it sees, with that idname.
@@ -136,5 +137,3 @@ Not done, from section 4 and the table:
 - Scripts keep their Assumptions: `scene` and its siblings are not guaranteed in a `__main__` script.
 - A startup unit's `unregister()` runs in `RestrictBlend` when Blender exits (`bpy.utils._on_exit`) but unrestricted
   on a reload; the rule does not report it.
-- The `bl_ui` regression above (properties declared through a module-level variable under
-  `from __future__ import annotations`).

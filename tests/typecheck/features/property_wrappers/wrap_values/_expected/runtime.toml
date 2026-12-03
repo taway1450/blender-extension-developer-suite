@@ -7,3 +7,13 @@ reason = "a module constant registered on a class is that property"
 code = "type(bpy.context.scene.wrap_values_color).__name__"
 expect = "Color"
 reason = "a functools.partial of FloatVectorProperty registered on a class is that property"
+
+[[probe]]
+code = "addon.WRAP_VALUES_Deferred.bl_rna.properties['label'].type"
+expect = "STRING"
+reason = "under `from __future__ import annotations` Blender evaluates `label: label` in the module: the constant"
+
+[[probe]]
+code = "bpy.ops.wrap_values.deferred.get_rna_type().properties['label'].type"
+expect = "STRING"
+reason = "an operator's annotation that names a module constant declares that property"

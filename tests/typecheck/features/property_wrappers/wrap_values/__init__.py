@@ -13,6 +13,8 @@ from bpy.props import (BoolProperty, EnumProperty, FloatProperty, FloatVectorPro
                        StringProperty)
 from bpy.types import Object, PropertyGroup
 
+from .deferred import WRAP_VALUES_Deferred, WRAP_VALUES_OT_deferred
+
 # Values and aliases.
 COMMON = IntProperty(name="Common", min=0)
 Float = FloatProperty
@@ -74,6 +76,8 @@ class WRAP_VALUES_Settings(PropertyGroup):
 
 def register():
     bpy.utils.register_class(WRAP_VALUES_Settings)
+    bpy.utils.register_class(WRAP_VALUES_Deferred)
+    bpy.utils.register_class(WRAP_VALUES_OT_deferred)
     # Registered properties take the same values as annotations.
     bpy.types.Scene.wrap_values_common = COMMON
     bpy.types.Scene.wrap_values_color = ColorProperty()
@@ -82,4 +86,6 @@ def register():
 def unregister():
     del bpy.types.Scene.wrap_values_color
     del bpy.types.Scene.wrap_values_common
+    bpy.utils.unregister_class(WRAP_VALUES_OT_deferred)
+    bpy.utils.unregister_class(WRAP_VALUES_Deferred)
     bpy.utils.unregister_class(WRAP_VALUES_Settings)
