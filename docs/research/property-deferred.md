@@ -34,10 +34,34 @@ Conventions:
   Blender's scripts). The properties Blender's startup packages and default add-ons register (`addon_filter`,
   `Scene.cycles`), which the builtin and runtime stubs declare like RNA properties, give `_PropertyDeferred`. The
   `props_rna` probes check the list against `Property.is_runtime` in Blender.
-- Found on the way: RNA instance methods (`Scene.frame_set`) and registration callbacks (`Panel.poll`) are not class
-  attributes either. Only static and class methods that are not callbacks are (`pyrna_subtype_set_rna`,
-  `bpy_rna.cc:8560-8575`). ty still accepts `Scene.frame_set`.
-- Not done: RNA instance methods read on the class, and the rules of 4.3.
+- Checker (4.2, RNA functions): RNA instance methods (`Scene.frame_set`) and registration callbacks (`Panel.draw`)
+  are not class attributes either; only static and class methods that are not callbacks are
+  (`pyrna_subtype_set_rna`, `bpy_rna.cc:8560-8575`). A method of a `bpy.types` stub class that is neither a
+  classmethod nor a staticmethod is now an RNA member too, reported with a help line naming
+  `<struct>.bl_rna.functions["name"]`, and so is a read-only or vector RNA property the stubs write as `@property`
+  (`Object.location`). `ty_blender`'s list of `_bpy_types.py` members now has its methods (`Mesh.from_pydata`,
+  `Panel.append`), which a class read finds, and `is_registered`, the metaclass property fake-bpy-module declares
+  on each registrable struct.
+- Checker (4.3.1): `blender-declaration-as-value` (warn) reports a Registered property's declaration read on the
+  class in a truth test (`if`, `while`, `assert`, `not`, `and`/`or`, a conditional expression, a comprehension's
+  `if`), a comparison, an f-string or `str()` (`class_access.rs`). A read after a truth test (`_PropertyDeferred &
+  ~AlwaysFalsy`) still counts.
+- Checker (4.3.2): `blender-class-value-write` (warn) reports a value written to the class over a Registered
+  property (the add-on's, a Visible add-on's or Blender's startup scripts') or a built-in RNA property
+  (`member.rs` `check_class_value_write`). Writing a declaration, or a value whose type may be one, is accepted.
+- 4.3.3 needs no rule: stock ty already reports `bpy.types.Object.x: FloatProperty()` as `invalid-type-form`
+  ("Type annotations are not allowed on this attribute expression").
+- Checker (4.3.4): `blender-remove-property` (warn) reports `RemoveProperty(Scene, attr="x")` for a property the
+  add-on assigned. Its stubs were wrong in both generators: fake-bpy-module made both arguments keyword-only and the
+  builtin stubs both positional-or-keyword. `cls` is positional-only and `attr` keyword-only: fake-bpy-module's
+  `bpy_module_tweaker.py` and the `bpy_props.cc` docstring (`RemoveProperty(cls, /, *, attr)`) now say so; the 5.2
+  builtin stubs keep the release branch's docstring.
+- The `props_class_access` feature test covers the three rules, with runtime probes for what Blender does after each
+  mistake; catalog entries `properties/declaration_as_value`, `class_value_write`, `remove_property` and
+  `rna_class_read` show them.
+- Not done: 4.1's `@final` and read-only `function`/`keywords`. The builtin generator writes every getset of a class
+  as an assignable `.. attribute::` (`sphinx_doc_gen.py` `py_descr2sphinx`), and Python cannot tell from a
+  `getset_descriptor` whether it has a setter, so read-only needs a convention in the docstring first.
 
 ---
 
@@ -258,5 +282,4 @@ attr="x")` (legacy, which the stubs already reject).
 - `cross_addon/xa_user`: the same for `bpy.types.Object.xa_core_weight` (`check_xa_user.py:50`).
 - `props_styles`: keep the `missing-attribute` markers, update the message once it is Blender-specific; add a
   built-in RNA property read on the class.
-- Catalog entries for rules 4.3.1 to 4.3.3, each with a `[runtime]` table from the probes in
-  [property-deferred/](property-deferred/).
+- Catalog entries for rules 4.3.1, 4.3.2 and 4.3.4, each with `[evidence]` naming `properties/props_class_access`.

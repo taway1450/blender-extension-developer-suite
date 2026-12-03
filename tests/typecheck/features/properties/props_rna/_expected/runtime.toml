@@ -42,3 +42,8 @@ reason = "the properties Blender's startup packages and default add-ons register
 code = "bpy.types.PROPS_RNA_OT_run.is_registered"
 expect = true
 reason = "is_registered is a property of the metaclass of the registrable structs, which a class read finds"
+
+[[probe]]
+code = "[hasattr(bpy.types.Object, 'location'), hasattr(bpy.types.Panel, 'draw'), type(bpy.types.Mesh.from_pydata).__name__, type(bpy.types.Panel.append).__name__]"
+expect = "[False, False, 'function', 'method']"
+reason = "a read-only or vector RNA property and a registration callback are not on the class; a method or classmethod _bpy_types.py defines is"

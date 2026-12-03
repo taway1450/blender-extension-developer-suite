@@ -204,10 +204,12 @@ operators/unknown_operator.py | checked | ce0a85d542c9
 properties/annotated_property.py | checked | 2be26238542d
 properties/callback_self.py | checked | d44ed0deaae0
 properties/class_attribute.py | checked | abf3e15b4be5
+properties/class_value_write.py | checked | 8b8b0b7d4bd3
 properties/collection_property.py | checked | c6b8dd2a0c97
 properties/collection_property.py | not-subscriptable | assert_type(library.tags, bpy_prop_collection_idprop[Tag])
 properties/collection_property.py | type-assertion-failure | assert_type(library.tags, bpy_prop_collection_idprop[Tag])
 properties/collection_property.py | type-assertion-failure | assert_type(library.tags.add(), Tag)
+properties/declaration_as_value.py | checked | 2030a0093684
 properties/dynamic_enum.py | checked | a57ce4fe6340
 properties/enum_item_strings.py | checked | d66b33b48266
 properties/enum_items_unpacked.py | checked | 213916c9e805
@@ -230,6 +232,8 @@ properties/quoted_wrapper_call.py | type-assertion-failure | assert_type(shape.s
 properties/read_only_properties.py | checked | 326e70ca655e
 properties/registered_property.py | checked | 0e6b3ba349d4
 properties/rejected_arguments.py | checked | 2f9ba2b68856
+properties/remove_property.py | checked | 1fcf8c21d83e
+properties/rna_class_read.py | checked | 2432983b2c44
 properties/scalar_types.py | checked | 2142f47ec734
 properties/static_enum.py | checked | 69c602838de7
 properties/unevaluated_annotation.py | checked | 06e225583119

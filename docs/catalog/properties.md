@@ -523,6 +523,70 @@ def default_count() -> int:
 - **What you see:** ty reports [`missing-attribute`](https://github.com/taway1450/ruff-blender/blob/blender/crates/ty/docs/rules.md#missing-attribute) (error) on the line marked *reported*.
 - **More:** [feature tests: properties](../../tests/typecheck/features/properties/README.md) · [source](../../examples/catalog/properties/class_attribute.py)
 
+<a id="class-value-write"></a>
+### A value written to a Blender class
+
+**Handled** by [the add-on typechecker](by-safeguard.md#typechecker) · checked with Blender main, builtin stubs · `properties/class-value-write`
+
+A value assigned to the class instead of an instance replaces the declaration: Blender frees the Registered
+property, and every scene then reads the one class-wide value, which is not saved with the file. Over a built-in RNA
+property (`Scene.frame_end = 42`) it sets a class attribute that no scene reads. The checker reports both.
+
+```python
+import bpy
+from bpy.props import BoolProperty
+from bpy.types import Scene
+
+
+def register() -> None:
+    bpy.types.Scene.show_hints = BoolProperty()
+
+
+def unregister() -> None:
+    del bpy.types.Scene.show_hints
+
+
+def enable_hints(scene: Scene) -> None:
+    Scene.show_hints = True  # reported: blender-class-value-write
+    scene.show_hints = True
+```
+
+- **What you see:** ty reports [`blender-class-value-write`](https://github.com/taway1450/ruff-blender/blob/blender/crates/ty/docs/rules.md#blender-class-value-write) (warn) on the line marked *reported*.
+- **More:** [feature tests: properties](../../tests/typecheck/features/properties/README.md) · [runtime evidence](../../tests/typecheck/features/properties/props_class_access/_expected/runtime.toml) · [source](../../examples/catalog/properties/class_value_write.py)
+
+<a id="declaration-as-value"></a>
+### A declaration read on the class, taken for a value
+
+**Handled** by [the add-on typechecker](by-safeguard.md#typechecker) · checked with Blender main, builtin stubs · `properties/declaration-as-value`
+
+`bpy.types.Scene.show_hints = BoolProperty()` registers the property and keeps the declaration as a class
+attribute, so `Scene.show_hints` is the declaration, not a value: a truth test on it is always true, comparing it
+never compares the property's value, and formatting it shows the declaration. The checker reports these uses; the
+value is on a scene.
+
+```python
+import bpy
+from bpy.props import BoolProperty
+from bpy.types import Scene
+
+
+def register() -> None:
+    bpy.types.Scene.show_hints = BoolProperty(default=False)
+
+
+def unregister() -> None:
+    del bpy.types.Scene.show_hints
+
+
+def hint_label(scene: Scene) -> str:
+    if Scene.show_hints:  # reported: blender-declaration-as-value
+        return "always"
+    return f"hints: {scene.show_hints}"
+```
+
+- **What you see:** ty reports [`blender-declaration-as-value`](https://github.com/taway1450/ruff-blender/blob/blender/crates/ty/docs/rules.md#blender-declaration-as-value) (warn) on the line marked *reported*.
+- **More:** [feature tests: properties](../../tests/typecheck/features/properties/README.md) · [runtime evidence](../../tests/typecheck/features/properties/props_class_access/_expected/runtime.toml) · [source](../../examples/catalog/properties/declaration_as_value.py)
+
 <a id="group-id-data"></a>
 ### The data-block that owns a group
 
@@ -641,6 +705,57 @@ def pass_count(scene: Scene) -> int:
 
 - **What you see:** `scene.render_passes` is `RenderPasses`.
 - **More:** [feature tests: properties](../../tests/typecheck/features/properties/README.md) · [source](../../examples/catalog/properties/registered_property.py)
+
+<a id="remove-property"></a>
+### `RemoveProperty` for an assigned property
+
+**Handled** by [the add-on typechecker](by-safeguard.md#typechecker) · checked with Blender main, builtin stubs · `properties/remove-property`
+
+`bpy.props.RemoveProperty(Scene, attr="show_hints")` frees the Registered property but leaves its declaration as a
+class attribute, so every scene then reads the declaration. `del bpy.types.Scene.show_hints` removes both; the
+checker reports `RemoveProperty` on a property the add-on assigned.
+
+```python
+import bpy
+from bpy.props import BoolProperty, RemoveProperty
+from bpy.types import Scene
+
+
+def register() -> None:
+    bpy.types.Scene.show_hints = BoolProperty()
+
+
+def unregister() -> None:
+    RemoveProperty(Scene, attr="show_hints")  # reported: blender-remove-property
+```
+
+- **What you see:** ty reports [`blender-remove-property`](https://github.com/taway1450/ruff-blender/blob/blender/crates/ty/docs/rules.md#blender-remove-property) (warn) on the line marked *reported*.
+- **More:** [feature tests: properties](../../tests/typecheck/features/properties/README.md) · [runtime evidence](../../tests/typecheck/features/properties/props_class_access/_expected/runtime.toml) · [bpy.props](https://docs.blender.org/api/current/bpy.props.html) · [source](../../examples/catalog/properties/remove_property.py)
+
+<a id="rna-class-read"></a>
+### A built-in RNA member read on the class
+
+**Handled** by [the add-on typechecker](by-safeguard.md#typechecker) · checked with Blender main, builtin stubs · `properties/rna-class-read`
+
+Blender's RNA properties and RNA functions are attributes of instances only: `bpy.types.Scene.frame_start` and
+`bpy.types.Scene.frame_set` raise `AttributeError`, though the stubs declare both in the class body. The checker
+reports the read; the property's definition is `Scene.bl_rna.properties["frame_start"]`.
+
+```python
+from bpy.types import Scene
+
+
+def first_frame() -> int:
+    return Scene.frame_start  # reported: missing-attribute
+
+
+def go_to_start(scene: Scene) -> None:
+    Scene.frame_set(scene, 1)  # reported: missing-attribute
+    scene.frame_set(scene.frame_start)
+```
+
+- **What you see:** ty reports [`missing-attribute`](https://github.com/taway1450/ruff-blender/blob/blender/crates/ty/docs/rules.md#missing-attribute) (error) on the lines marked *reported*.
+- **More:** [feature tests: properties](../../tests/typecheck/features/properties/README.md) · [runtime evidence](../../tests/typecheck/features/properties/props_rna/_expected/runtime.toml) · [source](../../examples/catalog/properties/rna_class_read.py)
 
 <a id="unsupported-target"></a>
 ### Classes that take no Registered properties

@@ -1,0 +1,24 @@
+[[probe]]
+code = "[bool(bpy.types.Scene.class_access_flag), bpy.types.Scene.class_access_flag == False, bpy.context.scene.class_access_flag]"
+expect = "[True, False, False]"
+reason = "the declaration read on the class is true and equals no value, while the scene's value is False (blender-declaration-as-value)"
+
+[[probe]]
+code = "['class_access_written' in bpy.types.Scene.bl_rna.properties, bpy.context.scene.class_access_written, bpy.types.Scene.class_access_written]"
+expect = "[False, True, True]"
+reason = "a value written to the class frees the Registered property and every scene reads the class-wide value (blender-class-value-write)"
+
+[[probe]]
+code = "[bpy.context.scene.frame_end, bpy.types.Scene.frame_end]"
+expect = "[250, 42]"
+reason = "a value written to the class over a built-in RNA property is a class attribute no scene reads (blender-class-value-write)"
+
+[[probe]]
+code = "[hasattr(bpy.types.Object, 'class_access_annotated'), 'class_access_annotated' in bpy.types.Object.bl_rna.properties]"
+expect = "[False, False]"
+reason = "an annotated statement on a class attribute registers nothing (stock ty: invalid-type-form)"
+
+[[probe]]
+code = "['class_access_removed' in bpy.types.Scene.bl_rna.properties, type(bpy.context.scene.class_access_removed).__name__]"
+expect = "[False, '_PropertyDeferred']"
+reason = "RemoveProperty frees the property but leaves the declaration, which the scene then reads (blender-remove-property)"

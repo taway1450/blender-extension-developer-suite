@@ -19,3 +19,8 @@ class PROPS_RNA_OT_poll(Operator):
         return cls.bl_description != ""
         #          ^diagnostic-contains "`bl_description` is an RNA property of `Operator`"
         #          ^diagnostic-contains "Blender calls `poll` on the class, without an instance, so it cannot read `bl_description`"
+
+
+def method_on_the_class() -> None:
+    Scene.frame_set
+    #     ^diagnostic-contains "`frame_set` is an RNA function of `Scene`: Blender binds it to each instance, and the class has no attribute `frame_set`; call it on an instance, or read its definition as `Scene.bl_rna.functions["frame_set"]`"

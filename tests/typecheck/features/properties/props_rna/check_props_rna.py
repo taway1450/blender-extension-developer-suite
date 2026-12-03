@@ -35,17 +35,23 @@ def own(settings: PROPS_RNA_Settings) -> None:
 
 
 def on_the_class(scene_class: type[Scene]) -> None:
-    """A built-in RNA property is an attribute of each instance only: read on the class object it raises
-    AttributeError, though the stubs declare it in the class body. The class has bl_rna, the RNA functions, the
-    members Blender's Python code defines and the properties Blender's own scripts register (the declaration).
-    Its RNA instance methods (Scene.frame_set) are missing too, which ty does not report yet."""
+    """A built-in RNA property or RNA instance method is an attribute of each instance only: read on the class object
+    it raises AttributeError, though the stubs declare it in the class body (an annotation, a @property, a method).
+    The class has bl_rna, the static and class RNA functions, the members Blender's Python code defines and the
+    properties Blender's own scripts register (the declaration)."""
     Scene.frame_start  # ty: ignore[missing-attribute]  # oracle-skip: the reference stubs declare the property on the class
     scene_class.frame_start  # ty: ignore[missing-attribute]  # oracle-skip: the reference stubs declare the property on the class
     bpy.types.Object.pass_index  # ty: ignore[missing-attribute]  # oracle-skip: the reference stubs declare the property on the class
     PROPS_RNA_OT_run.bl_description  # ty: ignore[missing-attribute]  # oracle-skip: the reference stubs declare the property on the class
+    Object.location  # ty: ignore[missing-attribute]  # oracle-skip: the reference stubs declare the property on the class
+    Scene.frame_set  # ty: ignore[missing-attribute]  # oracle-skip: the reference stubs declare the method on the class
+    bpy.types.Panel.draw  # ty: ignore[missing-attribute]  # oracle-skip: the reference stubs declare the method on the class
     assert_type(PROPS_RNA_OT_run.bl_label, str)  # bare-ok: a value the class body sets stays a class attribute
     assert_type(Scene.bl_rna, Struct)  # oracle-skip: Blender 5.2's stubs lack bl_rna  # bare-ok: bl_rna is a class attribute of every struct
     assert_type(Scene.bl_rna.properties["frame_start"], IntProperty)  # oracle-skip: typed by the key
     Object.children
+    bpy.types.Mesh.from_pydata
+    bpy.types.Panel.append
+    Object.bl_rna_get_subclass
     PROPS_RNA_OT_run.is_registered  # oracle-skip: Blender 5.2's builtin stubs lack the metaclass's is_registered
     assert_type(WindowManager.addon_filter, _PropertyDeferred)  # oracle-skip: the reference stubs declare the value on the class

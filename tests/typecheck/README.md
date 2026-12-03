@@ -101,7 +101,7 @@ The `blender-*` rules ty-blender is to add:
 | Rule | Feature |
 | --- | --- |
 | `blender-invalid-register`, `blender-invalid-addon-metadata` | addon_discovery |
-| `blender-unsupported-property-host`, `blender-legacy-property`, `blender-invalid-property`, `blender-unsupported-property-target` | properties |
+| `blender-unsupported-property-host`, `blender-legacy-property`, `blender-invalid-property`, `blender-unsupported-property-target`, `blender-declaration-as-value`, `blender-class-value-write`, `blender-remove-property` | properties |
 | `blender-unregistered-class`, `blender-unreachable-registration`, `blender-register-order`, `blender-duplicate-registration`, `blender-invalid-idname`, `blender-unregister-mismatch` | registration_checks |
 | `blender-invalid-operator-property`, `blender-unknown-operator` | operator_calls, operator_properties |
 | `blender-preferences-idname` | addon_preferences |

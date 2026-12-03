@@ -20,7 +20,7 @@ fail until the entry is updated.
 | --- | --- | --- | --- | --- | --- | --- |
 | [Add-ons](addons.md) | manifest and `bl_info`, entry points, reload, other add-ons | 13 |  | 1 |  |  |
 | [Registration](registration.md) | classes, idnames and naming, order, what `register()` reaches | 12 |  |  |  |  |
-| [Properties](properties.md) | declaring, Value types, Registered properties, callbacks, wrappers | 21 | 2 | 4 |  |  |
+| [Properties](properties.md) | declaring, Value types, Registered properties, callbacks, wrappers | 25 | 2 | 4 |  |  |
 | [Operators](operators.md) | callbacks and return sets, `bpy.ops`, idname strings, modal | 13 |  | 1 |  |  |
 | [Context](context.md) | Guaranteed context members, editors, outside callbacks, narrowings | 11 |  |  |  |  |
 | [Data](data.md) | never-None, Type tags, collections, node sockets, enums | 10 | 3 |  |  |  |
@@ -85,7 +85,9 @@ fail until the entry is updated.
 - [A property declared as an annotation](properties.md#annotated-property) (handled): A Property host declares its properties as class annotations, `name: IntProperty(...)`.
 - [`self` in property callbacks](properties.md#callback-self) (handled): Blender calls a property's `update`, `get`, `set`, `poll` and `items` callbacks with the instance that holds the property as `self`, though they are plain functions.
 - [The class attribute of a declared property](properties.md#class-attribute) (handled): A declared property exists on instances only.
+- [A value written to a Blender class](properties.md#class-value-write) (handled): A value assigned to the class instead of an instance replaces the declaration: Blender frees the Registered property, and every scene then reads the one class-wide value, which is not saved with the file.
 - [Collection properties](properties.md#collection-property) (handled): A `CollectionProperty` holds a list of `PropertyGroup` instances that Blender owns: `add()` creates one and returns it, and items are looked up by index or by their `name`.
+- [A declaration read on the class, taken for a value](properties.md#declaration-as-value) (handled): `bpy.types.Scene.show_hints = BoolProperty()` registers the property and keeps the declaration as a class attribute, so `Scene.show_hints` is the declaration, not a value: a truth test on it is always true, comparing it never compares the property's value, and formatting it shows the declaration.
 - [Enum properties with dynamic items](properties.md#dynamic-enum) (handled): When `items` is a function, Blender calls it each time it needs the list, so the identifiers are only known at runtime.
 - [Strings returned by dynamic enum items](properties.md#enum-item-strings) (not handled): Blender does not copy the strings an `items` callback returns.
 - [Enum items that unpack another tuple](properties.md#enum-items-unpacked) (not handled): Static `items` give the property a `Literal` Value type.
@@ -103,6 +105,8 @@ fail until the entry is updated.
 - [Read-only properties](properties.md#read-only-properties) (handled): A property declared with `options={"READ_ONLY"}` can be read but not assigned: Blender raises `AttributeError` on a write.
 - [A property assigned to a Blender class](properties.md#registered-property) (handled): `bpy.types.Scene.x = PointerProperty(...)` adds a Registered property to every scene.
 - [Arguments Blender rejects at registration](properties.md#rejected-arguments) (handled): Some `bpy.props` arguments type-check against the stubs but make `register_class` raise `ValueError`: a default that is not one of the enum's items, a `set` callback without `get`, a vector `size` above 32.
+- [`RemoveProperty` for an assigned property](properties.md#remove-property) (handled): `bpy.props.RemoveProperty(Scene, attr="show_hints")` frees the Registered property but leaves its declaration as a class attribute, so every scene then reads the declaration.
+- [A built-in RNA member read on the class](properties.md#rna-class-read) (handled): Blender's RNA properties and RNA functions are attributes of instances only: `bpy.types.Scene.frame_start` and `bpy.types.Scene.frame_set` raise `AttributeError`, though the stubs declare both in the class body.
 - [Scalar Value types](properties.md#scalar-types) (handled): `IntProperty`, `FloatProperty`, `BoolProperty` and `StringProperty` give `int`, `float`, `bool` and `str`.
 - [Enum properties with static items](properties.md#static-enum) (handled): An `EnumProperty` with a literal `items` sequence gives a `Literal` of its identifiers, so a typo in a comparison or a write is reported.
 - [An annotation the checker cannot evaluate](properties.md#unevaluated-annotation) (partial): When the checker cannot tell what an annotation evaluates to (a declaration built in a loop and picked from a dict), it does not report the annotation as an invalid type: the attribute is `Any`, so nothing on it is checked.

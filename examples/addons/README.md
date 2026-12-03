@@ -120,6 +120,8 @@ The tables are written by `mise run examples:coverage`. To find the lines, searc
 | `blender-assumed-preset-context` | warn | [batch_export_and_import/presets/batch_export_and_import/object/print.py](batch_export_and_import/presets/batch_export_and_import/object/print.py) |
 | `blender-assumed-registration` | warn | [legacy_renamer/ops.py](legacy_renamer/ops.py) |
 | `blender-assumed-subclass-member` | warn | [node_kit/shader.py](node_kit/shader.py) |
+| `blender-class-value-write` | warn | feature tests only: the property is silently freed, or a class attribute no instance reads is set |
+| `blender-declaration-as-value` | warn | feature tests only: the truth test, comparison or formatting silently never reads the value |
 | `blender-duplicate-registration` | error | feature tests only: the add-on fails to enable, or one class silently replaces another |
 | `blender-imprecise-callback-parameter` | warn | [legacy_renamer/ui.py](legacy_renamer/ui.py) |
 | `blender-imprecise-enum-value` | warn | [legacy_renamer/ui.py](legacy_renamer/ui.py) |
@@ -141,6 +143,7 @@ The tables are written by `mise run examples:coverage`. To find the lines, searc
 | `blender-preferences-idname` | warn | feature tests only: the preferences are silently never shown |
 | `blender-register-order` | error | feature tests only: the add-on fails to enable |
 | `blender-registered-base` | error | feature tests only: the base class's callbacks are silently no longer called |
+| `blender-remove-property` | warn | feature tests only: every instance silently reads the declaration instead of a value |
 | `blender-unknown-operator` | warn | [node_kit/ui.py](node_kit/ui.py) |
 | `blender-unreachable-registration` | warn | feature tests only: the classes are silently never registered |
 | `blender-unregister-mismatch` | warn | [legacy_renamer/__init__.py](legacy_renamer/__init__.py) |
