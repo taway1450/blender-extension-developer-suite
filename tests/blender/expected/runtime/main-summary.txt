@@ -12,7 +12,7 @@ operator-return-misuse          blender-fix           BF1            0         0
 return-annotation               blender-fix           BF2            0         0         0         0         0         0
 unchecked-pointer-bug           blender-fix           BF1            0         0         0         0         0         0
 assumed-registration            assumption            S6            93         0         0         0         0        93
-assumed-complete-registration   assumption            S6             7         0         0         0         0         7
+assumed-complete-registration   assumption            S6            10         0         0         0         0        10
 assumed-list-item               assumption            S6            83         0         5         1         1        90
 assumed-context-member          assumption            S6           111       275        17         3       499       905
 assumed-internal-operator       assumption            C5            20         0         0         0         0        20
@@ -30,7 +30,7 @@ ui-callback-editor-member       assumption            -              1         0
 narrowed-by-menu-prefix         implied-narrowing     S5           100         0         0         0         0       100
 narrowed-by-popover             implied-narrowing     S5            35         0         0         0         0        35
 narrowed-by-poll                implied-narrowing     S5           865         0         2         6         0       873
-narrowed-by-bl-context          implied-narrowing     C6            15         0         2         2         0        19
+narrowed-by-bl-context          implied-narrowing     C6            14         0         2         2         0        18
 bl-context-implies-member       implied-narrowing     -              3         0         0         0         0         3
 narrowed-by-poll-helper         implied-narrowing     -             22         0         0         0         0        22
 narrowed-by-parent-panel        implied-narrowing     -              5         0         0         0         0         5
@@ -79,10 +79,10 @@ helper-checks-none              typing-debt           -              7         0
 layout-in-operator-helper       typing-debt           -              8         0         0         0         0         8
 cross-file-registered-property  typing-debt           -              0         0         0         0         1         1
 mixin-self                      typing-debt           -             26         0         0         0        55        81
-type-enum-sub-pointer           typing-debt           -            185         0         1         0        88       274
-python-optional                 typing-debt           -            176         0         3         1        82       262
+type-enum-sub-pointer           typing-debt           -            186         0         1         0        88       275
+python-optional                 typing-debt           -            175         0         3         1        81       260
 ui-draw-pointer                 typing-debt           -            283         0         0         0         0       283
-object-data-untagged            typing-debt           -             16         0        21         4       253       294
+object-data-untagged            typing-debt           -             16         0        21         4       251       292
 editor-context-member           typing-debt           -             19         0         0        14         0        33
 script-context-member           typing-debt           -              0         0        36         3         0        39
 base-class-subtype              typing-debt           -             51         0         2         8        29        90
@@ -94,34 +94,34 @@ correlated-condition            typing-debt           -              9         0
 none-excluded-by-arguments      typing-debt           -              3         0         3         0        41        47
 operator-without-poll           typing-debt           -              0         0         0         0         0         0
 runtime-operator-idname         typing-debt           -              2         0         0         0         0         2
-operator-call                   typing-debt           -              1         0         0         0        16        17
-unresolved-import               typing-debt           -             21         0         0         0         4        25
+operator-call                   typing-debt           -              1         0         0         0        12        13
+unresolved-import               typing-debt           -             13         0         0         0         3        16
 deprecated-enum-value           typing-debt           -              0         0         0         0         0         0
 unexported-function             typing-debt           -              0         0         0         0         0         0
-untyped-python                  typing-debt           -            374         0         0         0         0       374
+untyped-python                  typing-debt           -            361         0         0         0         0       361
 private-member                  typing-debt           -              0         0         0         0         0         0
 build-option-gap                typing-debt           -              0         0         0         0         0         0
-general-typing                  typing-debt           -            176         0         5         4       218       403
+general-typing                  typing-debt           -            173         0         5         4       216       398
 context-member-outside-callback unsorted              -              0         0         0         0         9         9
-unchecked-pointer               unsorted              -              1         0         0         0       482       483
+unchecked-pointer               unsorted              -              1         0         0         0       491       492
 stub-gap                        unsorted              -              0         0         0         0        23        23
 blender-rule                    unsorted              -              0         0         0         0         5         5
 unsorted                        unsorted              -             10         0         0         0         0        10
 
 group                                                          shipped   presets  examples templates     other     total
 blender-fix                                                          0         0         0         0         0         0
-assumption                                                         414       586        28         4       663      1695
-implied-narrowing                                                 1073         0         4         8        11      1096
+assumption                                                         417       586        28         4       663      1698
+implied-narrowing                                                 1072         0         4         8        11      1095
 imprecise-annotation                                                 0         0         0         0         0         0
 typechecker-fix                                                      8         0         0         1         0         9
-typing-debt                                                       1415         0        72        39       958      2484
-unsorted                                                            11         0         0         0       519       530
-errors                                                            1489        28        73        40      1483      3113
-warnings                                                          1432       558        31        12       668      2701
+typing-debt                                                       1391         0        72        39       948      2450
+unsorted                                                            11         0         0         0       528       539
+errors                                                            1466        28        73        40      1482      3089
+warnings                                                          1433       558        31        12       668      2702
 
 rule                                       error warning
 blender-assumed-added-object                   0      84
-blender-assumed-complete-registration          0       7
+blender-assumed-complete-registration          0      10
 blender-assumed-context-member                 0     905
 blender-assumed-default-addon                  0      23
 blender-assumed-editor-member                  0      34
@@ -133,20 +133,20 @@ blender-assumed-registration                   0      93
 blender-assumed-subclass-member                0     130
 blender-invalid-operator-property              1       0
 blender-invalid-property                       3       0
-blender-narrowed-by-bl-context                 0      19
+blender-narrowed-by-bl-context                 0      18
 blender-narrowed-by-menu-prefix                0     100
 blender-narrowed-by-poll                       0     873
 blender-narrowed-by-popover                    0      35
 blender-unsupported-property-target            0       1
 deprecated                                     0       4
-import-not-found                              25       0
+import-not-found                              16       0
 incompatible-attribute-override               28       0
 incompatible-method-override                  22       0
 incompatible-mutable-override                  5       0
 incompatible-property-override                 5       0
 index-out-of-bounds                            2       0
-invalid-argument-type                        486       0
-invalid-assignment                           313       0
+invalid-argument-type                        495       0
+invalid-assignment                           311       0
 invalid-base                                   2       0
 invalid-context-manager                        1       0
 invalid-explicit-return                       19       0
@@ -156,13 +156,12 @@ invalid-implicit-return-in-function-with-stub-body       4       0
 invalid-super-argument                         1       0
 invalid-type-form                              1       0
 lost-keyword-for-regular-parameter            18       0
-mismatched-type-name                           0       1
 missing-argument                               5       0
-missing-attribute                            692       0
-missing-union-attribute                     1274       0
+missing-attribute                            670       0
+missing-union-attribute                     1275       0
 no-matching-overload                          29       0
 not-callable                                  14       0
-not-iterable                                  25       0
+not-iterable                                  24       0
 not-subscriptable                             52       0
 redundant-condition                            0      10
 too-many-positional-arguments                  4       0

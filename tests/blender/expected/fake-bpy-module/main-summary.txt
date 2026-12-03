@@ -42,7 +42,7 @@ temp-override-member            implied-narrowing     -              0         0
 imprecise-operator-return       imprecise-annotation  S4             0         0         0         0         0         0
 imprecise-enum-value            imprecise-annotation  S4             0         0         0         0         0         0
 imprecise-callback-parameter    imprecise-annotation  S4             3         0         0         0         0         3
-fake-bpy-python-module          typechecker-fix       -              0         0         0         0         0         0
+fake-bpy-python-module          typechecker-fix       -              1         0         0         0         0         1
 fake-bpy-type-alias             typechecker-fix       -              0         0         0         0         0         0
 fake-bpy-nullable               typechecker-fix       -              0         0         0         0         0         0
 fake-bpy-lib-key                typechecker-fix       -              0         0         0         0         0         0
@@ -98,13 +98,13 @@ operator-call                   typing-debt           -              2         0
 unresolved-import               typing-debt           -             47         0         0         0        12        59
 deprecated-enum-value           typing-debt           -              0         0         0         0         0         0
 unexported-function             typing-debt           -              0         0         0         0         0         0
-untyped-python                  typing-debt           -            388         0         1         0         0       389
+untyped-python                  typing-debt           -            386         0         1         0         0       387
 private-member                  typing-debt           -              0         0         0         0         0         0
 build-option-gap                typing-debt           -              0         0         0         0         0         0
 general-typing                  typing-debt           -            181         8         5         4       252       450
 context-member-outside-callback unsorted              -              0         0         0         0         9         9
-unchecked-pointer               unsorted              -              1         0         0         0       487       488
-stub-gap                        unsorted              -              1         0         0         0        32        33
+unchecked-pointer               unsorted              -              1         0         0         0       497       498
+stub-gap                        unsorted              -              0         0         0         0        32        32
 blender-rule                    unsorted              -              2         0         0         0         5         7
 unsorted                        unsorted              -             10         0         0         0         0        10
 
@@ -113,10 +113,10 @@ blender-fix                                                          0         0
 assumption                                                         448       586        28         4       671      1737
 implied-narrowing                                                 1068         0         4         8        10      1090
 imprecise-annotation                                                 3         0         0         0         0         3
-typechecker-fix                                                     59         0         6         1        18        84
-typing-debt                                                       1598         8        76        41      1039      2762
-unsorted                                                            14         0         0         0       533       547
-errors                                                            1731        36        83        42      1595      3487
+typechecker-fix                                                     60         0         6         1        18        85
+typing-debt                                                       1596         8        76        41      1039      2760
+unsorted                                                            13         0         0         0       543       556
+errors                                                            1729        36        83        42      1605      3495
 warnings                                                          1459       558        31        12       676      2736
 
 rule                                       error warning
@@ -148,10 +148,10 @@ incompatible-method-override                  22       0
 incompatible-mutable-override                  4       0
 incompatible-property-override                 5       0
 index-out-of-bounds                            2       0
-invalid-argument-type                        510       0
+invalid-argument-type                        520       0
 invalid-assignment                           340       0
 invalid-base                                   2       0
-invalid-context-manager                       20       0
+invalid-context-manager                       21       0
 invalid-explicit-return                       20       0
 invalid-generic-class                          1       0
 invalid-implicit-return                        4       0
@@ -161,7 +161,7 @@ invalid-type-form                              1       0
 lost-keyword-for-regular-parameter            57       0
 missing-argument                               5       0
 missing-attribute                            491       0
-missing-module-member                         10       0
+missing-module-member                          7       0
 missing-union-attribute                     1627       0
 no-matching-overload                          38       0
 not-callable                                  14       0
