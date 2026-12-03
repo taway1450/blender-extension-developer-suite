@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
-from typing import Literal, TypeVar, assert_type
+from typing import Any, Literal, TypeVar, assert_type
 
 import bpy
+from bpy.props import _PropertyDeferred
 from bpy.types import (Area, Bone, Camera, Collection, Context, EditBone, Image, Material, NodeSocketFloat, Object,
                        PoseBone, Scene, ShaderNodeMath, Strip, ViewLayer, WindowManager, World,
                        bpy_prop_collection_idprop)
@@ -106,9 +107,14 @@ def through_constraints(either: SceneOrObjectT) -> SceneOrObjectT:
 
 
 def on_the_class(scene_class: type[Scene]) -> None:
-    """A class read gives the property declaration (_PropertyDeferred), not the value: the checker leaves it missing."""
-    Scene.reg_int  # ty: ignore[missing-attribute]  # oracle-skip: the reference stubs declare it on the class  # bare-ok: must stay missing: a class read is not the value
-    scene_class.reg_int  # ty: ignore[missing-attribute]  # oracle-skip: the reference stubs declare it on the class  # bare-ok: must stay missing: a class read is not the value
+    """A class read gives the property declaration (_PropertyDeferred), not the value: Blender stores the assigned
+    declaration as a class attribute too."""
+    assert_type(Scene.reg_int, _PropertyDeferred)  # oracle-skip: the reference stubs declare the value on the class
+    assert_type(scene_class.reg_int, _PropertyDeferred)  # oracle-skip: the reference stubs declare the value on the class
+    assert_type(Object.reg_id, _PropertyDeferred)  # oracle-skip: the reference stubs declare the value on the class
+    assert_type(Scene.reg_int.keywords, dict[str, Any])  # oracle-skip: the reference stubs declare the value on the class
+    Scene.reg_int + 1  # ty: ignore[unsupported-operator]  # oracle-skip: the reference stubs declare the value on the class
+    bpy.types.ID.reg_int  # ty: ignore[missing-attribute]  # bare-ok: registered on Scene only, which ID does not inherit
 
 
 def through_data(context: Context) -> None:

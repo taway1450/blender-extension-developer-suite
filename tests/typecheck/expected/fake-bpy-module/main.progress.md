@@ -12,7 +12,7 @@ that hold without ty-blender (`# bare-ok`) and are not counted in the assert_typ
 | assumptions | 26/26 | 81/81 | 17/17 | - | 0 |
 | bpy_symbols | 153/153 | 47/47 | 9/9 | 2/2 | 0 |
 | context_members | 56/56 | - | 16/16 | - | 0 |
-| cross_addon | 20/20 | 8/8 | 4/4 | 24/24 | 0 |
+| cross_addon | 21/21 | 8/8 | 3/3 | 24/24 | 0 |
 | implied_narrowings | 8/8 | 72/72 | 25/25 | 3/3 | 0 |
 | imprecise_annotations | 3/3 | 20/20 | 5/5 | 2/2 | 0 |
 | inheritance | 81/81 | 48/48 | 19/19 | 5/5 | 0 |
@@ -20,9 +20,9 @@ that hold without ty-blender (`# bare-ok`) and are not counted in the assert_typ
 | operator_calls | 31/31 | 34/34 | 5/5 | 5/5 | 0 |
 | operator_properties | 54/54 | 13/13 | 11/11 | 5/5 | 0 |
 | pointer_aliases | 9/9 | 6/6 | 5/5 | 1/1 | 0 |
-| properties | 456/456 | 105/105 | 23/23 | 9/9 | 0 |
+| properties | 460/460 | 106/106 | 22/22 | 9/9 | 0 |
 | property_wrappers | 17/17 | - | 3/3 | 6/6 | 0 |
 | registration | 50/50 | 11/11 | 11/11 | 3/3 | 0 |
 | registration_checks | 13/13 | 39/39 | 11/11 | - | 0 |
 | type_narrowing | 66/71 | 2/2 | 26/26 | - | 3 |
-| **total** | 1114/1119 | 507/508 | 464/482 | 118/118 | 20 |
+| **total** | 1119/1124 | 508/509 | 462/480 | 118/118 | 20 |

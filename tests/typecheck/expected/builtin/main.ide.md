@@ -322,7 +322,7 @@ features/cross_addon/xa_core/__init__.py:83:22 "xa_core_weight"
 features/cross_addon/xa_core/__init__.py:94:26 "xa_core_weight"
 features/cross_addon/xa_user/__init__.py:22:42 "xa_core_weight"
 features/cross_addon/xa_user/check_xa_user.py:48:20 "xa_core_weight"
-features/cross_addon/xa_user/check_xa_user.py:50:22 "xa_core_weight"
+features/cross_addon/xa_user/check_xa_user.py:50:34 "xa_core_weight"
 features/cross_addon/xa_user/ide_xa_user.py:36:22 "xa_core_weight"
 ````
 
@@ -334,7 +334,7 @@ features/cross_addon/xa_core/__init__.py:83:22 "xa_core_weight" -> "xa_core_mass
 features/cross_addon/xa_core/__init__.py:94:26 "xa_core_weight" -> "xa_core_mass"
 features/cross_addon/xa_user/__init__.py:22:42 "xa_core_weight" -> "xa_core_mass"
 features/cross_addon/xa_user/check_xa_user.py:48:20 "xa_core_weight" -> "xa_core_mass"
-features/cross_addon/xa_user/check_xa_user.py:50:22 "xa_core_weight" -> "xa_core_mass"
+features/cross_addon/xa_user/check_xa_user.py:50:34 "xa_core_weight" -> "xa_core_mass"
 features/cross_addon/xa_user/ide_xa_user.py:36:22 "xa_core_weight" -> "xa_core_mass"
 ````
 

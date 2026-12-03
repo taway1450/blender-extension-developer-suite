@@ -46,3 +46,13 @@ reason = "UIList has ID properties for its annotations, but its class does not a
 code = "type(bpy.data.worlds.new('probe').reg_host_settings).__name__"
 expect = "PROPS_REGISTERED_WorldSettings"
 reason = "the register() classmethod Blender calls registers the property on the class the subclass names"
+
+[[probe]]
+code = "type(bpy.types.Object.reg_id).__name__"
+expect = "_PropertyDeferred"
+reason = "a class read finds a registration on a base class (ID) through the class's MRO"
+
+[[probe]]
+code = "hasattr(bpy.types.ID, 'reg_int')"
+expect = false
+reason = "a registration on Scene leaves no class attribute on its base ID"

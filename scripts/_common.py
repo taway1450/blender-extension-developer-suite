@@ -134,7 +134,15 @@ def blender_script_command(
 
 
 def git_output(repo: Path, *args: str) -> str:
-    return subprocess.run(["git", "-C", str(repo), *args], check=True, capture_output=True, text=True).stdout.strip()
+    # Git writes UTF-8 (file names, diffs); the locale's code page (cp1250 on a Czech Windows) can't decode all of it.
+    return subprocess.run(
+        ["git", "-C", str(repo), *args],
+        check=True,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+    ).stdout.strip()
 
 
 def exe(name: str) -> str:
