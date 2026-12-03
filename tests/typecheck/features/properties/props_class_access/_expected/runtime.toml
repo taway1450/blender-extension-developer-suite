@@ -22,3 +22,18 @@ reason = "an annotated statement on a class attribute registers nothing (stock t
 code = "['class_access_removed' in bpy.types.Scene.bl_rna.properties, type(bpy.context.scene.class_access_removed).__name__]"
 expect = "[False, '_PropertyDeferred']"
 reason = "RemoveProperty frees the property but leaves the declaration, which the scene then reads (blender-remove-property)"
+
+[[probe]]
+code = "setattr(bpy.props.IntProperty(), 'keywords', {})"
+expect = "raises"
+reason = "a declaration's keywords cannot be replaced (no setter)"
+
+[[probe]]
+code = "setattr(bpy.props.IntProperty(), 'function', bpy.props.FloatProperty)"
+expect = "raises"
+reason = "a declaration's function cannot be replaced (no setter)"
+
+[[probe]]
+code = "type('OwnDeclaration', (bpy.props._PropertyDeferred,), {})"
+expect = "raises"
+reason = "_PropertyDeferred cannot be subclassed (no Py_TPFLAGS_BASETYPE)"

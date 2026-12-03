@@ -101,7 +101,7 @@ properties/callback_self.py | checked | d44ed0deaae0
 properties/class_attribute.py | checked | abf3e15b4be5
 properties/class_value_write.py | checked | 8b8b0b7d4bd3
 properties/collection_property.py | checked | c6b8dd2a0c97
-properties/declaration_as_value.py | checked | 2030a0093684
+properties/declaration_as_value.py | checked | 890240eccedd
 properties/dynamic_enum.py | checked | a57ce4fe6340
 properties/enum_item_strings.py | checked | d66b33b48266
 properties/enum_items_unpacked.py | checked | 213916c9e805

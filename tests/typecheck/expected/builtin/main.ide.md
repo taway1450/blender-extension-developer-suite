@@ -578,7 +578,7 @@ PASS
 
 ````text
 PASS
-<stubs>/bpy/types/__init__.pyi:8060:9 "location"
+<stubs>/bpy/types/__init__.pyi:8063:9 "location"
 ````
 
 ## features/navigation/nav_builtin/ide_nav_builtin.py | ^rename-refused @22 | layout.prop(ob, "location")

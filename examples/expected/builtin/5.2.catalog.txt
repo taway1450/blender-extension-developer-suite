@@ -209,7 +209,8 @@ properties/collection_property.py | checked | c6b8dd2a0c97
 properties/collection_property.py | not-subscriptable | assert_type(library.tags, bpy_prop_collection_idprop[Tag])
 properties/collection_property.py | type-assertion-failure | assert_type(library.tags, bpy_prop_collection_idprop[Tag])
 properties/collection_property.py | type-assertion-failure | assert_type(library.tags.add(), Tag)
-properties/declaration_as_value.py | checked | 2030a0093684
+properties/declaration_as_value.py | checked | 890240eccedd
+properties/declaration_as_value.py | unused-ignore-comment | if Scene.show_hints:  # ty: ignore[blender-declaration-as-value, redundant-condition]
 properties/dynamic_enum.py | checked | a57ce4fe6340
 properties/enum_item_strings.py | checked | d66b33b48266
 properties/enum_items_unpacked.py | checked | 213916c9e805

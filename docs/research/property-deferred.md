@@ -18,8 +18,8 @@ Conventions:
 - Stubs (4.1): `bpy_props.cc` makes `items` and `type` keyword-only in the `EnumProperty`, `PointerProperty` and
   `CollectionProperty` docstrings and types `_PropertyDeferred.function` as `Callable[..., _PropertyDeferred]`. All
   three generators pick that up from a Blender built with it (the `main` build); the 5.2 builtin stubs come from
-  the release branch's docstrings and keep the positional arguments. `@final`, read-only members and per-function
-  keyword types are not done.
+  the release branch's docstrings and keep the positional arguments. Per-function keyword types are not done (4.1
+  says why not).
 - Checker (4.2, first row): a class read of a Registered property, of the file's add-on or a Visible add-on, is the
   stubs' `_PropertyDeferred` (`member.rs` `class_read`), with the same assumption reports as an instance read.
 - Checker (4.2, second row): the `missing-attribute` of an Annotated property read on the class keeps ty's message
@@ -59,9 +59,16 @@ Conventions:
 - The `props_class_access` feature test covers the three rules, with runtime probes for what Blender does after each
   mistake; catalog entries `properties/declaration_as_value`, `class_value_write`, `remove_property` and
   `rna_class_read` show them.
-- Not done: 4.1's `@final` and read-only `function`/`keywords`. The builtin generator writes every getset of a class
-  as an assignable `.. attribute::` (`sphinx_doc_gen.py` `py_descr2sphinx`), and Python cannot tell from a
-  `getset_descriptor` whether it has a setter, so read-only needs a convention in the docstring first.
+- Stubs (4.1, the rest): `_PropertyDeferred` is `@final` with read-only `function` and `keywords` in all three
+  generators. Blender's doc script `sphinx_doc_gen.py` writes a class getset whose docstring says "(read-only)" as
+  `.. data::`, which `sphinx_stub_gen.py` writes as a property without a setter; every such docstring in the C API
+  belongs to a getset without a setter, so `BMEdge.is_boundary`, `Vector.is_frozen`, `GPUShader.name` and
+  `bpy_struct.id_data` became read-only too. `bpy_props.cc` marks `function` and `keywords` so, and
+  `sphinx_stub_gen.py`'s `FINAL_CLASSES` marks `_PropertyDeferred` `@final` (it has no `Py_TPFLAGS_BASETYPE`).
+  fake-bpy-module reads the same marker on a `.. data::` in a class and its `bpy_module_tweaker.py` marks
+  `_PropertyDeferred`, also for older Blender versions. The 5.2 builtin stubs keep the release branch's docstrings.
+  A side effect: a declaration can't define `__bool__`, so stock ty reports a truth test on one as
+  `redundant-condition`, next to `blender-declaration-as-value`.
 
 ---
 

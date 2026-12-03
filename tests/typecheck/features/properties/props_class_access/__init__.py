@@ -18,14 +18,22 @@ def misuse_declarations():
     RemoveProperty(Scene, attr="class_access_removed")  # ty: ignore[blender-remove-property]
 
 
+def is_flagged() -> bool:
+    """Never called: each use takes the declaration for the scene's value."""
+    if Scene.class_access_flag:  # ty: ignore[blender-declaration-as-value, redundant-condition]
+        return True
+    return False
+
+
+def is_unflagged() -> bool:
+    return not bpy.types.Scene.class_access_flag  # ty: ignore[blender-declaration-as-value, redundant-condition]
+
+
+def is_off() -> bool:
+    return Scene.class_access_flag == False  # noqa: E712  # ty: ignore[blender-declaration-as-value]
+
+
 def describe(scene: Scene) -> str:
-    """Never called: what code that takes the declaration for the value reads."""
-    if Scene.class_access_flag:  # ty: ignore[blender-declaration-as-value]
-        return "always"
-    if not bpy.types.Scene.class_access_flag:  # ty: ignore[blender-declaration-as-value]
-        return "never"
-    if Scene.class_access_flag == False:  # noqa: E712  # ty: ignore[blender-declaration-as-value]
-        return "never"
     label = f"{Scene.class_access_flag}"  # ty: ignore[blender-declaration-as-value]
     shown = str(type(scene).class_access_flag)  # ty: ignore[blender-declaration-as-value]
     return label + shown if scene.class_access_flag else ""
