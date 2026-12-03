@@ -21,8 +21,12 @@ Conventions:
   the release branch's docstrings and keep the positional arguments. `@final`, read-only members and per-function
   keyword types are not done.
 - Checker (4.2, first row): a class read of a Registered property, of the file's add-on or a Visible add-on, is the
-  stubs' `_PropertyDeferred` (`member.rs` `class_read`), with the same assumption reports as an instance read. The
-  other rows of 4.2 and the rules of 4.3 are not done.
+  stubs' `_PropertyDeferred` (`member.rs` `class_read`), with the same assumption reports as an instance read.
+- Checker (4.2, second row): the `missing-attribute` of an Annotated property read on the class keeps ty's message
+  and gets help lines (`member.rs` `on_instance_only_attribute`): the value is on each instance and the declaration
+  in `<declaring class>.__annotations__["name"]`, and in a `poll` classmethod that Blender calls it without an
+  instance. It also covers `cls.count` and `type(self).count`, which ty types as `type[Self]`.
+- Not done: the third row of 4.2 (built-in RNA properties on the class) and the rules of 4.3.
 
 ---
 
