@@ -13,6 +13,9 @@ module in ``with`` (add-ons it uses, from the same ``root``) and before their ``
 names; its result, or ``"raises"`` if it raises, is recorded. The output records per addon whether that worked,
 the error otherwise, and the probe results. A startup unit ("startup": true) may have no ``register()`` or
 ``unregister()``, as ``bpy.utils.load_scripts`` calls them only when they exist.
+
+All addons share one Blender session, so a property an addon registers on a built-in struct and does not delete
+(its ``unregister()`` fails or is missing) is deleted after it, before the next addon's probes see it.
 """
 
 from __future__ import annotations
@@ -49,6 +52,29 @@ def can_add_node(tree_idname: str, node_idname: str) -> bool:
         bpy.data.node_groups.remove(tree)
 
 
+def runtime_properties() -> set[tuple[str, str]]:
+    """The properties registered at runtime on the structs in ``bpy.types``, as (struct, property) pairs whose
+    declaration is on the class: what ``bpy.types.<struct>.<property> = SomeProperty()`` adds."""
+    found = set()
+    for name in dir(bpy.types):
+        try:
+            cls = getattr(bpy.types, name)
+            properties = cls.bl_rna.properties if isinstance(cls, type) and hasattr(cls, "bl_rna") else ()
+        except Exception:
+            continue
+        found.update((name, p.identifier) for p in properties if p.is_runtime and p.identifier in vars(cls))
+    return found
+
+
+def delete_leftovers(before: set[tuple[str, str]]) -> None:
+    """Delete the runtime properties registered since ``before`` (``del`` frees the property and its declaration)."""
+    for name, identifier in runtime_properties() - before:
+        try:
+            delattr(getattr(bpy.types, name), identifier)
+        except Exception:
+            pass
+
+
 def probe(module, code: str):
     try:
         value = eval(code, {"bpy": bpy, "addon": module, "healthy": healthy, "can_add_node": can_add_node})
@@ -61,6 +87,14 @@ def load(addon: dict) -> dict:
     if addon["root"] not in sys.path:
         sys.path.insert(0, addon["root"])
     result = {"name": addon["name"], "module": addon["module"], "probes": []}
+    before = runtime_properties()
+    try:
+        return load_with(addon, result)
+    finally:
+        delete_leftovers(before)
+
+
+def load_with(addon: dict, result: dict) -> dict:
     used = []
     try:
         for name in addon.get("with", []):
