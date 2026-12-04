@@ -44,15 +44,20 @@ Conventions:
   on each registrable struct.
 - Checker (4.3.1): `blender-declaration-as-value` (warn) reports a Registered property's declaration read on the
   class in a truth test (`if`, `while`, `assert`, `not`, `and`/`or`, a conditional expression, a comprehension's
-  `if`), a comparison, an f-string or `str()` (`class_access.rs`). A read after a truth test (`_PropertyDeferred &
+  `if`), a comparison, or formatting: an f-string, `str()`, `repr()`, `ascii()`, `format()`, an argument to `print()`,
+`"..." % ...` or `"...".format(...)` on a string literal (`class_access.rs`). A read after a truth test (`_PropertyDeferred &
   ~AlwaysFalsy`) still counts.
 - Checker (4.3.2): `blender-class-value-write` (warn) reports a value written to the class over a Registered
   property (the add-on's, a Visible add-on's or Blender's startup scripts') or a built-in RNA property
   (`member.rs` `check_class_value_write`). Writing a declaration, or a value whose type may be one, is accepted.
+  A value written over an Annotated property (`MyGroup.count = 5`) is stock ty's `invalid-attribute-access` (the class
+  body declares `count` without a value); the error gains a note that Blender frees the property once the class is
+  registered (`member.rs` `on_instance_only_write`, a runtime probe shows `count` gone from `bl_rna.properties`).
 - 4.3.3 needs no rule: stock ty already reports `bpy.types.Object.x: FloatProperty()` as `invalid-type-form`
   ("Type annotations are not allowed on this attribute expression").
 - Checker (4.3.4): `blender-remove-property` (warn) reports `RemoveProperty(Scene, attr="x")` for a property the
-  add-on assigned. Its stubs were wrong in both generators: fake-bpy-module made both arguments keyword-only and the
+  add-on assigned; `attr` can be a variable whose type is a string literal or a union of them (a loop over a tuple
+  of names). Its stubs were wrong in both generators: fake-bpy-module made both arguments keyword-only and the
   builtin stubs both positional-or-keyword. `cls` is positional-only and `attr` keyword-only: fake-bpy-module's
   `bpy_module_tweaker.py` and the `bpy_props.cc` docstring (`RemoveProperty(cls, /, *, attr)`) now say so; the 5.2
   builtin stubs keep the release branch's docstring.
@@ -62,7 +67,9 @@ Conventions:
 - Stubs (4.1, the rest): `_PropertyDeferred` is `@final` with read-only `function` and `keywords` in all three
   generators. Blender's doc script `sphinx_doc_gen.py` writes a class getset whose docstring says "(read-only)" as
   `.. data::`, which `sphinx_stub_gen.py` writes as a property without a setter; every such docstring in the C API
-  belongs to a getset without a setter, so `BMEdge.is_boundary`, `Vector.is_frozen`, `GPUShader.name` and
+  belongs to a getset without a setter, and the 51 getset docstrings without a setter that lacked the marker (bmesh
+  `is_valid` and layer collections, `ImBuf.size`, the GPU types' fields, `Vector.length_squared`, ...) now have it,
+  so `BMEdge.is_boundary`, `Vector.is_frozen`, `GPUShader.name` and
   `bpy_struct.id_data` became read-only too. `bpy_props.cc` marks `function` and `keywords` so, and
   `sphinx_stub_gen.py`'s `FINAL_CLASSES` marks `_PropertyDeferred` `@final` (it has no `Py_TPFLAGS_BASETYPE`).
   fake-bpy-module reads the same marker on a `.. data::` in a class and its `bpy_module_tweaker.py` marks

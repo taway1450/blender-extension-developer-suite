@@ -2,13 +2,20 @@
 
 ``bpy.types.Scene.x = IntProperty()`` registers ``x`` and keeps the declaration as a class attribute, so a class read
 gives the declaration: a truth test, comparison or formatting on it never reads a value. Writing a value to the
-class frees the property (or, over a built-in RNA property, sets a class attribute no scene reads); an annotated
-statement on a class attribute registers nothing; ``RemoveProperty`` leaves the class attribute behind. register()
-makes each mistake once, and the probes show what Blender then does."""
+class frees the property, an Annotated one of a registered class as much as a Registered one (over a built-in RNA
+property it sets a class attribute no scene reads); an annotated statement on a class attribute registers nothing;
+``RemoveProperty`` leaves the class attribute behind. register() makes each mistake once, and the probes show what
+Blender then does."""
 
 import bpy
-from bpy.props import BoolProperty, FloatProperty, IntProperty, RemoveProperty
-from bpy.types import Object, Scene
+from bpy.props import BoolProperty, FloatProperty, IntProperty, PointerProperty, RemoveProperty
+from bpy.types import Object, PropertyGroup, Scene
+
+REMOVED_NAMES = ("class_access_removed_a", "class_access_removed_b")
+
+
+class CLASS_ACCESS_Settings(PropertyGroup):
+    count: IntProperty(default=3)
 
 
 def misuse_declarations():
@@ -16,6 +23,9 @@ def misuse_declarations():
     Scene.frame_end = 42  # ty: ignore[blender-class-value-write]
     Object.class_access_annotated: FloatProperty()  # ty: ignore[invalid-type-form]  # bare-ok: stock ty rejects the annotated statement, which registers nothing
     RemoveProperty(Scene, attr="class_access_removed")  # ty: ignore[blender-remove-property]
+    for name in REMOVED_NAMES:
+        RemoveProperty(Scene, attr=name)  # ty: ignore[blender-remove-property]
+    CLASS_ACCESS_Settings.count = 5  # ty: ignore[invalid-attribute-access]
 
 
 def is_flagged() -> bool:
@@ -36,6 +46,11 @@ def is_off() -> bool:
 def describe(scene: Scene) -> str:
     label = f"{Scene.class_access_flag}"  # ty: ignore[blender-declaration-as-value]
     shown = str(type(scene).class_access_flag)  # ty: ignore[blender-declaration-as-value]
+    print(Scene.class_access_flag)  # ty: ignore[blender-declaration-as-value]
+    label += repr(Scene.class_access_flag)  # ty: ignore[blender-declaration-as-value]
+    label += "%s" % Scene.class_access_flag  # noqa: UP031  # ty: ignore[blender-declaration-as-value]
+    label += "{}".format(Scene.class_access_flag)  # noqa: UP032  # ty: ignore[blender-declaration-as-value]
+    print(scene.class_access_flag, "%s" % scene.class_access_flag)  # noqa: UP031  # values on a scene
     return label + shown if scene.class_access_flag else ""
 
 
@@ -44,6 +59,10 @@ def register():
     Scene.class_access_written = BoolProperty()
     Scene.class_access_removed = IntProperty()
     Scene.class_access_kept = IntProperty()
+    for name in REMOVED_NAMES:
+        setattr(Scene, name, IntProperty())
+    bpy.utils.register_class(CLASS_ACCESS_Settings)
+    Scene.class_access_settings = PointerProperty(type=CLASS_ACCESS_Settings)
     misuse_declarations()
 
 
@@ -53,3 +72,7 @@ def unregister():
     RemoveProperty(Scene, attr="class_access_kept")  # ty: ignore[blender-remove-property]
     del Scene.class_access_kept
     del Scene.class_access_removed
+    for name in REMOVED_NAMES:
+        delattr(Scene, name)
+    del Scene.class_access_settings
+    bpy.utils.unregister_class(CLASS_ACCESS_Settings)

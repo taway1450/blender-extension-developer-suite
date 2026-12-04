@@ -594,7 +594,7 @@ PASS
 
 ````text
 PASS
-<stubs>/bpy-stubs/types/__init__.pyi:94471:5 "location"
+<stubs>/bpy-stubs/types/__init__.pyi:94482:5 "location"
 ````
 
 ## features/navigation/nav_builtin/ide_nav_builtin.py | ^rename-refused @22 | layout.prop(ob, "location")
@@ -1149,6 +1149,24 @@ PASS
   documentation: str(object='') -&gt; str<HB>
 - lambda_get: detail: int
   documentation: int([x]) -&gt; integer<HB>
+````
+
+## features/properties/props_class_access/ide_props_class_access.py | ^diagnostic-contains "Once `CLASS_ACCESS_Settings` is registered, Blender frees the annotated property `count` a value is written over" @27 | CLASS_ACCESS_Settings.count = 5
+
+````text
+PASS: Cannot assign to instance attribute `count` from the class object `<class 'CLASS_ACCESS_Settings'>`
+
+info: Once `CLASS_ACCESS_Settings` is registered, Blender frees the annotated property `count` a value is written over, and every instance then reads this one class-wide value, which is not saved with the file
+help: Write the value on an instance
+````
+
+## features/properties/props_class_access/ide_props_class_access.py | ^diagnostic-contains "Write the value on an instance" @27 | CLASS_ACCESS_Settings.count = 5
+
+````text
+PASS: Cannot assign to instance attribute `count` from the class object `<class 'CLASS_ACCESS_Settings'>`
+
+info: Once `CLASS_ACCESS_Settings` is registered, Blender frees the annotated property `count` a value is written over, and every instance then reads this one class-wide value, which is not saved with the file
+help: Write the value on an instance
 ````
 
 ## features/properties/props_registered/ide_props_registered.py | ^hover @11 | scene.reg_int

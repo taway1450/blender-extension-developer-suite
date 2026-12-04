@@ -71,7 +71,7 @@ type-call-bases                 typechecker-fix       S3             0         0
 filter-items-tuple              typechecker-fix       S3             0         0         0         0         0         0
 rna-never-none                  typechecker-fix       S1             0         0         0         0         0         0
 reload-idiom                    typing-debt           -              0         0         0         0         0         0
-expected-error                  typing-debt           -              0         0         0         0        42        42
+expected-error                  typing-debt           -              0         0         0         0        43        43
 runtime-name                    typing-debt           -              0         0         0         0        25        25
 correlated-union                typing-debt           -             21         0         0         0         4        25
 modifiers-new                   typing-debt           -              0         0         0         0         5         5
@@ -114,9 +114,9 @@ assumption                                                         417       586
 implied-narrowing                                                 1072         0         4         8        11      1095
 imprecise-annotation                                                 0         0         0         0         0         0
 typechecker-fix                                                     10         0         0         1         0        11
-typing-debt                                                       1392         0        72        39       946      2449
+typing-debt                                                       1392         0        72        39       947      2450
 unsorted                                                            11         0         0         0       528       539
-errors                                                            1469        28        73        40      1480      3090
+errors                                                            1469        28        73        40      1481      3091
 warnings                                                          1433       558        31        12       668      2702
 
 rule                                       error warning
@@ -146,7 +146,7 @@ incompatible-mutable-override                  5       0
 incompatible-property-override                 5       0
 index-out-of-bounds                            2       0
 invalid-argument-type                        495       0
-invalid-assignment                           310       0
+invalid-assignment                           311       0
 invalid-base                                   2       0
 invalid-context-manager                        1       0
 invalid-explicit-return                       19       0

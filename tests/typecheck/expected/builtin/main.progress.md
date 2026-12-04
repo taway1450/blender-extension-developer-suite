@@ -20,9 +20,9 @@ that hold without ty-blender (`# bare-ok`) and are not counted in the assert_typ
 | operator_calls | 31/31 | 34/34 | 5/5 | 5/5 | 0 |
 | operator_properties | 54/54 | 12/12 | 11/11 | 5/5 | 0 |
 | pointer_aliases | 9/9 | 6/6 | 5/5 | 1/1 | 0 |
-| properties | 463/463 | 122/122 | 28/28 | 18/18 | 0 |
+| properties | 463/463 | 128/128 | 28/28 | 20/20 | 0 |
 | property_wrappers | 20/20 | - | 3/3 | 6/6 | 0 |
 | registration | 50/50 | 11/11 | 11/11 | 3/3 | 0 |
 | registration_checks | 13/13 | 49/49 | 11/11 | - | 0 |
 | type_narrowing | 71/71 | 2/2 | 26/26 | - | 0 |
-| **total** | 1133/1133 | 530/530 | 488/488 | 127/127 | 0 |
+| **total** | 1133/1133 | 536/536 | 488/488 | 129/129 | 0 |

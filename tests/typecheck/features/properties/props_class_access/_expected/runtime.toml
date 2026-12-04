@@ -37,3 +37,13 @@ reason = "a declaration's function cannot be replaced (no setter)"
 code = "type('OwnDeclaration', (bpy.props._PropertyDeferred,), {})"
 expect = "raises"
 reason = "_PropertyDeferred cannot be subclassed (no Py_TPFLAGS_BASETYPE)"
+
+[[probe]]
+code = "['count' in addon.CLASS_ACCESS_Settings.bl_rna.properties, bpy.context.scene.class_access_settings.count]"
+expect = "[False, 5]"
+reason = "a value written to a registered class over an Annotated property frees it, and every instance reads the class value (invalid-attribute-access, with a Blender help line)"
+
+[[probe]]
+code = "[name in bpy.types.Scene.bl_rna.properties for name in ('class_access_removed_a', 'class_access_removed_b')] + [type(getattr(bpy.context.scene, 'class_access_removed_a')).__name__]"
+expect = "[False, False, '_PropertyDeferred']"
+reason = "RemoveProperty with a name from a variable frees the property and leaves the declaration as well (blender-remove-property)"
