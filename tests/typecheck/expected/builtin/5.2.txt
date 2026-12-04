@@ -1226,8 +1226,6 @@ features/properties/generated/props_pointer/check_props_pointer.py | not-subscri
 features/properties/generated/props_pointer/check_props_pointer.py | type-assertion-failure | assert_type(s.c_inner, bpy_prop_collection_idprop[PROPS_POINTER_Inner])
 features/properties/generated/props_pointer/check_props_pointer.py | type-assertion-failure | assert_type(s.c_inner.add().value, int)
 features/properties/props_callbacks/__init__.py | invalid-assignment | self["ratio"] = value
-features/properties/props_class_access/__init__.py | unused-ignore-comment | if Scene.class_access_flag:  # ty: ignore[blender-declaration-as-value, redundant-condition]
-features/properties/props_class_access/__init__.py | unused-ignore-comment | return not bpy.types.Scene.class_access_flag  # ty: ignore[blender-declaration-as-value, redundant-condition]
 features/properties/props_class_access/check_props_class_access.py | unused-ignore-comment | declaration.keywords = {}  # ty: ignore[invalid-assignment]  # bare-ok: a stub fact
 features/properties/props_class_access/check_props_class_access.py | unused-ignore-comment | declaration.function = IntProperty  # ty: ignore[invalid-assignment]  # bare-ok: a stub fact
 features/properties/props_class_access/check_props_class_access.py | unused-ignore-comment | class OwnDeclaration(_PropertyDeferred):  # ty: ignore[subclass-of-final-class]  # bare-ok: a stub fact

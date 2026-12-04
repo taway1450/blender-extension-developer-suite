@@ -562,8 +562,7 @@ def enable_hints(scene: Scene) -> None:
 `bpy.types.Scene.show_hints = BoolProperty()` registers the property and keeps the declaration as a class
 attribute, so `Scene.show_hints` is the declaration, not a value: a truth test on it is always true, comparing it
 never compares the property's value, and formatting it shows the declaration. The checker reports these uses; the
-value is on a scene. A declaration can't define `__bool__`, so stock ty also reports the truth test
-(`redundant-condition`).
+value is on a scene. Stock ty's `redundant-condition` leaves the truth test to this rule.
 
 ```python
 import bpy
@@ -580,13 +579,12 @@ def unregister() -> None:
 
 
 def hint_label(scene: Scene) -> str:
-    if Scene.show_hints:  # reported: blender-declaration-as-value, redundant-condition
+    if Scene.show_hints:  # reported: blender-declaration-as-value
         return "always"
     return f"hints: {scene.show_hints}"
 ```
 
-- **What you see:** ty reports [`blender-declaration-as-value`](https://github.com/taway1450/ruff-blender/blob/blender/crates/ty/docs/rules.md#blender-declaration-as-value) (warn) and [`redundant-condition`](https://github.com/taway1450/ruff-blender/blob/blender/crates/ty/docs/rules.md#redundant-condition) (warn) on the line marked *reported*.
-- **With other stubs:** builtin stubs, Blender 5.2: Blender 5.2's stubs leave `_PropertyDeferred` open to subclasses, which could define `__bool__`, so stock ty does not report the truth test.
+- **What you see:** ty reports [`blender-declaration-as-value`](https://github.com/taway1450/ruff-blender/blob/blender/crates/ty/docs/rules.md#blender-declaration-as-value) (warn) on the line marked *reported*.
 - **More:** [feature tests: properties](../../tests/typecheck/features/properties/README.md) · [runtime evidence](../../tests/typecheck/features/properties/props_class_access/_expected/runtime.toml) · [source](../../examples/catalog/properties/declaration_as_value.py)
 
 <a id="group-id-data"></a>

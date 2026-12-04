@@ -16,8 +16,9 @@ the error otherwise, and the probe results. A startup unit ("startup": true) may
 ``since`` version newer than this Blender is skipped: the addon gets the stage ``"skipped"``, the probe the result
 ``{"skipped": true}``.
 
-All addons share one Blender session, so a property an addon registers on a built-in struct and does not delete
-(its ``unregister()`` fails or is missing) is deleted after it, before the next addon's probes see it.
+All addons share one Blender session, so what an addon registers and does not take back (its ``unregister()`` fails
+or is missing) is removed after it, before the next addon sees it: the properties it registered on built-in structs
+are deleted and the classes it registered are unregistered (the output's ``removed`` lists them).
 """
 
 from __future__ import annotations
@@ -68,18 +69,59 @@ def runtime_properties() -> set[tuple[str, str]]:
     return found
 
 
-def delete_leftovers(before: set[tuple[str, str]]) -> None:
-    """Delete the runtime properties registered since ``before`` (``del`` frees the property and its declaration)."""
-    for name, identifier in runtime_properties() - before:
+def delete_leftovers(before: set[tuple[str, str]]) -> list[str]:
+    """Delete the runtime properties registered since ``before`` (``del`` frees the property and its declaration);
+    the deleted ones, as ``Struct.property``."""
+    deleted = []
+    for name, identifier in sorted(runtime_properties() - before):
         try:
             delattr(getattr(bpy.types, name), identifier)
+            deleted.append(f"{name}.{identifier}")
         except Exception:
             pass
+    return deleted
 
 
 def too_new(since: str | None) -> bool:
     """Whether ``since`` ("5.4") names a Blender version newer than this one."""
     return since is not None and tuple(int(part) for part in since.split(".")) > bpy.app.version[: since.count(".") + 1]
+
+
+def registered_classes() -> set[type]:
+    """The classes registered with Blender: the subclasses of ``bpy_struct`` whose ``is_registered`` is true."""
+    found, seen, stack = set(), set(), [bpy.types.bpy_struct]
+    while stack:
+        for cls in stack.pop().__subclasses__():
+            if cls in seen:
+                continue
+            seen.add(cls)
+            stack.append(cls)
+            try:
+                if getattr(cls, "is_registered", False) is True:
+                    found.add(cls)
+            except Exception:
+                pass
+    return found
+
+
+def unregister_leftovers(before: set[type]) -> list[str]:
+    """Unregister the classes registered since ``before``; the unregistered ones. A class another one still uses (a
+    PropertyGroup a pointer points to, a parent panel) fails until that one is gone, so it is retried while any
+    succeeds."""
+    left, unregistered = registered_classes() - before, []
+    while left:
+        done = set()
+        for cls in left:
+            try:
+                bpy.utils.unregister_class(cls)
+                done.add(cls)
+            except Exception:
+                pass
+        if not done:
+            break
+        left -= done
+        unregistered += sorted(cls.__name__ for cls in done)
+    return unregistered
 
 
 def probe(module, code: str):
@@ -97,11 +139,11 @@ def load(addon: dict) -> dict:
     if too_new(addon.get("since")):
         result.update(stage="skipped", error=None)
         return result
-    before = runtime_properties()
+    properties, classes = runtime_properties(), registered_classes()
     try:
         return load_with(addon, result)
     finally:
-        delete_leftovers(before)
+        result["removed"] = delete_leftovers(properties) + unregister_leftovers(classes)
 
 
 def load_with(addon: dict, result: dict) -> dict:

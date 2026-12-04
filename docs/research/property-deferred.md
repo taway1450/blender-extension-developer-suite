@@ -45,7 +45,8 @@ Conventions:
 - Checker (4.3.1): `blender-declaration-as-value` (warn) reports a Registered property's declaration read on the
   class in a truth test (`if`, `while`, `assert`, `not`, `and`/`or`, a conditional expression, a comprehension's
   `if`), a comparison, or formatting: an f-string, `str()`, `repr()`, `ascii()`, `format()`, an argument to `print()`,
-`"..." % ...` or `"...".format(...)` on a string literal (`class_access.rs`). A read after a truth test (`_PropertyDeferred &
+`%` or `.format()` on a `str`, or an argument after the message of a `logging` function or `Logger` method
+  (`class_access.rs`). A read after a truth test (`_PropertyDeferred &
   ~AlwaysFalsy`) still counts.
 - Checker (4.3.2): `blender-class-value-write` (warn) reports a value written to the class over a Registered
   property (the add-on's, a Visible add-on's or Blender's startup scripts') or a built-in RNA property
@@ -74,8 +75,9 @@ Conventions:
   `sphinx_stub_gen.py`'s `FINAL_CLASSES` marks `_PropertyDeferred` `@final` (it has no `Py_TPFLAGS_BASETYPE`).
   fake-bpy-module reads the same marker on a `.. data::` in a class and its `bpy_module_tweaker.py` marks
   `_PropertyDeferred`, also for older Blender versions. The 5.2 builtin stubs keep the release branch's docstrings.
-  A side effect: a declaration can't define `__bool__`, so stock ty reports a truth test on one as
-  `redundant-condition`, next to `blender-declaration-as-value`.
+  A side effect: a declaration can't define `__bool__`, so stock ty finds a truth test on one always true
+  (`redundant-condition`); while `blender-declaration-as-value` is on, it leaves a declaration read on the class to
+  that rule (`class_access.rs` `is_declaration_truth_test`, hooked into `suspicious_conditions`).
 
 ---
 

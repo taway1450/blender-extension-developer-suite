@@ -7,11 +7,14 @@ property it sets a class attribute no scene reads); an annotated statement on a 
 ``RemoveProperty`` leaves the class attribute behind. register() makes each mistake once, and the probes show what
 Blender then does."""
 
+import logging
+
 import bpy
 from bpy.props import BoolProperty, FloatProperty, IntProperty, PointerProperty, RemoveProperty
 from bpy.types import Object, PropertyGroup, Scene
 
 REMOVED_NAMES = ("class_access_removed_a", "class_access_removed_b")
+LOGGER = logging.getLogger(__name__)
 
 
 class CLASS_ACCESS_Settings(PropertyGroup):
@@ -30,13 +33,13 @@ def misuse_declarations():
 
 def is_flagged() -> bool:
     """Never called: each use takes the declaration for the scene's value."""
-    if Scene.class_access_flag:  # ty: ignore[blender-declaration-as-value, redundant-condition]
+    if Scene.class_access_flag:  # ty: ignore[blender-declaration-as-value]
         return True
     return False
 
 
 def is_unflagged() -> bool:
-    return not bpy.types.Scene.class_access_flag  # ty: ignore[blender-declaration-as-value, redundant-condition]
+    return not bpy.types.Scene.class_access_flag  # ty: ignore[blender-declaration-as-value]
 
 
 def is_off() -> bool:
@@ -52,6 +55,17 @@ def describe(scene: Scene) -> str:
     label += "{}".format(Scene.class_access_flag)  # noqa: UP032  # ty: ignore[blender-declaration-as-value]
     print(scene.class_access_flag, "%s" % scene.class_access_flag)  # noqa: UP031  # values on a scene
     return label + shown if scene.class_access_flag else ""
+
+
+def log_flag(scene: Scene, template: str) -> str:
+    """Never called: a template in a variable and the arguments of a logging call are formatted too."""
+    label = template % Scene.class_access_flag  # ty: ignore[blender-declaration-as-value]
+    label += template.format(Scene.class_access_flag)  # ty: ignore[blender-declaration-as-value]
+    logging.info("%s %s", label, Scene.class_access_flag)  # ty: ignore[blender-declaration-as-value]
+    LOGGER.warning("%s", Scene.class_access_flag)  # ty: ignore[blender-declaration-as-value]
+    LOGGER.log(logging.INFO, "%s", Scene.class_access_flag)  # ty: ignore[blender-declaration-as-value]
+    LOGGER.info("%s %s", template % scene.class_access_flag, scene.class_access_flag)  # values on a scene
+    return label
 
 
 def register():
