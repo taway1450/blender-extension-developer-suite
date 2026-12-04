@@ -12,7 +12,9 @@ module in ``with`` (add-ons it uses, from the same ``root``) and before their ``
 ``code`` (a Python expression) is evaluated with ``bpy``, ``addon`` (the addon module) and the helpers below as
 names; its result, or ``"raises"`` if it raises, is recorded. The output records per addon whether that worked,
 the error otherwise, and the probe results. A startup unit ("startup": true) may have no ``register()`` or
-``unregister()``, as ``bpy.utils.load_scripts`` calls them only when they exist.
+``unregister()``, as ``bpy.utils.load_scripts`` calls them only when they exist. An addon or a probe with a
+``since`` version newer than this Blender is skipped: the addon gets the stage ``"skipped"``, the probe the result
+``{"skipped": true}``.
 
 All addons share one Blender session, so a property an addon registers on a built-in struct and does not delete
 (its ``unregister()`` fails or is missing) is deleted after it, before the next addon's probes see it.
@@ -75,6 +77,11 @@ def delete_leftovers(before: set[tuple[str, str]]) -> None:
             pass
 
 
+def too_new(since: str | None) -> bool:
+    """Whether ``since`` ("5.4") names a Blender version newer than this one."""
+    return since is not None and tuple(int(part) for part in since.split(".")) > bpy.app.version[: since.count(".") + 1]
+
+
 def probe(module, code: str):
     try:
         value = eval(code, {"bpy": bpy, "addon": module, "healthy": healthy, "can_add_node": can_add_node})
@@ -87,6 +94,9 @@ def load(addon: dict) -> dict:
     if addon["root"] not in sys.path:
         sys.path.insert(0, addon["root"])
     result = {"name": addon["name"], "module": addon["module"], "probes": []}
+    if too_new(addon.get("since")):
+        result.update(stage="skipped", error=None)
+        return result
     before = runtime_properties()
     try:
         return load_with(addon, result)
@@ -142,7 +152,10 @@ def load_addon(addon: dict, result: dict) -> dict:
             result.update(stage=stage, error=traceback.format_exc(limit=3))
             return result
         if stage == "register":
-            result["probes"] = [probe(module, p["code"]) for p in addon.get("probes", [])]
+            result["probes"] = [
+                {"skipped": True} if too_new(p.get("since")) else probe(module, p["code"])
+                for p in addon.get("probes", [])
+            ]
     result.update(stage="done", error=None)
     return result
 

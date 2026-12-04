@@ -1,3 +1,5 @@
+since = "5.4"  # imports ProjectVariable, which Blender 5.4 added
+
 [[probe]]
 code = "type(bpy.data.node_groups.new('probe', 'GeometryNodeTree').nodes.new('NarrowValuesNode')).__name__"
 expect = "NarrowValuesNode"

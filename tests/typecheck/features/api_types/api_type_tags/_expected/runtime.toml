@@ -107,6 +107,7 @@ reason = "a viewer path element is refined to the subclass its type names"
 code = "addon.project_variables(__import__('tempfile').mkdtemp())"
 expect = "ProjectVariableString STRING ProjectVariableInteger INTEGER ProjectVariableFloat FLOAT"
 reason = "a project variable is refined to the subclass its type names"
+since = "5.4"  # Blender 5.4 added projects
 
 [[probe]]
 code = "addon.layer_tree()"

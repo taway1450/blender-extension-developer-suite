@@ -23,6 +23,9 @@ says so in ``<addon>/_expected/runtime.toml``::
     with = ["xa_core"]
     # For an addon that fails: text the error must contain, so that it fails for the stated reason.
     error = "to have 2 args, found 1"
+    # For an addon that uses an API newer Blender versions added: the first version it loads in. An older Blender
+    # skips it.
+    since = "5.4"
 
     # Probes, evaluated in Blender after register(): a Python expression with bpy, addon (the addon module) and the
     # helpers healthy(cls) and can_add_node(tree_idname, node_idname) of scripts/blender/load_feature_addons.py,
@@ -31,6 +34,7 @@ says so in ``<addon>/_expected/runtime.toml``::
     code = "healthy(addon.MY_PT_parent)"
     expect = false
     reason = "registering MY_PT_child detached the parent's Python class"
+    since = "5.4"  # optional: the first Blender version the probe holds in; an older Blender skips it
 
 The task fails when an addon does not do what it says.
 
@@ -60,6 +64,8 @@ from _target import TYPECHECK_RESULTS_DIR
 from generate_stubs import find_blender, run_blender_script
 
 LOADER = REPO_ROOT / "scripts" / "blender" / "load_feature_addons.py"
+# The result of a probe, and the stage of an addon, that the Blender version skipped (`since`): the loader's value.
+SKIPPED = {"skipped": True}
 
 
 def runtime_spec(addon: Addon) -> dict:
@@ -82,9 +88,12 @@ def probe_problems(probes: list[dict], results: list) -> list[str]:
     """The probes whose result is not the expected one (an addon that failed to register has no results).
 
     A bool only matches a bool: Python's ``False == 0`` would let ``expect = false`` hold for a probe giving ``0``.
+    A probe the Blender version skipped (``since``) has the result ``SKIPPED``.
     """
     problems = []
     for probe, got in zip(probes, results):
+        if got == SKIPPED:
+            continue
         expect = probe["expect"]
         if expect == "raises":
             holds = isinstance(got, str) and got.startswith("raises")
@@ -128,6 +137,7 @@ def main() -> int:
                     "with": spec.get("with", []),
                     "probes": spec.get("probe", []),
                     "startup": spec.get("startup", False),
+                    "since": spec.get("since"),
                 }
             )
             expectations[name] = spec
@@ -147,6 +157,9 @@ def main() -> int:
     for result in json.loads((work / f"{stem}.json").read_text(encoding="utf-8")):
         spec = expectations[result["name"]]
         expected, reason = spec.get("register", "ok"), spec.get("reason", "")
+        if result["stage"] == "skipped":
+            print(f"    {result['name']}: skipped (needs Blender {spec['since']})", flush=True)
+            continue
         ok = result["error"] is None
         problems = probe_problems(spec.get("probe", []), result["probes"])
         if not ok and expected != "ok" and spec.get("error") and spec["error"] not in result["error"]:
@@ -156,7 +169,10 @@ def main() -> int:
             )
         if ok == (expected == "ok") and not problems:
             note = "ok" if ok else f"fails as expected in {result['stage']} ({reason})"
-            probes = f", {len(result['probes'])} probes hold" if result["probes"] else ""
+            held = sum(got != SKIPPED for got in result["probes"])
+            skipped = len(result["probes"]) - held
+            probes = f", {held} probes hold" if held else ""
+            probes += f", {skipped} skipped for this Blender version" if skipped else ""
             print(f"    {result['name']}: {note}{probes}", flush=True)
             continue
         failures += 1

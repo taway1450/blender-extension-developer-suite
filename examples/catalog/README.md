@@ -102,7 +102,7 @@ def example(settings: ExportSettings) -> None:
 ## Runtime claims
 
 An entry that says what Blender does at runtime (rejects a declaration, keeps a value) shows evidence: a feature-test
-add-on in an `[evidence]` table, or a `[runtime]` table with the keys of `_expected/runtime.toml` (`register`, `error`, `reason`,
+add-on in an `[evidence]` table, or a `[runtime]` table with the keys of `_expected/runtime.toml` (`register`, `error`, `reason`, `since`,
 `[[runtime.probe]]`), which makes it an add-on-form entry that `mise run check:load main --catalog` loads in Blender,
 or Blender's docs or source in `blender-docs` / `see`. `blender-runtime` in `safeguards` needs `[evidence]` or a
 `[runtime]` table. A claim with none of these is left out.

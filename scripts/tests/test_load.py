@@ -2,7 +2,7 @@
 
 import pytest
 
-from check_load import probe_problems
+from check_load import SKIPPED, probe_problems
 
 PROBES = [
     {"code": "healthy(addon.A)", "expect": False, "reason": "detached"},
@@ -41,3 +41,8 @@ def test_numbers_match_by_value():
 def test_an_addon_that_failed_to_register_has_no_probe_results():
     """Probes run after register(); check:load reports the failed registration itself."""
     assert probe_problems(PROBES, []) == []
+
+
+def test_a_probe_the_blender_version_skipped_is_no_problem():
+    """A probe with a `since` newer than the Blender that ran it has the loader's skipped result."""
+    assert probe_problems(PROBES, [False, SKIPPED, 0]) == []

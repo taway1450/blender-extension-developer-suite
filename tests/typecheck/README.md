@@ -184,11 +184,13 @@ packages = ["addons/ws_alpha", "addons/ws_beta"]  # a folder holding several add
 load = false         # not an add-on (a library other add-ons import)
 startup = true       # startup units (a `startup` folder): `unregister()` is optional and a missing `register()` only a warning
 error = "to have 2 args, found 1"   # text the error of a failing add-on must contain
+since = "5.4"        # the add-on uses an API this version added: an older Blender skips it
 
 [[probe]]            # evaluated in Blender after register(); expect is the value it must give, or "raises"
 code = "healthy(addon.MY_PT_parent)"
 expect = false
 reason = "registering MY_PT_child detached the parent's Python class"
+since = "5.4"        # optional: an older Blender skips the probe
 ```
 
 A probe is a Python expression with `bpy`, `addon` (the add-on module) and the helpers `healthy(cls)` and
